@@ -5,8 +5,132 @@
       "settings": {
         "per_page": 24,
         "show_image": true,
-        "description": "hidden"
-      }
+        "description": "hidden",
+        "sub_mode": "tiles",
+        "sub_heading": "Choose a style"
+      },
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "collection": "fleeces"
+          }
+        },
+        "c1-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "2 Leg Zip Up Fleeces",
+            "collection": "2-leg-fleece-jumper-zip-up"
+          }
+        },
+        "c1-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "4 Leg Zip Fleeces",
+            "collection": "4-leg-zip-up-fleece"
+          }
+        },
+        "c1-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "2 Legged Fleeces",
+            "collection": "fleece-jumper-2-legged"
+          }
+        },
+        "c1-s4": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Fleeces",
+            "collection": "dachshund-fleece"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "collection": "dachshund-collections"
+          }
+        },
+        "c2-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Zip Up Fleeces",
+            "collection": "dachshund-zip-up-fleeces"
+          }
+        },
+        "c2-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Fleeces",
+            "collection": "dachshund-fleece"
+          }
+        },
+        "c2-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "Sherpa Fleeces",
+            "collection": "dachshund-sherpa-fleece"
+          }
+        },
+        "c2-s4": {
+          "type": "sub",
+          "settings": {
+            "title": "Adjustable Harnesses",
+            "collection": "adjustable-harness-copy"
+          }
+        },
+        "c2-s5": {
+          "type": "sub",
+          "settings": {
+            "title": "Adventurer Harnesses",
+            "collection": "adventurer-harness-copy"
+          }
+        },
+        "c2-s6": {
+          "type": "sub",
+          "settings": {
+            "title": "Lightweight Rain Jackets",
+            "collection": "dachshund-rain-jacket"
+          }
+        },
+        "c2-s7": {
+          "type": "sub",
+          "settings": {
+            "title": "Fleece Lined Rain Jackets",
+            "collection": "dachshund-winter-rain-jacket-fleece-lined"
+          }
+        },
+        "c2-s8": {
+          "type": "sub",
+          "settings": {
+            "title": "Drying Robes",
+            "collection": "dachshund-drying-robes"
+          }
+        },
+        "c2-s9": {
+          "type": "sub",
+          "settings": {
+            "title": "Summer T-Shirts",
+            "collection": "dachshund-summer-uv-vest"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c1-s1",
+        "c1-s2",
+        "c1-s3",
+        "c1-s4",
+        "c2",
+        "c2-s1",
+        "c2-s2",
+        "c2-s3",
+        "c2-s4",
+        "c2-s5",
+        "c2-s6",
+        "c2-s7",
+        "c2-s8",
+        "c2-s9"
+      ]
     }
   },
   "order": [

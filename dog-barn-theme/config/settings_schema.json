@@ -220,10 +220,17 @@
       },
       {
         "type": "text",
+        "id": "pay_later_brand",
+        "label": "Pay-later provider",
+        "info": "Shown as a badge beside the message and in the bag.",
+        "default": "Klarna"
+      },
+      {
+        "type": "text",
         "id": "pay_later_text",
         "label": "Pay-later message",
-        "info": "Shown under the price on product pages. Leave empty to hide.",
-        "default": "Pay in 3 interest-free payments with Klarna."
+        "info": "Shown under the price on product pages. [amount] becomes a third of the price. Leave empty to hide.",
+        "default": "Pay in 3 interest-free payments of [amount]."
       }
     ]
   },
@@ -294,6 +301,22 @@
         "max": 300,
         "step": 5,
         "default": 50
+      }
+    ]
+  },
+  {
+    "name": "Upsells",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Decides what “Pairs well with” offers on product pages and in the bag. One rule per line: the product name to look for, a colon, then what to offer. Each item is looked for in the same colourway first (so a Chestnut Trail robe gets the Chestnut Trail towel), then in a collection of that name. The first matching rule wins, so put more specific names higher."
+      },
+      {
+        "type": "textarea",
+        "id": "upsell_rules",
+        "label": "Rules",
+        "info": "Example: Drying Robe: Towel, Drying Gloves",
+        "default": "Drying Robe: Towel, Drying Gloves\nTowel: Drying Gloves, Drying Robe\nDrying Gloves: Towel, Drying Robe\nHarness: Lead, Collar, Fleece\nRain Jacket: Harness, Lead, Towel\nSherpa: Harness, Lead, Collar\nFleece: Harness, Lead, Snood\nHoodie: Hat, Poo Bag Holder\nCollar: Lead, Poo Bag Holder, Bow Tie\nLead: Collar, Poo Bag Holder, Harness"
       }
     ]
   },

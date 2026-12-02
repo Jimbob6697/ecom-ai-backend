@@ -1,0 +1,143 @@
+{%- comment -%}
+  "Pairs well with" rows for one product, chosen by the rules in
+  Theme settings → Upsells. Each rule reads:
+
+      Drying Robe: Towel, Drying Gloves
+
+  meaning: for a product whose name contains "Drying Robe", offer a Towel and
+  Drying Gloves. Each one is looked for first in the product's own colourway
+  (so a Chestnut Trail robe gets the Chestnut Trail towel), then in a collection
+  with that name (for example Leads or Collars). The first rule that matches wins.
+
+  Dachshund products are only offered alongside other Dachshund products. A
+  Dachshund product can be paired with an item from the main range (a towel or
+  a lead, say) when there is no Dachshund version.
+
+  Outputs nothing when no rule matches or nothing suitable is in stock, so the
+  caller can fall back to something else.
+
+  Usage:
+    {%- capture rows -%}{% render 'upsell-rows', product: product, limit: 3, exclude: in_cart, no_form: false %}{%- endcapture -%}
+  exclude: product ids to skip, written as |123||456|
+  owned: lower-case names of what is already in the bag, so a second robe is not
+  offered to someone who already has one
+{%- endcomment -%}
+{%- liquid
+  assign title = product.title | downcase
+  assign own_range = false
+  if title contains 'dachshund'
+    assign own_range = true
+  endif
+  assign skip = exclude | default: '' | append: '|' | append: product.id | append: '|'
+
+  comment
+    The colourway collection: the one whose name the product name starts with.
+  endcomment
+  assign plain_title = product.title | remove_first: 'Dachshund ' | downcase
+  assign colourway = nil
+  assign has_colourway = false
+  for candidate in product.collections
+    assign candidate_name = candidate.title | remove: ' Collection' | strip | downcase
+    assign title_start = plain_title | slice: 0, candidate_name.size
+    if candidate_name.size > 4 and title_start == candidate_name
+      assign colourway = candidate
+      assign has_colourway = true
+      break
+    endif
+  endfor
+
+  assign targets = ''
+  assign rows = settings.upsell_rules | newline_to_br | split: '<br />'
+  for row in rows
+    assign pair = row | strip | split: ':'
+    assign trigger = pair[0] | strip | downcase
+    if trigger != blank and title contains trigger
+      assign targets = pair[1]
+      break
+    endif
+  endfor
+
+  assign shown = 0
+  assign target_list = targets | split: ','
+  for target in target_list
+    assign word = target | strip | downcase
+    if word == blank or shown >= limit
+      continue
+    endif
+    if owned contains word
+      continue
+    endif
+    assign pick = nil
+    assign backup = nil
+    assign has_pick = false
+    assign has_backup = false
+
+    if has_colourway
+      for item in colourway.products limit: 50
+        assign needle = '|' | append: item.id | append: '|'
+        assign item_title = item.title | downcase
+        unless item_title contains word
+          continue
+        endunless
+        if skip contains needle or item.available == false
+          continue
+        endif
+        assign item_range = false
+        if item_title contains 'dachshund'
+          assign item_range = true
+        endif
+        if item_range == own_range
+          assign pick = item
+          assign has_pick = true
+          break
+        elsif has_backup == false and own_range
+          assign backup = item
+          assign has_backup = true
+        endif
+      endfor
+    endif
+
+    if has_pick == false and has_backup == false
+      comment
+        No match in the colourway: try a collection named after the word (Lead → Leads).
+      endcomment
+      assign handle = word | handleize
+      assign source = collections[handle]
+      if source.products_count == 0 or source.products_count == nil
+        assign handle_plural = handle | append: 's'
+        assign source = collections[handle_plural]
+      endif
+      if source.products_count > 0
+        for item in source.products limit: 30
+          assign needle = '|' | append: item.id | append: '|'
+          if skip contains needle or item.available == false
+            continue
+          endif
+          assign item_title = item.title | downcase
+          assign item_range = false
+          if item_title contains 'dachshund'
+            assign item_range = true
+          endif
+          if item_range == own_range
+            assign pick = item
+            assign has_pick = true
+            break
+          elsif has_backup == false and own_range
+            assign backup = item
+            assign has_backup = true
+          endif
+        endfor
+      endif
+    endif
+
+    if has_pick == false and has_backup
+      assign pick = backup
+      assign has_pick = true
+    endif
+    if has_pick
+      assign skip = skip | append: '|' | append: pick.id | append: '|'
+      assign shown = shown | plus: 1
+      render 'addon-row', product: pick, no_form: no_form
+    endif
+  endfor
+-%}

@@ -24,16 +24,39 @@
       <div class="drawer__scroll">
         {% render 'cart-items', cart: cart %}
 
-        {%- if upsell_collection != blank and upsell_limit > 0 -%}
+        {%- if upsell_limit > 0 -%}
           {%- liquid
             assign in_cart = ''
+            assign owned = ''
             for item in cart.items
               assign in_cart = in_cart | append: '|' | append: item.product_id | append: '|'
+              assign owned = owned | append: ' | ' | append: item.product.title | downcase
             endfor
             assign shown = 0
+
+            comment
+              Matching add-ons for what is in the bag, by the rules in Theme settings → Upsells.
+              The newest line with a matching rule decides. Otherwise the collection below is used.
+            endcomment
+            assign rule_rows = ''
+            for item in cart.items
+              if rule_rows == ''
+                capture rule_rows
+                  render 'upsell-rows', product: item.product, limit: upsell_limit, exclude: in_cart, owned: owned, no_form: true
+                endcapture
+                assign rule_rows = rule_rows | strip
+              endif
+            endfor
           -%}
           {%- capture upsell_rows -%}
+            {%- if rule_rows != '' -%}
+              {%- assign shown = 1 -%}
+              {{ rule_rows }}
+            {%- endif -%}
             {%- for product in upsell_collection.products limit: 16 -%}
+              {%- if rule_rows != '' -%}
+                {%- break -%}
+              {%- endif -%}
               {%- liquid
                 assign needle = '|' | append: product.id | append: '|'
                 if in_cart contains needle or product.available == false or shown >= upsell_limit
@@ -58,6 +81,9 @@
           <ul class="drawer__trust" role="list">
             <li>{% render 'icon', name: 'lock' %}Secure checkout</li>
             <li>{% render 'icon', name: 'truck' %}Sent with Royal Mail</li>
+            {%- if settings.pay_later_brand != blank and settings.pay_later_text != blank -%}
+              <li><span class="pay-later__brand">{{ settings.pay_later_brand | escape }}</span>Pay in 3 at checkout</li>
+            {%- endif -%}
           </ul>
         {%- endif -%}
       </div>
@@ -76,7 +102,7 @@
   "name": "Cart drawer",
   "settings": [
     { "type": "header", "content": "Add-ons in the bag" },
-    { "type": "collection", "id": "upsell_collection", "label": "Add-on collection", "info": "Small extras work best. Products already in the bag are skipped." },
+    { "type": "collection", "id": "upsell_collection", "label": "Add-on collection", "info": "Used when no rule in Theme settings → Upsells matches what is in the bag. Products already in the bag are skipped." },
     { "type": "text", "id": "upsell_heading", "label": "Heading", "default": "Add a little extra" },
     { "type": "range", "id": "upsell_limit", "label": "Add-ons to show", "min": 0, "max": 4, "step": 1, "default": 2 },
     { "type": "checkbox", "id": "show_trust", "label": "Show secure checkout line", "default": true }

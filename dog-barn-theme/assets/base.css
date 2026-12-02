@@ -7159,3 +7159,176 @@ h4 {
     width: 78px;
   }
 }
+
+/* ==========================================================================
+   19. Header in the brand colour, built-in shop menu, sub-collection pages,
+       pay-later line, about page
+   ========================================================================== */
+.site-header--dark,
+.site-header--dark .site-header__bar {
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+}
+
+.site-header--dark {
+  --header-h: 84px;
+  box-shadow: none;
+}
+
+.site-header--dark .site-nav__link,
+.site-header--dark .site-header__icon,
+.site-header--dark .site-header__wordmark {
+  color: var(--color-on-dark);
+}
+
+.site-header--dark .burger span {
+  background: var(--color-on-dark);
+}
+
+.site-header--dark .site-header__count {
+  background: var(--color-on-dark);
+  color: var(--color-dark);
+}
+
+.site-header--dark .flyout,
+.site-header--dark .mobile-menu {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+@media (max-width: 989px) {
+  .site-header--dark {
+    --header-h: 68px;
+  }
+
+  .site-header--dark .site-header__logo-image {
+    max-height: 44px;
+    width: auto !important;
+  }
+}
+
+/* Shop menu */
+.flyout__panel--shop {
+  flex-direction: column;
+  gap: 28px;
+}
+
+.shop-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 30px clamp(24px, 3vw, 48px);
+}
+
+.shop-menu__title {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.shop-menu__group ul {
+  margin-top: 10px;
+}
+
+.shop-menu__group li a {
+  display: inline-block;
+  padding: 4px 0;
+  font-size: 13.5px;
+  color: var(--color-muted);
+}
+
+.shop-menu a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.shop-menu__all {
+  align-self: flex-start;
+}
+
+.shop-menu--mobile {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 16px;
+  padding: 8px 0 20px;
+}
+
+.shop-menu--mobile .shop-menu__title {
+  font-size: 12px;
+}
+
+/* Collection page that offers sub-collections */
+.collection-subs {
+  padding-bottom: clamp(48px, 6vw, 96px);
+}
+
+.collection-subs + .collection {
+  padding-top: 0;
+}
+
+.collection-subs .section-label {
+  margin-bottom: 22px;
+}
+
+/* Pay later */
+.pay-later {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.pay-later__brand {
+  display: inline-block;
+  padding: 3px 8px 4px;
+  border-radius: 5px;
+  background: #ffb3c7;
+  color: #17120f;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.drawer__trust .pay-later__brand {
+  margin-right: 6px;
+  font-size: 10.5px;
+}
+
+/* About page */
+.story__grid {
+  display: grid;
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+
+.story__media img {
+  width: 100%;
+  height: auto;
+}
+
+.story__text {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.story__text .button {
+  margin-top: 10px;
+}
+
+@media (min-width: 990px) {
+  .story__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+
+  .story__media {
+    position: sticky;
+    top: 110px;
+  }
+}

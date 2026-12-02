@@ -44,9 +44,9 @@
         "d": {
           "type": "badge",
           "settings": {
-            "icon": "gift",
-            "title": "Tracked Express",
-            "text": "Order by 1pm, Mon to Fri"
+            "icon": "shield",
+            "title": "Pay later with Klarna",
+            "text": "3 interest-free payments"
           }
         }
       },
@@ -77,22 +77,24 @@
           "settings": {
             "collection": "rain-jacket",
             "title": "Rain jackets",
+            "link": "/collections#rain-jackets",
             "image": "shopify://shop_images/C02092E0-BF74-48CC-98D1-DA4AF1486855.jpg"
           }
         },
         "t2": {
           "type": "collection",
           "settings": {
-            "collection": "dachshund-collections",
-            "title": "Dachshund",
-            "image": "shopify://shop_images/930A3466-67C8-4838-AA64-6892B7C07D06.jpg"
+            "collection": "harness",
+            "title": "Harnesses",
+            "link": "/collections#harnesses"
           }
         },
         "t3": {
           "type": "collection",
           "settings": {
-            "collection": "leather-collection",
-            "title": "Leather"
+            "collection": "dachshund-collections",
+            "title": "Dachshund",
+            "image": "shopify://shop_images/930A3466-67C8-4838-AA64-6892B7C07D06.jpg"
           }
         }
       },
@@ -431,64 +433,6 @@
         "scheme": "light"
       }
     },
-    "tour": {
-      "type": "feature-tour",
-      "blocks": {
-        "s1": {
-          "type": "step",
-          "settings": {
-            "title": "No over-the-head design",
-            "text": "A 3-click buckle system makes it easy to put on and take off, perfect for nervous or head-shy dogs.",
-            "angle": 30,
-            "zoom": 100
-          }
-        },
-        "s2": {
-          "type": "step",
-          "settings": {
-            "title": "Top handle",
-            "text": "Ideal for lifting your dog over stiles, for extra control on hikes, or for holding them close when needed.",
-            "angle": 120,
-            "zoom": 90
-          }
-        },
-        "s3": {
-          "type": "step",
-          "settings": {
-            "title": "AirTag storage pouch",
-            "text": "A discreet buttoned pocket to safely hold your Apple AirTag, for peace of mind on every walk.",
-            "angle": 210,
-            "zoom": 85
-          }
-        },
-        "s4": {
-          "type": "step",
-          "settings": {
-            "title": "Thin corded fabric",
-            "text": "Classy and lightweight, for a premium, tailored look with breathable comfort.",
-            "angle": 315,
-            "zoom": 100
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "settings": {
-        "product": "chestnut-trail-adventurer-harness",
-        "eyebrow": "The Adventurer Harness",
-        "heading": "For the stylish explorer",
-        "text": "Outdoor practicality with Dog Barn Yorkshire's signature elegant styling.",
-        "button_label": "Shop the harness",
-        "scheme": "surface",
-        "start_angle": 30,
-        "tilt": 75,
-        "allow_drag": false
-      }
-    },
     "marquee": {
       "type": "marquee",
       "blocks": {
@@ -527,7 +471,6 @@
     "trust",
     "tiles",
     "best",
-    "tour",
     "award",
     "new",
     "marquee",

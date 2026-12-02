@@ -24,12 +24,19 @@
             "text": "Order by 1pm Monday to Friday for UK Tracked Express",
             "link": "shopify://pages/delivery-returns"
           }
+        },
+        "klarna": {
+          "type": "message",
+          "settings": {
+            "text": "Pay in 3 interest-free payments with Klarna"
+          }
         }
       },
       "block_order": [
         "delivery",
         "award",
-        "express"
+        "express",
+        "klarna"
       ],
       "settings": {
         "show_reviews": true
@@ -39,12 +46,184 @@
       "type": "header",
       "settings": {
         "logo": "shopify://shop_images/Dog_Barn_-_Logo_Suite_Watermarks-32.png",
-        "logo_height": 38,
+        "logo_height": 54,
         "menu": "main-menu",
         "search_menu": "main-menu",
         "sticky": true,
-        "logo_dark": true
-      }
+        "logo_dark": false,
+        "scheme": "dark",
+        "shop_label": "Shop",
+        "shop_all_label": "View all collections"
+      },
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Fleeces",
+            "collection": "fleeces"
+          }
+        },
+        "c1-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "2 Leg Zip Up Fleeces",
+            "collection": "2-leg-fleece-jumper-zip-up"
+          }
+        },
+        "c1-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "4 Leg Zip Fleeces",
+            "collection": "4-leg-zip-up-fleece"
+          }
+        },
+        "c1-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "2 Legged Fleeces",
+            "collection": "fleece-jumper-2-legged"
+          }
+        },
+        "c1-s4": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Fleeces",
+            "collection": "dachshund-fleece"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Sherpa Fleeces",
+            "collection": "sherpa-jacket"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Rain Jackets"
+          }
+        },
+        "c3-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Lightweight",
+            "collection": "rain-jacket"
+          }
+        },
+        "c3-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Fleece Lined",
+            "collection": "winter-rain-jacket-fleece-lined"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Harnesses"
+          }
+        },
+        "c4-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Adjustable Harnesses",
+            "collection": "harness"
+          }
+        },
+        "c4-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Adventurer Harnesses",
+            "collection": "adventurer-harness"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "title": "Drying Robes",
+            "collection": "drying-robes"
+          }
+        },
+        "c6": {
+          "type": "category",
+          "settings": {
+            "title": "Snoods",
+            "collection": "fleeced-snood"
+          }
+        },
+        "c7": {
+          "type": "category",
+          "settings": {
+            "title": "Collars & Leads"
+          }
+        },
+        "c7-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Collars",
+            "collection": "collars"
+          }
+        },
+        "c7-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Leads",
+            "collection": "leads"
+          }
+        },
+        "c8": {
+          "type": "category",
+          "settings": {
+            "title": "Daxie Collection",
+            "collection": "dachshund-collections"
+          }
+        },
+        "c9": {
+          "type": "category",
+          "settings": {
+            "title": "Leather Collection",
+            "collection": "leather-collection"
+          }
+        },
+        "l1": {
+          "type": "link",
+          "settings": {
+            "label": "About us",
+            "link": "shopify://pages/our-story"
+          }
+        },
+        "l2": {
+          "type": "link",
+          "settings": {
+            "label": "Delivery & returns",
+            "link": "shopify://pages/delivery-returns"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c1-s1",
+        "c1-s2",
+        "c1-s3",
+        "c1-s4",
+        "c2",
+        "c3",
+        "c3-s1",
+        "c3-s2",
+        "c4",
+        "c4-s1",
+        "c4-s2",
+        "c5",
+        "c6",
+        "c7",
+        "c7-s1",
+        "c7-s2",
+        "c8",
+        "c9",
+        "l1",
+        "l2"
+      ]
     }
   },
   "order": [

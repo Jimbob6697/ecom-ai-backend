@@ -13,13 +13,47 @@
   assign materials_field = product.metafields.custom.materials
   assign video_field = product.metafields.custom.video
   assign guide_field = product.metafields.custom.size_guide_image
+  if guide_field.value == blank
+    assign guide_field = product.metafields.custom.size_guide
+  endif
   assign guide_value = guide_field.value
+  assign guide_is_file = false
+  if guide_field.type == 'file_reference'
+    assign guide_is_file = true
+  elsif guide_field.type == 'list.file_reference'
+    assign guide_value = guide_value.first
+    assign guide_is_file = true
+  endif
+
+  comment
+    The size guide button shows on every product that is sold in sizes. It opens
+    the product's own guide image when it has one, otherwise the size guide page
+    chosen below or the page with the handle size-guide, otherwise the help text.
+  endcomment
   assign guide_page = s.size_guide
+  if guide_page == blank
+    assign guide_page = pages['size-guide']
+  endif
+  assign has_sizes = false
+  for option_name in product.options
+    assign option_lower = option_name | downcase
+    if option_lower contains 'size'
+      assign has_sizes = true
+    endif
+  endfor
 
   assign has_guide = false
-  if guide_value != blank or guide_page != blank
+  if guide_value != blank or guide_page.content != blank
+    assign has_guide = true
+  elsif has_sizes and s.guide_help != blank
     assign has_guide = true
   endif
+
+  comment
+    Pay-later line: [amount] becomes a third of the price.
+  endcomment
+  assign pay_later_third = current.price | divided_by: 3.0 | ceil | money | strip_html
+  assign pay_later_line = settings.pay_later_text | replace: '[amount]', pay_later_third
   assign guide_id = 'size-guide-' | append: section.id
 
   comment
@@ -36,6 +70,11 @@
       break
     endif
   endfor
+
+  capture rule_rows
+    render 'upsell-rows', product: product, limit: s.addons_limit, no_form: false
+  endcapture
+  assign rule_rows = rule_rows | strip
 -%}
 <section class="section product" data-product>
   <div class="page-width product__grid">
@@ -111,7 +150,12 @@
         {% render 'price', product: product, variant: current %}
       </div>
       {%- if settings.pay_later_text != blank -%}
-        <p class="product__note" data-reveal style="--i: 2">{{ settings.pay_later_text | escape }}</p>
+        <p class="pay-later" data-reveal style="--i: 2">
+          {%- if settings.pay_later_brand != blank -%}
+            <span class="pay-later__brand">{{ settings.pay_later_brand | escape }}</span>
+          {%- endif -%}
+          <span data-pay-later>{{ pay_later_line | escape }}</span>
+        </p>
       {%- endif -%}
 
       {%- if s.show_stock -%}
@@ -223,7 +267,12 @@
           data-addons
           data-url="{{ routes.product_recommendations_url }}?section_id=product-addons&product_id={{ product.id }}&limit={{ s.addons_limit }}&intent=complementary"
         >
-          {%- if set_collection != blank and set_collection.products.size > 1 -%}
+          {%- if rule_rows != blank -%}
+            <div class="addons" data-addons-content>
+              <p class="addons__heading">{{ s.addons_heading | escape }}</p>
+              <ul class="addons__list" role="list">{{ rule_rows }}</ul>
+            </div>
+          {%- elsif set_collection != blank and set_collection.products.size > 1 -%}
             <div class="addons" data-addons-content>
               <p class="addons__heading">{{ s.addons_heading | escape }}</p>
               <ul class="addons__list" role="list">
@@ -324,7 +373,7 @@
         </div>
         <div class="modal__body">
           {%- if guide_value != blank -%}
-            {%- if guide_field.type != 'file_reference' -%}
+            {%- if guide_is_file == false -%}
               <img class="modal__image" src="{{ guide_value | escape }}" alt="{{ product.title | escape }} size guide" width="1600" height="1200" loading="lazy">
             {%- elsif guide_value.media_type == 'generic_file' or guide_value.media_type == 'video' -%}
               <p><a class="link-arrow" href="{{ guide_value.url }}" target="_blank" rel="noopener">Open the size guide</a></p>
@@ -335,7 +384,7 @@
                 | image_tag: widths: '600, 900, 1200, 1800, 2400', sizes: '(min-width: 990px) 900px, 100vw', loading: 'lazy', class: 'modal__image', alt: 'Size guide'
               }}
             {%- endif -%}
-          {%- else -%}
+          {%- elsif guide_page.content != blank -%}
             <div class="rte">{{ guide_page.content }}</div>
           {%- endif -%}
           {%- if s.guide_help != blank -%}
@@ -352,6 +401,7 @@
         {%- capture price_html -%}
           {% render 'price', product: product, variant: variant %}
         {%- endcapture -%}
+        {%- assign variant_third = variant.price | divided_by: 3.0 | ceil | money | strip_html -%}
         {%- capture stock_html -%}
           {% render 'stock', variant: variant, threshold: s.low_stock_threshold %}
         {%- endcapture -%}
@@ -361,7 +411,8 @@
           "available": {{ variant.available | json }},
           "media": {{ variant.featured_media.id | json }},
           "price": {{ price_html | strip | json }},
-          "stock": {{ stock_html | strip | json }}
+          "stock": {{ stock_html | strip | json }},
+          "later": {{ settings.pay_later_text | replace: '[amount]', variant_third | json }}
         }
         {%- unless forloop.last -%},{%- endunless -%}
       {%- endfor -%}
@@ -386,7 +437,7 @@
     { "type": "range", "id": "low_stock_threshold", "label": "Show “Only N left” at or below", "info": "Uses Shopify's real stock count, and only for variants that track stock and cannot be oversold. Set to 0 to turn off.", "min": 0, "max": 10, "step": 1, "default": 5 },
     { "type": "text", "id": "dispatch_text", "label": "Dispatch message", "default": "Order by 1pm, Mon to Fri, for Tracked Express" },
     { "type": "header", "content": "Size guide" },
-    { "type": "paragraph", "content": "A “Size guide” button above the add to bag button opens a pop-up showing the image in the product's custom.size_guide_image metafield. Products without that metafield use the page below, if one is chosen." },
+    { "type": "paragraph", "content": "A “Size guide” button shows above the add to bag button on every product sold in sizes. It opens a pop-up showing the image in the product's custom.size_guide_image metafield. Products without that metafield use the page below, if one is chosen." },
     { "type": "text", "id": "guide_label", "label": "Button label", "default": "Size guide" },
     { "type": "page", "id": "size_guide", "label": "Fallback size guide page" },
     { "type": "text", "id": "guide_help", "label": "Help text under the guide", "default": "Between sizes? Email info@dogbarnyorkshire.com and we'll help you find the right fit." },

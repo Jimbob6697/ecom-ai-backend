@@ -24,6 +24,67 @@
   </div>
 </header>
 
+{%- liquid
+  comment
+    Sub-collections. A Category block whose collection is the one being viewed
+    turns this page into a chooser: its Sub-collection blocks show as tiles.
+  endcomment
+  assign sub_offset = -1
+  assign sub_count = 0
+  for block in section.blocks
+    if block.type == 'category' and block.settings.collection.handle == collection.handle and sub_offset == -1
+      assign sub_offset = forloop.index
+      assign counting = true
+      for candidate in section.blocks offset: forloop.index
+        if candidate.type != 'sub'
+          assign counting = false
+        endif
+        if counting
+          assign sub_count = sub_count | plus: 1
+        endif
+      endfor
+    endif
+  endfor
+  assign tiles_only = false
+  if sub_count > 0 and section.settings.sub_mode == 'tiles'
+    assign tiles_only = true
+  endif
+-%}
+{%- if sub_count > 0 -%}
+  <section class="section section--tight collection-subs">
+    <div class="page-width">
+      {%- if section.settings.sub_heading != blank -%}
+        <p class="section-label" data-reveal>{{ section.settings.sub_heading | escape }}</p>
+      {%- endif -%}
+      <ul class="directory__subs collection-subs__list" role="list">
+        {%- for sub in section.blocks offset: sub_offset limit: sub_count -%}
+          {%- liquid
+            assign sub_collection = sub.settings.collection
+            assign sub_title = sub.settings.title | default: sub_collection.title | default: 'Collection'
+            assign sub_image = sub.settings.image | default: sub_collection.featured_image | default: sub_collection.products.first.featured_media
+          -%}
+          <li data-reveal style="--i: {{ forloop.index0 | modulo: 4 }}" {{ sub.shopify_attributes }}>
+            <a class="directory-sub" href="{{ sub.settings.link | default: sub_collection.url | default: routes.collections_url }}">
+              <span class="directory-sub__media">
+                {%- if sub_image != blank -%}
+                  {{ sub_image | image_url: width: 1000 | image_tag: widths: '300, 500, 700, 1000', sizes: '(min-width: 750px) 25vw, 50vw', loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  {% render 'art', index: forloop.index, icon: 'paw' %}
+                {%- endif -%}
+              </span>
+              <span class="directory-sub__title">{{ sub_title | escape }}</span>
+              {%- if sub_collection.products_count > 0 -%}
+                <span class="directory-sub__caption">{{ 'collections.count' | t: count: sub_collection.products_count }}</span>
+              {%- endif -%}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- unless tiles_only -%}
 <section class="section section--tight collection">
   <div class="page-width">
     {%- paginate collection.products by section.settings.per_page -%}
@@ -144,6 +205,8 @@
     {%- endif -%}
   </div>
 </section>
+{%- endunless -%}
+
 
 {% schema %}
 {
@@ -151,6 +214,19 @@
   "settings": [
     { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
     { "type": "checkbox", "id": "show_image", "label": "Show collection image behind the title", "default": true },
+    { "type": "header", "content": "Sub-collections" },
+    { "type": "paragraph", "content": "Add a Category block for a collection such as Fleeces, then Sub-collection blocks beneath it. Visitors to that collection then choose a sub-collection from tiles." },
+    {
+      "type": "select",
+      "id": "sub_mode",
+      "label": "On a collection with sub-collections, show",
+      "options": [
+        { "value": "tiles", "label": "Sub-collection tiles only" },
+        { "value": "both", "label": "Tiles, then every product" }
+      ],
+      "default": "tiles"
+    },
+    { "type": "text", "id": "sub_heading", "label": "Label above the tiles", "default": "Choose a style" },
     {
       "type": "select",
       "id": "description",
@@ -162,6 +238,24 @@
         { "value": "bottom", "label": "Below the products" }
       ],
       "default": "hidden"
+    }
+  ],
+  "max_blocks": 50,
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [{ "type": "collection", "id": "collection", "label": "Collection with sub-collections" }]
+    },
+    {
+      "type": "sub",
+      "name": "Sub-collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the collection name." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Leave empty to use the collection image or its first product photo." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Overrides the collection link." }
+      ]
     }
   ]
 }

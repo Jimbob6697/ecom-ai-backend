@@ -51,15 +51,7 @@ A link such as `/collections#fleeces` opens the page with that category already 
 
 ## Product tour (scroll animation)
 
-The home page has a **Product tour** section for the Adventurer Harness: the picture stays pinned while four selling points scroll past, and it turns as the visitor scrolls. It picks the best visual available:
-
-1. **3D model** — if the chosen product has a 3D model in its media (Products → the product → Media → add a `.glb` file), or you paste a `.glb` file URL into the section, the model rotates to the angle set on each selling point and moves closer or further away. The 3D viewer only downloads when the section is about to come into view.
-2. **360° spin** — add *Spin frame* blocks, one photo per angle (24 to 36 shots on a turntable), and the photos are scrubbed as the visitor scrolls.
-3. **Photos** — with neither of the above, each selling point shows its own photo (or the product's photos in order), wiping from one to the next with a slight turn. This is what shows today.
-
-**The theme does not include a 3D model of the harness.** One has to be made from the real product, by a 3D scanning or product-visualisation service, and exported as GLB (ideally under 10MB). Once it is uploaded to the product, the section switches to it automatically.
-
-Each selling point has a “turn to” angle and a distance for the 3D model, so you can point the camera at the handle, the buckle or the AirTag pouch. The section can be added to any page, including product templates.
+The scroll-driven product tour is no longer on the home page. The section is still in the theme (Add section → Product tour) if you want it later with the right product and a matching 3D model or photos.
 
 ## Product page
 
@@ -128,3 +120,45 @@ A three-question finder: which dog, what size, which colours. It then shows only
 Products with a single size show as "One size". Products on a size scale no Size block covers (for example numbered sizes 1–8) still appear, labelled "Choose your size" and linking to the product without a size selected. To pre-select those as well, add the numbers to the relevant Size blocks (for example Small = `S, SS, SW, 3`).
 
 The finder searches up to 250 products; pick a collection in **Products to search** to narrow it. The results link can be shared or bookmarked.
+
+## Shop menu, categories and sub-collections
+
+The header builds its own **Shop** menu, so it no longer depends on the Shopify navigation.
+
+- In the theme editor open **Header**. Each **Category** block is one entry (Fleeces, Rain Jackets, Harnesses…). **Sub-collection** blocks placed directly beneath a category nest under it. **Link** blocks add plain links such as About us and Delivery & returns.
+- Remove every Category block to go back to the Shopify menus.
+
+Categories with sub-collections lead to a chooser rather than a long product list:
+
+- A category that has its own collection (Fleeces, Daxie Collection) opens that collection page showing **sub-collection tiles only**. Set these up in the **Collection** section of the collection template: a Category block for the collection, with Sub-collection blocks beneath it. Switch "Tiles, then every product" on there if you would rather show both.
+- A category with no collection of its own (Rain Jackets, Harnesses, Collars & Leads) opens that category on the Collections page.
+
+The same grouping is used in three places (header, Collections page, collection template), so change it in each when you rename or add a category.
+
+Products that sit in the wrong collection in Shopify (for example anything in "Fleeces" that is not a fleece) are a collection setting in Shopify admin, not the theme. The tiles above avoid showing that catch-all list.
+
+## Upsells: "Pairs well with"
+
+**Theme settings → Upsells** holds one rule per line:
+
+    Drying Robe: Towel, Drying Gloves
+    Harness: Lead, Collar, Fleece
+
+For a product whose name contains the words before the colon, the theme offers one of each item after it. Each item is looked for in the **same colourway first**, so a Chestnut Trail robe gets the Chestnut Trail towel and gloves, then in a collection of that name (Leads, Collars). The first matching rule wins, so keep more specific names higher up.
+
+- The same rules drive the product page and the slide-out bag. In the bag, items already added are not offered again.
+- Dachshund products are paired with Dachshund products where they exist.
+- Complementary products set in Shopify's Search & Discovery app still take priority on the product page when you have set them.
+- With no matching rule, the product page shows other pieces from the same colourway and the bag uses its fallback collection.
+
+## Size guide
+
+A **Size guide** button now shows above Add to bag on every product sold in sizes. It opens the product's `custom.size_guide_image` (or `custom.size_guide`) image; without one, the page with the handle `size-guide` or the page chosen in the Product section; without either, your sizing help text.
+
+## Klarna
+
+The pay-later line under the price reads "Pay in 3 interest-free payments of £X" with a Klarna badge, and follows the selected size's price. Edit or remove it in **Theme settings → Reviews and trust**. Klarna also appears in the announcement bar, the home page trust row, the product trust badges and the bag.
+
+## About page
+
+If the About page has no text of its own in Shopify (it was built from sections in the old theme), the theme shows the brand story on it instead of a blank page. Edit the story and photo in the theme editor on that page, under **Page**.

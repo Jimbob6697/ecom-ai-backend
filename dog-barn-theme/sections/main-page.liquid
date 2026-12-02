@@ -1,16 +1,60 @@
+{%- liquid
+  assign s = section.settings
+  comment
+    Pages built with sections in a previous theme have no content of their own,
+    so they would be blank here. The story below fills in for the About page:
+    it shows when the page has no content and is the page chosen in the settings,
+    or its address contains the word story or about.
+  endcomment
+  assign show_story = false
+  if page.content == blank and s.story_text != blank
+    if s.story_page != blank and s.story_page.handle == page.handle
+      assign show_story = true
+    elsif page.handle contains 'story' or page.handle contains 'about'
+      assign show_story = true
+    endif
+  endif
+-%}
 <header class="page-hero">
   <div class="page-width page-width--narrow page-hero__content">
     <h1 class="page-hero__title" data-hero-line style="--i: 0">{{ page.title }}</h1>
   </div>
 </header>
-<section class="section section--tight">
-  <div class="page-width page-width--narrow rte" data-reveal>
-    {{ page.content }}
-  </div>
-</section>
+{%- if show_story -%}
+  <section class="section section--tight story">
+    <div class="page-width story__grid">
+      {%- if s.story_image != blank -%}
+        <div class="story__media" data-reveal>
+          {{ s.story_image | image_url: width: 1600 | image_tag: widths: '500, 800, 1200, 1600', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'eager', alt: s.story_image.alt }}
+        </div>
+      {%- endif -%}
+      <div class="story__text rte" data-reveal>
+        {{ s.story_text }}
+        {%- if s.story_button != blank -%}
+          <p><a class="button" href="{{ s.story_link | default: routes.collections_url }}">{{ s.story_button | escape }}</a></p>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- else -%}
+  <section class="section section--tight">
+    <div class="page-width page-width--narrow rte" data-reveal>
+      {{ page.content }}
+    </div>
+  </section>
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "Page"
+  "name": "Page",
+  "settings": [
+    { "type": "header", "content": "About page" },
+    { "type": "paragraph", "content": "If your About page has no text of its own in Shopify (Online Store → Pages), the story below is shown on it so it is never blank. Any page that has its own content shows that instead." },
+    { "type": "page", "id": "story_page", "label": "About page", "info": "Leave empty to use any page whose address contains “story” or “about”." },
+    { "type": "image_picker", "id": "story_image", "label": "Photo" },
+    { "type": "richtext", "id": "story_text", "label": "Story", "default": "<p>Meet the faces behind the brand.</p>" },
+    { "type": "text", "id": "story_button", "label": "Button label", "default": "Shop the collection" },
+    { "type": "url", "id": "story_link", "label": "Button link" }
+  ]
 }
 {% endschema %}

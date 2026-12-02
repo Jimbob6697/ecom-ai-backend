@@ -6,7 +6,62 @@
   if section.settings.logo_dark
     assign logo_class = 'site-header__logo-image site-header__logo-image--dark'
   endif
+
+  comment
+    Built-in shop menu. When the section has Category blocks, the main menu is
+    made from them instead of the Shopify menu: one "Shop" item that opens every
+    category with its sub-collections, followed by any Link blocks.
+  endcomment
+  assign built = false
+  for block in section.blocks
+    if block.type == 'category'
+      assign built = true
+      break
+    endif
+  endfor
 -%}
+{%- if built -%}
+  {%- capture shop_columns -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type != 'category' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- liquid
+        assign sub_count = 0
+        assign counting = true
+        for candidate in section.blocks offset: forloop.index
+          if candidate.type != 'sub'
+            assign counting = false
+          endif
+          if counting
+            assign sub_count = sub_count | plus: 1
+          endif
+        endfor
+        assign category_collection = block.settings.collection
+        assign category_title = block.settings.title | default: category_collection.title | default: 'Category'
+        assign category_handle = category_title | handleize
+        assign category_url = block.settings.link | default: category_collection.url
+        if category_url == blank
+          assign category_url = routes.collections_url | append: '#' | append: category_handle
+        endif
+      -%}
+      <div class="shop-menu__group" {{ block.shopify_attributes }}>
+        <a class="shop-menu__title" href="{{ category_url }}">{{ category_title | escape }}</a>
+        {%- if sub_count > 0 -%}
+          <ul role="list">
+            {%- for sub in section.blocks offset: forloop.index limit: sub_count -%}
+              <li {{ sub.shopify_attributes }}>
+                <a href="{{ sub.settings.link | default: sub.settings.collection.url | default: category_url }}">
+                  {{- sub.settings.title | default: sub.settings.collection.title | escape -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endif -%}
 {%- if section.settings.logo_dark -%}
   <svg class="logo-tint" width="0" height="0" aria-hidden="true" focusable="false">
     <filter id="logo-tint" color-interpolation-filters="sRGB">
@@ -15,7 +70,7 @@
     </filter>
   </svg>
 {%- endif -%}
-<header class="site-header{% if section.settings.sticky %} site-header--sticky{% endif %}" data-header>
+<header class="site-header site-header--{{ section.settings.scheme }}{% if section.settings.sticky %} site-header--sticky{% endif %}" data-header>
   <div class="site-header__bar page-width">
     <div class="site-header__side">
       <button
@@ -30,21 +85,36 @@
       </button>
       <nav class="site-nav" aria-label="Main">
         <ul class="site-nav__list" role="list">
-          {%- for link in menu.links -%}
+          {%- if built -%}
             <li class="site-nav__item">
-              <a
-                class="site-nav__link{% if link.active or link.child_active %} is-active{% endif %}"
-                href="{{ link.url }}"
-                {% if link.links.size > 0 %}
-                  data-flyout-trigger="flyout-a{{ forloop.index }}"
-                  aria-haspopup="true"
-                  aria-expanded="false"
-                {% endif %}
-              >
-                {{- link.title -}}
+              <a class="site-nav__link" href="{{ routes.collections_url }}" data-flyout-trigger="flyout-shop" aria-haspopup="true" aria-expanded="false">
+                {{- section.settings.shop_label | escape -}}
               </a>
             </li>
-          {%- endfor -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'link' and block.settings.label != blank -%}
+                <li class="site-nav__item" {{ block.shopify_attributes }}>
+                  <a class="site-nav__link" href="{{ block.settings.link | default: routes.root_url }}">{{ block.settings.label | escape }}</a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for link in menu.links -%}
+              <li class="site-nav__item">
+                <a
+                  class="site-nav__link{% if link.active or link.child_active %} is-active{% endif %}"
+                  href="{{ link.url }}"
+                  {% if link.links.size > 0 %}
+                    data-flyout-trigger="flyout-a{{ forloop.index }}"
+                    aria-haspopup="true"
+                    aria-expanded="false"
+                  {% endif %}
+                >
+                  {{- link.title -}}
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
         </ul>
       </nav>
     </div>
@@ -109,6 +179,12 @@
 
   <div class="flyout" data-flyout>
     <div class="flyout__inner">
+      {%- if built -%}
+        <div class="flyout__panel flyout__panel--shop page-width" id="flyout-shop" data-flyout-panel hidden>
+          <div class="shop-menu">{{ shop_columns }}</div>
+          <a class="shop-menu__all link-arrow" href="{{ routes.collections_url }}">{{ section.settings.shop_all_label | escape }}</a>
+        </div>
+      {%- endif -%}
       {%- for group in (1..2) -%}
         {%- liquid
           assign group_menu = menu
@@ -116,6 +192,8 @@
           if group == 2
             assign group_menu = menu_secondary
             assign group_key = 'b'
+          elsif built
+            assign group_menu = blank
           endif
         -%}
         {%- for link in group_menu.links -%}
@@ -189,11 +267,26 @@
   <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
     <nav class="mobile-menu__nav page-width" aria-label="Mobile">
       <ul role="list">
+        {%- if built -%}
+          <li style="--i: 0">
+            <details class="mobile-menu__details" open>
+              <summary>{{ section.settings.shop_label | escape }}{% render 'icon', name: 'plus' %}</summary>
+              <div class="shop-menu shop-menu--mobile">{{ shop_columns }}</div>
+            </details>
+          </li>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'link' and block.settings.label != blank -%}
+              <li style="--i: {{ forloop.index }}"><a href="{{ block.settings.link | default: routes.root_url }}">{{ block.settings.label | escape }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
         {%- for group in (1..2) -%}
           {%- liquid
             assign group_menu = menu
             if group == 2
               assign group_menu = menu_secondary
+            elsif built
+              assign group_menu = blank
             endif
           -%}
           {%- for link in group_menu.links -%}
@@ -232,12 +325,56 @@
   "class": "section-header",
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Logo" },
-    { "type": "checkbox", "id": "logo_dark", "label": "Tint the logo to the text colour", "info": "The header is white. Tick this if your logo file is cream or white so it stays visible.", "default": true },
-    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 70, "step": 2, "unit": "px", "default": 38 },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Bar colour",
+      "options": [
+        { "value": "dark", "label": "Brand colour, light text" },
+        { "value": "light", "label": "White, dark text" }
+      ],
+      "default": "dark"
+    },
+    { "type": "checkbox", "id": "logo_dark", "label": "Tint the logo to the text colour", "info": "Only needed on a white bar when your logo file is cream or white.", "default": false },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 20, "max": 80, "step": 2, "unit": "px", "default": 54 },
+    { "type": "header", "content": "Shop menu" },
+    { "type": "paragraph", "content": "Add Category blocks to build the Shop menu here. Put Sub-collection blocks directly beneath a category to nest them under it, and Link blocks for pages such as About us or Delivery & returns. With no Category blocks, the Shopify menus below are used instead." },
+    { "type": "text", "id": "shop_label", "label": "Shop menu label", "default": "Shop" },
+    { "type": "text", "id": "shop_all_label", "label": "View all label", "default": "View all collections" },
+    { "type": "header", "content": "Shopify menus" },
     { "type": "link_list", "id": "menu", "label": "Left menu", "default": "main-menu", "info": "Sits to the left of the logo. Up to five top-level links fit comfortably; with more, the header switches to a menu button." },
     { "type": "link_list", "id": "menu_secondary", "label": "Right menu", "info": "Optional. Two or three links such as Our Story or Delivery, shown to the right of the logo." },
     { "type": "link_list", "id": "search_menu", "label": "Search suggestions menu", "default": "main-menu" },
     { "type": "checkbox", "id": "sticky", "label": "Stick to top while scrolling", "default": true }
+  ],
+  "max_blocks": 50,
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the collection name." },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Where the category links. Leave empty for a category that only groups sub-collections: it then opens that category on the Collections page." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Overrides the collection link." }
+      ]
+    },
+    {
+      "type": "sub",
+      "name": "Sub-collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the collection name." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Overrides the collection link." }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "About us" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
   ]
 }
 {% endschema %}

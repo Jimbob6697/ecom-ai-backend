@@ -22,9 +22,9 @@
         "award": {
           "type": "badge",
           "settings": {
-            "icon": "award",
-            "title": "2026 finalist",
-            "text": "Best Pet Business"
+            "icon": "shield",
+            "title": "Pay later with Klarna",
+            "text": "3 interest-free payments"
           }
         },
         "shipping": {

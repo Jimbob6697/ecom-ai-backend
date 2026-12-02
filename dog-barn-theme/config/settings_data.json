@@ -17,7 +17,7 @@
     "review_score": "4.9",
     "review_label": "Excellent",
     "review_source": "Trustpilot",
-    "pay_later_text": "Pay in 3 interest-free payments with Klarna.",
+    "pay_later_text": "Pay in 3 interest-free payments of [amount].",
     "card_second_image": true,
     "card_show_type": false,
     "card_ratio": "1",
@@ -35,11 +35,13 @@
         "type": "cart-drawer",
         "settings": {
           "upsell_collection": "poo-bag-holders",
-          "upsell_heading": "Add a little extra",
-          "upsell_limit": 2,
+          "upsell_heading": "Pairs well with",
+          "upsell_limit": 3,
           "show_trust": true
         }
       }
-    }
+    },
+    "upsell_rules": "Drying Robe: Towel, Drying Gloves\nTowel: Drying Gloves, Drying Robe\nDrying Gloves: Towel, Drying Robe\nHarness: Lead, Collar, Fleece\nRain Jacket: Harness, Lead, Towel\nSherpa: Harness, Lead, Collar\nFleece: Harness, Lead, Snood\nHoodie: Hat, Poo Bag Holder\nCollar: Lead, Poo Bag Holder, Bow Tie\nLead: Collar, Poo Bag Holder, Harness",
+    "pay_later_brand": "Klarna"
   }
 }

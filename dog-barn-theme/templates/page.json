@@ -1,4 +1,15 @@
 {
-  "sections": { "main": { "type": "main-page", "settings": {} } },
-  "order": ["main"]
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "story_image": "shopify://shop_images/IMG_6118_fc98fded-3674-43a7-b86d-28b37667050a.jpg",
+        "story_button": "Shop the collection",
+        "story_text": "<p>Meet the faces behind Dog Barn Yorkshire: Paul, Bobbi, and our trio of furry companions, Honey, Dora and Bertie.</p><p>Paul hails from Holmfirth in Yorkshire, and I'm from Manchester in Lancashire. Our three cavapoochons, aged 2 to 6, are our world and they've inspired us to take the leap into creating something we've always dreamed of. It's so nice to meet you.</p><p>Our brand is built from the heart, driven by our love for dogs (ours and every other pup we meet), Paul's deep-rooted love for Yorkshire, and the countryside life we adore. Living in a barn surrounded by nature, it was the perfect backdrop for what's to come.</p><p>Our aim is to create luxurious dog apparel for any adventure, so whether you are strolling through a countryside village or running through some muddy woods, Dog Barn will have your back.</p><p>Follow us on Instagram @dogbarn.yorkshire and TikTok @dogbarnyorkshire for all the good stuff at Dog Barn HQ.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
 }
