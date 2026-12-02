@@ -11,20 +11,33 @@
         <p class="epdp-intro__text">{{ s.text | escape }}</p>
       {%- endif -%}
     </header>
-    <div class="epdp-features__grid">
+    {%- comment -%}
+      With "Reveal features on scroll" on, the script keeps the photo in view and
+      brings each feature in as the visitor scrolls. Without scripting, or with
+      reduced motion, it stays a plain list beside both photos.
+    {%- endcomment -%}
+    <div class="epdp-features__grid"{% if s.interactive %} data-epdp-features{% endif %}>
       {%- if s.image != blank or s.image_2 != blank -%}
-        <div class="epdp-features__media{% if s.image != blank and s.image_2 != blank %} epdp-features__media--pair{% endif %}" data-epdp-reveal>
+        <div class="epdp-features__media{% if s.image != blank and s.image_2 != blank %} epdp-features__media--pair{% endif %}">
           {%- if s.image != blank -%}
-            {{ s.image | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 30vw, 50vw', loading: 'lazy', alt: s.image.alt }}
+            <div class="epdp-features__photo is-active" data-epdp-photo="1">
+              {{ s.image | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: s.image.alt }}
+            </div>
           {%- endif -%}
           {%- if s.image_2 != blank -%}
-            {{ s.image_2 | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 30vw, 50vw', loading: 'lazy', alt: s.image_2.alt }}
+            <div class="epdp-features__photo" data-epdp-photo="2">
+              {{ s.image_2 | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 45vw, 100vw', loading: 'lazy', alt: s.image_2.alt }}
+            </div>
           {%- endif -%}
+          <div class="epdp-features__status" aria-hidden="true">
+            <p class="epdp-features__count"><span data-epdp-feature-count>01</span> / {{ section.blocks.size | prepend: '0' | slice: -2, 2 }}</p>
+            <div class="epdp-features__progress"><span data-epdp-feature-progress></span></div>
+          </div>
         </div>
       {%- endif -%}
       <ol class="epdp-features__list" role="list">
         {%- for block in section.blocks -%}
-          <li data-epdp-reveal {{ block.shopify_attributes }}>
+          <li data-epdp-feature data-photo="{{ block.settings.photo }}" {{ block.shopify_attributes }}>
             <span class="epdp-features__number">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
             <div>
               <h3>{{ block.settings.title | escape }}</h3>
@@ -38,6 +51,7 @@
     </div>
   </div>
 </section>
+<script src="{{ 'elansu-pdp.js' | asset_url }}" defer></script>
 
 {% schema %}
 {
@@ -45,6 +59,8 @@
   "tag": "div",
   "max_blocks": 8,
   "settings": [
+    { "type": "paragraph", "content": "As the visitor scrolls, the photo stays in view and each feature appears and takes focus in turn. Choose which photo each feature shows. With the option below off, or for visitors who have reduced motion turned on, it is a simple list beside both photos." },
+    { "type": "checkbox", "id": "interactive", "label": "Reveal features on scroll", "default": true },
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "How it works" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Big bust, big challenges? Not anymore" },
     { "type": "textarea", "id": "text", "label": "Text" },
@@ -68,7 +84,17 @@
       "name": "Feature",
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "A unique reinforced V-panel" },
-        { "type": "textarea", "id": "text", "label": "Text" }
+        { "type": "textarea", "id": "text", "label": "Text" },
+        {
+          "type": "select",
+          "id": "photo",
+          "label": "Photo to show",
+          "options": [
+            { "value": "1", "label": "First photo" },
+            { "value": "2", "label": "Second photo" }
+          ],
+          "default": "1"
+        }
       ]
     }
   ],

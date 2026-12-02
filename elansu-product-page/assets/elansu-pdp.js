@@ -1,5 +1,9 @@
 /* Elansu product page: band and cup picker, size finder, gallery, follow-along bar. */
 (() => {
+  // Several sections load this file; it only needs to run once.
+  if (window.elansuProductPage) return;
+  window.elansuProductPage = true;
+
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const CUP_ORDER = ['AA', 'A', 'B', 'C', 'D', 'DD', 'E', 'F', 'FF', 'G', 'GG', 'H', 'HH', 'J', 'JJ', 'K', 'KK', 'L'];
@@ -299,8 +303,47 @@
     items.forEach((item) => observer.observe(item));
   }
 
+  /* Features: the photo stays put while each selling point appears and takes focus in turn. */
+  function initFeatures(root = document) {
+    $$('[data-epdp-features]', root).forEach((holder) => {
+      if (holder.dataset.ready) return;
+      holder.dataset.ready = 'true';
+      const items = $$('[data-epdp-feature]', holder);
+      if (!items.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const photos = $$('[data-epdp-photo]', holder);
+      const count = $('[data-epdp-feature-count]', holder);
+      const progress = $('[data-epdp-feature-progress]', holder);
+      holder.classList.add('is-live');
+
+      const activate = (item) => {
+        const index = items.indexOf(item);
+        items.forEach((other, position) => {
+          other.classList.toggle('is-active', other === item);
+          other.classList.toggle('is-seen', position <= index);
+        });
+        const wanted = item.dataset.photo || '1';
+        const match = photos.find((photo) => photo.dataset.epdpPhoto === wanted) || photos[0];
+        photos.forEach((photo) => photo.classList.toggle('is-active', photo === match));
+        if (count) count.textContent = String(index + 1).padStart(2, '0');
+        if (progress) progress.style.transform = `scaleX(${(index + 1) / items.length})`;
+      };
+
+      // The item crossing the middle band of the screen is the one in focus.
+      // On small screens the photo is pinned across the top, so the band sits lower.
+      const small = window.matchMedia('(max-width: 989px)').matches;
+      const observer = new IntersectionObserver(
+        (entries) => entries.forEach((entry) => entry.isIntersecting && activate(entry.target)),
+        { rootMargin: small ? '-62% 0px -28% 0px' : '-45% 0px -45% 0px' }
+      );
+      items.forEach((item) => observer.observe(item));
+      activate(items[0]);
+    });
+  }
+
   const init = (root = document) => {
     $$('[data-epdp-product]', root).forEach(initProduct);
+    initFeatures(root);
     initReveal(root);
   };
   document.documentElement.classList.add('epdp-js');

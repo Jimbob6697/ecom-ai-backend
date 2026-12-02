@@ -11,7 +11,7 @@ It is a set of files to add to the theme, not a new theme: nothing in the curren
 | `templates/product.elansu.json` | The page: which sections, in what order, with Elansu's copy filled in |
 | `sections/elansu-product.liquid` | Photos, price, colour, band and cup picker, size finder, add to bag |
 | `sections/elansu-proof.liquid` | The 62% bounce reduction result and headline facts |
-| `sections/elansu-features.liquid` | How the bra works, feature by feature |
+| `sections/elansu-features.liquid` | How the bra works: the photo stays in view while each selling point appears as you scroll |
 | `sections/elansu-compare.liquid` | What you may be used to, against Elansu |
 | `sections/elansu-story.liquid` | Photo or video beside text (used for activities and the founder story) |
 | `sections/elansu-reviews.liquid` | Customer quotes, customer photos and a slot for a reviews app |
@@ -39,6 +39,10 @@ Work on a copy so the live site is untouched until you are happy.
 - **Stock line** uses Shopify's real stock figure, and only says "Only N left" at or below the number you set.
 - **Dispatch** has its own panel, so the product name no longer needs "(ships in 1-2 weeks)" in it. Anything in brackets at the end of the product name is left out of the heading automatically.
 - **Add to bag** is a standard Shopify product form, so it works with the theme's bag as any product form does. A bar with the chosen size and the button follows the page once the main button scrolls away.
+
+## The scrolling features section
+
+In "Big bust, big challenges? Not anymore" the photo stays pinned while each selling point appears and takes focus in turn, with a counter and progress line. Each feature has a **Photo to show** setting, so the front photo is shown for front features and the back photo for back ones. Untick **Reveal features on scroll** for a plain list. Visitors who have reduced motion turned on always get the plain list.
 
 ## Things to set after installing
 

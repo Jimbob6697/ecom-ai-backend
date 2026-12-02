@@ -149,49 +149,56 @@
         "text": "Tailored to fuller busts. Support where you need it, style where you want it, and comfort everywhere in between.",
         "image": "shopify://shop_images/Elansu_sports_bra_features_front.png",
         "image_2": "shopify://shop_images/Elansu_sports_bra_for_fuller_busts_features_back.png",
-        "scheme": "light"
+        "scheme": "light",
+        "interactive": true
       },
       "blocks": {
         "feature-1": {
           "type": "feature",
           "settings": {
             "title": "A unique reinforced V-panel",
-            "text": "Works with advanced fabric technology to anchor and stabilise your bust, for 62% bounce reduction."
+            "text": "Works with advanced fabric technology to anchor and stabilise your bust, for 62% bounce reduction.",
+            "photo": "1"
           }
         },
         "feature-2": {
           "type": "feature",
           "settings": {
             "title": "An encapsulating design",
-            "text": "Lifts and separates for a flattering shape and unstoppable support. No “uni-boob” flattening."
+            "text": "Lifts and separates for a flattering shape and unstoppable support. No “uni-boob” flattening.",
+            "photo": "1"
           }
         },
         "feature-3": {
           "type": "feature",
           "settings": {
             "title": "Plush padded shoulder straps",
-            "text": "Comfortable through every workout, without digging or slipping. Goodbye, sore shoulders."
+            "text": "Comfortable through every workout, without digging or slipping. Goodbye, sore shoulders.",
+            "photo": "2"
           }
         },
         "feature-4": {
           "type": "feature",
           "settings": {
             "title": "A wide, no-roll underband",
-            "text": "Stays in place no matter your moves."
+            "text": "Stays in place no matter your moves.",
+            "photo": "2"
           }
         },
         "feature-5": {
           "type": "feature",
           "settings": {
             "title": "Snap-in adjusters",
-            "text": "A custom fit that won't slide out of place, with no lingerie clips or seams that dig in."
+            "text": "A custom fit that won't slide out of place, with no lingerie clips or seams that dig in.",
+            "photo": "2"
           }
         },
         "feature-6": {
           "type": "feature",
           "settings": {
             "title": "Breathable, eco-friendly fabric",
-            "text": "Wicks moisture, dries quickly and holds its shape, all while being kind to the planet."
+            "text": "Wicks moisture, dries quickly and holds its shape, all while being kind to the planet.",
+            "photo": "1"
           }
         }
       },
