@@ -1,0 +1,95 @@
+{{ 'elansu-pdp.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign filled = 0
+  for block in section.blocks
+    if block.type == 'quote' and block.settings.text != blank
+      assign filled = filled | plus: 1
+    endif
+  endfor
+-%}
+<section class="epdp epdp-reviews epdp-scheme--{{ s.scheme }}" id="epdp-reviews">
+  <div class="epdp-wrap">
+    <header class="epdp-intro epdp-intro--center" data-epdp-reveal>
+      {%- if s.eyebrow != blank -%}
+        <p class="epdp-eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="epdp-heading">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}
+        <p class="epdp-intro__text">{{ s.text | escape }}</p>
+      {%- endif -%}
+    </header>
+    {%- if filled > 0 -%}
+      <ul class="epdp-reviews__grid" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'quote' and block.settings.text != blank -%}
+            <li data-epdp-reveal {{ block.shopify_attributes }}>
+              <figure class="epdp-quote">
+                {%- if block.settings.highlight != blank -%}
+                  <p class="epdp-quote__highlight">{{ block.settings.highlight | escape }}</p>
+                {%- endif -%}
+                <blockquote>{{ block.settings.text | escape }}</blockquote>
+                <figcaption>
+                  <strong>{{ block.settings.author | escape }}</strong>
+                  {%- if block.settings.detail != blank -%}
+                    <span>{{ block.settings.detail | escape }}</span>
+                  {%- endif -%}
+                </figcaption>
+              </figure>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if s.image != blank -%}
+      <div class="epdp-reviews__image" data-epdp-reveal>
+        {{ s.image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1800', sizes: '(min-width: 990px) 900px, 100vw', loading: 'lazy', alt: s.image.alt }}
+      </div>
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}
+        <div class="epdp-reviews__app">{% render block %}</div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elansu reviews",
+  "tag": "div",
+  "max_blocks": 9,
+  "settings": [
+    { "type": "paragraph", "content": "Use customers' own words, and say who they are. Add your reviews app's block here to show verified reviews beneath." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "In their words" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What women say after wearing it" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Customer photos" },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "tint", "label": "Tinted" },
+        { "value": "light", "label": "Light" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "tint"
+    }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        { "type": "text", "id": "highlight", "label": "Pulled-out line", "info": "A few words from the quote, shown large." },
+        { "type": "textarea", "id": "text", "label": "Quote", "info": "Left empty, the block is not shown." },
+        { "type": "text", "id": "author", "label": "Name" },
+        { "type": "text", "id": "detail", "label": "Detail", "info": "For example their sport, or that they were a wear tester." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Elansu reviews", "blocks": [{ "type": "quote" }] }]
+}
+{% endschema %}

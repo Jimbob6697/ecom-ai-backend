@@ -1,0 +1,84 @@
+{{ 'elansu-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="epdp epdp-proof epdp-scheme--{{ s.scheme }}">
+  <div class="epdp-wrap epdp-proof__grid{% if s.video == blank and s.image == blank %} epdp-proof__grid--solo{% endif %}">
+    <div class="epdp-proof__copy" data-epdp-reveal>
+      {%- if s.eyebrow != blank -%}
+        <p class="epdp-eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if s.figure != blank -%}
+        <p class="epdp-proof__figure">{{ s.figure | escape }}</p>
+      {%- endif -%}
+      <h2 class="epdp-heading">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}
+        <div class="epdp-rte">{{ s.text }}</div>
+      {%- endif -%}
+      {%- if s.source != blank -%}
+        <p class="epdp-proof__source">{{ s.source | escape }}</p>
+      {%- endif -%}
+    </div>
+    {%- if s.video != blank or s.image != blank -%}
+      <figure class="epdp-proof__media" data-epdp-reveal>
+        {%- if s.video != blank -%}
+          {{ s.video | video_tag: image_size: '1200x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+        {%- else -%}
+          {{ s.image | image_url: width: 1600 | image_tag: widths: '500, 800, 1200, 1600', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'lazy', alt: s.image.alt }}
+        {%- endif -%}
+        {%- if s.caption != blank -%}
+          <figcaption>{{ s.caption | escape }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endif -%}
+  </div>
+  {%- if section.blocks.size > 0 -%}
+    <ul class="epdp-wrap epdp-stats" role="list">
+      {%- for block in section.blocks -%}
+        <li data-epdp-reveal {{ block.shopify_attributes }}>
+          <strong>{{ block.settings.value | escape }}</strong>
+          <span>{{ block.settings.label | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Elansu proof",
+  "tag": "div",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "paragraph", "content": "Your headline test result, with the evidence beside it. Only state figures you can support, and say where they come from." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Professionally tested" },
+    { "type": "text", "id": "figure", "label": "Big figure", "default": "62%" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "less bounce. Uncompromising support for unbelievable confidence." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "source", "label": "Where the figure comes from", "info": "For example who ran the test and when." },
+    { "type": "video", "id": "video", "label": "Video" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Shown when no video is added." },
+    { "type": "text", "id": "caption", "label": "Caption" },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "dark", "label": "Dark" },
+        { "value": "tint", "label": "Tinted" },
+        { "value": "light", "label": "Light" }
+      ],
+      "default": "dark"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Figure", "default": "DD–H" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Cup sizes" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Elansu proof" }]
+}
+{% endschema %}

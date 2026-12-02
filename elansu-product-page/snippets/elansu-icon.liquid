@@ -1,0 +1,35 @@
+{%- comment -%}
+  Line icons for the Elansu product page. Usage: {% render 'elansu-icon', name: 'check' %}
+{%- endcomment -%}
+<svg class="epdp-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case name -%}
+    {%- when 'check' -%}
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    {%- when 'swap' -%}
+      <path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>
+    {%- when 'truck' -%}
+      <path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>
+    {%- when 'leaf' -%}
+      <path d="M5 19c0-8 5-13 14-13 0 9-5 14-13 13zM5 19l8-8"/>
+    {%- when 'shield' -%}
+      <path d="M12 3 5 6v5.5c0 4.5 3 7.7 7 9.5 4-1.8 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15 10.5"/>
+    {%- when 'ruler' -%}
+      <path d="m3 16 13-13 5 5L8 21zM7 12l2 2M10 9l2 2M13 6l2 2"/>
+    {%- when 'heart' -%}
+      <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>
+    {%- when 'star' -%}
+      <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9L3.500 9.700l5.900-.8z"/>
+    {%- when 'chat' -%}
+      <path d="M4 5h16v11H9l-5 4z"/>
+    {%- when 'clock' -%}
+      <circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/>
+    {%- when 'plus' -%}
+      <path d="M12 5v14M5 12h14"/>
+    {%- when 'close' -%}
+      <path d="m6 6 12 12M18 6 6 18"/>
+    {%- when 'cross' -%}
+      <path d="m7 7 10 10M17 7 7 17"/>
+    {%- else -%}
+      <circle cx="12" cy="12" r="8.5"/>
+  {%- endcase -%}
+</svg>

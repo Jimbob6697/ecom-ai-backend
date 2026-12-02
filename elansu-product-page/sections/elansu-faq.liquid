@@ -1,0 +1,63 @@
+{{ 'elansu-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="epdp epdp-faq epdp-scheme--{{ s.scheme }}">
+  <div class="epdp-wrap epdp-faq__grid">
+    <header class="epdp-intro" data-epdp-reveal>
+      {%- if s.eyebrow != blank -%}
+        <p class="epdp-eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="epdp-heading">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}
+        <div class="epdp-rte">{{ s.text }}</div>
+      {%- endif -%}
+      {%- if s.link_label != blank and s.link != blank -%}
+        <a class="epdp-button epdp-button--outline" href="{{ s.link }}">{{ s.link_label | escape }}</a>
+      {%- endif -%}
+    </header>
+    <div class="epdp-accordion" data-epdp-reveal>
+      {%- for block in section.blocks -%}
+        <details class="epdp-accordion__item" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question | escape }}{% render 'elansu-icon', name: 'plus' %}</summary>
+          <div class="epdp-accordion__content epdp-rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elansu questions",
+  "tag": "div",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Good to know" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions, answered" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_label", "label": "Button label", "default": "Visit our FAQs" },
+    { "type": "url", "id": "link", "label": "Button link" },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "tint", "label": "Tinted" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "light"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Is your size not available yet?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Sign up to be the first to know when your size drops.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Elansu questions", "blocks": [{ "type": "question" }] }]
+}
+{% endschema %}

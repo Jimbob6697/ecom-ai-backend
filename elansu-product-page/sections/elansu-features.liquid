@@ -1,0 +1,77 @@
+{{ 'elansu-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="epdp epdp-features epdp-scheme--{{ s.scheme }}">
+  <div class="epdp-wrap">
+    <header class="epdp-intro" data-epdp-reveal>
+      {%- if s.eyebrow != blank -%}
+        <p class="epdp-eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="epdp-heading">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}
+        <p class="epdp-intro__text">{{ s.text | escape }}</p>
+      {%- endif -%}
+    </header>
+    <div class="epdp-features__grid">
+      {%- if s.image != blank or s.image_2 != blank -%}
+        <div class="epdp-features__media{% if s.image != blank and s.image_2 != blank %} epdp-features__media--pair{% endif %}" data-epdp-reveal>
+          {%- if s.image != blank -%}
+            {{ s.image | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 30vw, 50vw', loading: 'lazy', alt: s.image.alt }}
+          {%- endif -%}
+          {%- if s.image_2 != blank -%}
+            {{ s.image_2 | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '(min-width: 990px) 30vw, 50vw', loading: 'lazy', alt: s.image_2.alt }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <ol class="epdp-features__list" role="list">
+        {%- for block in section.blocks -%}
+          <li data-epdp-reveal {{ block.shopify_attributes }}>
+            <span class="epdp-features__number">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <div>
+              <h3>{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.text != blank -%}
+                <p>{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elansu features",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Big bust, big challenges? Not anymore" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "image_picker", "id": "image_2", "label": "Second photo" },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "tint", "label": "Tinted" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "light"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "A unique reinforced V-panel" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Elansu features", "blocks": [{ "type": "feature" }, { "type": "feature" }] }]
+}
+{% endschema %}

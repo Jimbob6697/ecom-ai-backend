@@ -1,0 +1,67 @@
+{{ 'elansu-pdp.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="epdp epdp-compare epdp-scheme--{{ s.scheme }}">
+  <div class="epdp-wrap epdp-wrap--narrow">
+    <header class="epdp-intro epdp-intro--center" data-epdp-reveal>
+      {%- if s.eyebrow != blank -%}
+        <p class="epdp-eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="epdp-heading">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}
+        <p class="epdp-intro__text">{{ s.text | escape }}</p>
+      {%- endif -%}
+    </header>
+    <div class="epdp-compare__table" role="table" data-epdp-reveal>
+      <div class="epdp-compare__row epdp-compare__row--head" role="row">
+        <span role="columnheader" class="epdp-visually-hidden">Feature</span>
+        <span role="columnheader">{{ s.them_label | escape }}</span>
+        <span role="columnheader">{{ s.us_label | escape }}</span>
+      </div>
+      {%- for block in section.blocks -%}
+        <div class="epdp-compare__row" role="row" {{ block.shopify_attributes }}>
+          <span class="epdp-compare__topic" role="rowheader">{{ block.settings.topic | escape }}</span>
+          <span class="epdp-compare__them" role="cell">{% render 'elansu-icon', name: 'cross' %}{{ block.settings.them | escape }}</span>
+          <span class="epdp-compare__us" role="cell">{% render 'elansu-icon', name: 'check' %}{{ block.settings.us | escape }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Elansu comparison",
+  "tag": "div",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Curves, not compression" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why most sports bras let fuller busts down" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "them_label", "label": "First column", "default": "A typical compression bra" },
+    { "type": "text", "id": "us_label", "label": "Second column", "default": "Elansu" },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "tint", "label": "Tinted" },
+        { "value": "light", "label": "Light" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "tint"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "topic", "label": "Topic", "default": "Shape" },
+        { "type": "text", "id": "them", "label": "The usual", "default": "Flattens into one" },
+        { "type": "text", "id": "us", "label": "Yours", "default": "Lifts and separates" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Elansu comparison", "blocks": [{ "type": "row" }] }]
+}
+{% endschema %}

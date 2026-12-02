@@ -1,0 +1,464 @@
+{{ 'elansu-pdp.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign current = product.selected_or_first_available_variant
+  assign form_id = 'epdp-form-' | append: section.id
+  assign guide_id = 'epdp-guide-' | append: section.id
+
+  comment
+    The product name without a bracketed note, so "(ships in 1-2 weeks)" can be
+    shown as its own dispatch line instead of sitting in the heading.
+  endcomment
+  assign clean_title = product.title | split: ' (' | first
+  assign heading = s.heading | default: clean_title
+
+  comment
+    Which option is the colour and which is the bra size.
+  endcomment
+  assign colour_position = 0
+  assign size_position = 0
+  for option in product.options_with_values
+    assign option_name = option.name | downcase
+    if option_name contains 'colo'
+      assign colour_position = option.position
+    elsif option_name contains 'size'
+      assign size_position = option.position
+    endif
+  endfor
+
+  assign rating_value = product.metafields.reviews.rating.value.rating
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+
+  assign guide_page = s.guide_page
+  if guide_page == blank
+    assign guide_page = pages['size-guide']
+  endif
+-%}
+<section
+  class="epdp epdp-product"
+  data-epdp-product
+  data-colour-position="{{ colour_position }}"
+  data-size-position="{{ size_position }}"
+  data-low-stock="{{ s.low_stock_threshold }}"
+  data-finder-cups="{{ s.finder_cups | escape }}"
+  data-finder-offset="{{ s.finder_offset }}"
+  data-label-add="{{ s.add_label | escape }}"
+  data-label-sold-out="{{ s.sold_out_label | escape }}"
+  data-label-unavailable="{{ s.unavailable_label | escape }}"
+  data-label-low="{{ s.low_stock_text | escape }}"
+  data-label-in="{{ s.in_stock_text | escape }}"
+>
+  <div class="epdp-wrap epdp-product__grid">
+    {%- comment -%} Gallery {%- endcomment -%}
+    <div class="epdp-gallery" data-epdp-gallery>
+      <div class="epdp-gallery__stage" data-epdp-track>
+        {%- for media in product.media -%}
+          <div class="epdp-gallery__slide" data-media-id="{{ media.id }}">
+            {%- case media.media_type -%}
+              {%- when 'image' -%}
+                {%- liquid
+                  assign loading = 'lazy'
+                  if forloop.first
+                    assign loading = 'eager'
+                  endif
+                -%}
+                {{
+                  media
+                  | image_url: width: 1800
+                  | image_tag: widths: '400, 600, 800, 1100, 1400, 1800', sizes: '(min-width: 990px) 50vw, 100vw', loading: loading, alt: media.alt
+                }}
+              {%- when 'video' -%}
+                {{ media | video_tag: controls: true, image_size: '1400x' }}
+              {%- when 'external_video' -%}
+                {{ media | external_video_tag: loading: 'lazy' }}
+              {%- else -%}
+                {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: media.alt }}
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="epdp-gallery__thumbs" role="tablist" aria-label="Product photos">
+          {%- for media in product.media -%}
+            <button class="epdp-gallery__thumb{% if forloop.first %} is-active{% endif %}" type="button" role="tab" aria-label="Photo {{ forloop.index }}" data-epdp-thumb="{{ forloop.index0 }}">
+              {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if s.model_note != blank -%}
+        <p class="epdp-gallery__note">{{ s.model_note | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Buy box {%- endcomment -%}
+    <div class="epdp-buy">
+      {%- if s.eyebrow != blank -%}
+        <p class="epdp-eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="epdp-buy__title">{{ heading | escape }}</h1>
+
+      {%- if rating_value != blank and rating_count > 0 -%}
+        <a class="epdp-rating" href="#epdp-reviews">
+          <span class="epdp-stars" style="--rating: {{ rating_value }}" role="img" aria-label="{{ rating_value }} out of 5"></span>
+          <span>{{ rating_value | round: 1 }} · {{ rating_count }} reviews</span>
+        </a>
+      {%- endif -%}
+
+      <div class="epdp-buy__price">
+        <span data-epdp-price>{{ current.price | money }}</span>
+        {%- if s.price_note != blank -%}
+          <span class="epdp-buy__price-note">{{ s.price_note | escape }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == '@app' -%}
+          <div class="epdp-buy__app">{% render block %}</div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- assign has_benefit = false -%}
+      {%- capture benefits -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'benefit' and block.settings.text != blank -%}
+            {%- assign has_benefit = true -%}
+            <li {{ block.shopify_attributes }}>{% render 'elansu-icon', name: 'check' %}<span>{{ block.settings.text }}</span></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if has_benefit -%}
+        <ul class="epdp-benefits" role="list">{{ benefits }}</ul>
+      {%- endif -%}
+
+      {%- form 'product', product, id: form_id, class: 'epdp-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current.id }}" data-epdp-id>
+
+        {%- for option in product.options_with_values -%}
+          {%- if option.position == colour_position -%}
+            <fieldset class="epdp-option" data-epdp-option="{{ option.position }}">
+              <legend class="epdp-option__legend">{{ option.name }}: <strong data-epdp-current>{{ option.selected_value }}</strong></legend>
+              <div class="epdp-swatches">
+                {%- for value in option.values -%}
+                  {%- liquid
+                    assign swatch = ''
+                    if value.swatch.color
+                      assign swatch = value.swatch.color
+                    else
+                      assign rows = s.swatch_colours | newline_to_br | split: '<br />'
+                      for row in rows
+                        assign pair = row | strip | split: ':'
+                        assign key = pair[0] | strip | downcase
+                        assign value_lower = value | downcase
+                        if key == value_lower
+                          assign swatch = pair[1] | strip
+                        endif
+                      endfor
+                    endif
+                  -%}
+                  <label class="epdp-swatch" style="--swatch: {{ swatch | default: '#c9beaa' }}">
+                    <input type="radio" name="{{ section.id }}-colour" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %} data-epdp-colour>
+                    <span class="epdp-swatch__name">{{ value }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- elsif option.position == size_position -%}
+            <div class="epdp-option epdp-size" data-epdp-option="{{ option.position }}">
+              <div class="epdp-size__head">
+                <p class="epdp-option__legend">{{ s.size_label | escape }}: <strong data-epdp-current>{{ option.selected_value }}</strong></p>
+                <button class="epdp-link" type="button" data-epdp-open="{{ guide_id }}">{% render 'elansu-icon', name: 'ruler' %}{{ s.guide_label | escape }}</button>
+              </div>
+
+              {%- comment -%}
+                The script turns this list into two rows, band then cup. Without
+                scripting it stays a normal menu, so the page still works.
+              {%- endcomment -%}
+              <label class="epdp-size__select">
+                <span class="epdp-visually-hidden">{{ option.name }}</span>
+                <select data-epdp-size-select>
+                  {%- for value in option.values -%}
+                    <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
+                  {%- endfor -%}
+                </select>
+              </label>
+              <div class="epdp-size__picker" data-epdp-picker hidden>
+                <div class="epdp-size__row">
+                  <p class="epdp-size__label">{{ s.band_label | escape }}</p>
+                  <div class="epdp-chips" data-epdp-bands role="radiogroup" aria-label="{{ s.band_label | escape }}"></div>
+                </div>
+                <div class="epdp-size__row">
+                  <p class="epdp-size__label">{{ s.cup_label | escape }}</p>
+                  <div class="epdp-chips" data-epdp-cups role="radiogroup" aria-label="{{ s.cup_label | escape }}"></div>
+                </div>
+              </div>
+              {%- if s.fit_note != blank -%}
+                <p class="epdp-size__note">{{ s.fit_note }}</p>
+              {%- endif -%}
+            </div>
+          {%- else -%}
+            <label class="epdp-option epdp-option--plain" data-epdp-option="{{ option.position }}">
+              <span class="epdp-option__legend">{{ option.name }}</span>
+              <select data-epdp-plain>
+                {%- for value in option.values -%}
+                  <option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value }}</option>
+                {%- endfor -%}
+              </select>
+            </label>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <p class="epdp-stock" data-epdp-stock aria-live="polite"></p>
+
+        <div class="epdp-buy__actions">
+          <button class="epdp-button epdp-button--primary" type="submit" name="add" data-epdp-add {% unless current.available %}disabled{% endunless %}>
+            <span data-epdp-add-label>{% if current.available %}{{ s.add_label | escape }}{% else %}{{ s.sold_out_label | escape }}{% endif %}</span>
+            <span class="epdp-button__price" data-epdp-price>{{ current.price | money }}</span>
+          </button>
+          {%- if s.waitlist_link != blank -%}
+            <a class="epdp-button epdp-button--outline" href="{{ s.waitlist_link }}" data-epdp-waitlist {% if current.available %}hidden{% endif %}>{{ s.waitlist_label | escape }}</a>
+          {%- endif -%}
+        </div>
+        {%- if s.show_dynamic_checkout -%}
+          <div class="epdp-buy__dynamic">{{ form | payment_button }}</div>
+        {%- endif -%}
+      {%- endform -%}
+
+      {%- if s.dispatch_title != blank -%}
+        <div class="epdp-dispatch">
+          {% render 'elansu-icon', name: 'clock' %}
+          <div>
+            <p class="epdp-dispatch__title">{{ s.dispatch_title | escape }}</p>
+            {%- if s.dispatch_text != blank -%}
+              <p>{{ s.dispatch_text | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      <ul class="epdp-assurances" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'assurance' -%}
+            <li {{ block.shopify_attributes }}>
+              {% render 'elansu-icon', name: block.settings.icon %}
+              <span>
+                <strong>{{ block.settings.title | escape }}</strong>
+                {%- if block.settings.text != blank -%}
+                  <span>{{ block.settings.text | escape }}</span>
+                {%- endif -%}
+              </span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if s.fitting_link != blank and s.fitting_title != blank -%}
+        <a class="epdp-fitting" href="{{ s.fitting_link }}">
+          {% render 'elansu-icon', name: 'chat' %}
+          <span>
+            <strong>{{ s.fitting_title | escape }}</strong>
+            <span>{{ s.fitting_text | escape }}</span>
+          </span>
+        </a>
+      {%- endif -%}
+
+      <div class="epdp-accordion">
+        {%- if product.description != blank and s.show_description -%}
+          <details class="epdp-accordion__item" open>
+            <summary>{{ s.description_label | escape }}{% render 'elansu-icon', name: 'plus' %}</summary>
+            <div class="epdp-accordion__content epdp-rte">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'row' -%}
+            <details class="epdp-accordion__item" {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.heading | escape }}{% render 'elansu-icon', name: 'plus' %}</summary>
+              <div class="epdp-accordion__content epdp-rte">
+                {{ block.settings.text }}
+                {{ block.settings.page.content }}
+              </div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Bar that follows the page once the main button is out of view {%- endcomment -%}
+  <div class="epdp-bar" data-epdp-bar aria-hidden="true">
+    <div class="epdp-wrap epdp-bar__inner">
+      <p class="epdp-bar__title">
+        <strong>{{ heading | escape }}</strong>
+        <span data-epdp-summary>{{ current.title | escape }}</span>
+      </p>
+      <button class="epdp-button epdp-button--primary" type="submit" form="{{ form_id }}" tabindex="-1" data-epdp-add {% unless current.available %}disabled{% endunless %}>
+        <span data-epdp-add-label>{% if current.available %}{{ s.add_label | escape }}{% else %}{{ s.sold_out_label | escape }}{% endif %}</span>
+        <span class="epdp-button__price" data-epdp-price>{{ current.price | money }}</span>
+      </button>
+    </div>
+  </div>
+
+  {%- comment -%} Size guide pop-up, with the size finder {%- endcomment -%}
+  <dialog class="epdp-dialog" id="{{ guide_id }}" aria-labelledby="{{ guide_id }}-title" data-epdp-dialog>
+    <div class="epdp-dialog__panel">
+      <div class="epdp-dialog__head">
+        <h2 id="{{ guide_id }}-title">{{ s.guide_heading | escape }}</h2>
+        <button class="epdp-dialog__close" type="button" aria-label="Close" data-epdp-close>{% render 'elansu-icon', name: 'close' %}</button>
+      </div>
+      <div class="epdp-dialog__body">
+        {%- if s.show_finder -%}
+          <div class="epdp-finder" data-epdp-finder>
+            <h3>{{ s.finder_heading | escape }}</h3>
+            {%- if s.finder_text != blank -%}
+              <p>{{ s.finder_text | escape }}</p>
+            {%- endif -%}
+            <div class="epdp-finder__units" role="radiogroup" aria-label="Units">
+              <label><input type="radio" name="{{ section.id }}-unit" value="in" checked data-epdp-unit><span>Inches</span></label>
+              <label><input type="radio" name="{{ section.id }}-unit" value="cm" data-epdp-unit><span>Centimetres</span></label>
+            </div>
+            <div class="epdp-finder__fields">
+              <label>
+                <span>{{ s.finder_underband | escape }}</span>
+                <input type="number" inputmode="decimal" step="0.1" min="0" data-epdp-underband>
+              </label>
+              <label>
+                <span>{{ s.finder_bust | escape }}</span>
+                <input type="number" inputmode="decimal" step="0.1" min="0" data-epdp-bust>
+              </label>
+              <button class="epdp-button epdp-button--primary" type="button" data-epdp-find>{{ s.finder_button | escape }}</button>
+            </div>
+            <div class="epdp-finder__result" data-epdp-result hidden aria-live="polite">
+              <p data-epdp-result-text></p>
+              <button class="epdp-button epdp-button--outline" type="button" data-epdp-use hidden>{{ s.finder_use | escape }}</button>
+            </div>
+            <template data-epdp-msg="found">{{ s.finder_found | escape }}</template>
+            <template data-epdp-msg="unmade">{{ s.finder_unmade | escape }}</template>
+            <template data-epdp-msg="invalid">{{ s.finder_invalid | escape }}</template>
+          </div>
+        {%- endif -%}
+        {%- if guide_page.content != blank -%}
+          <div class="epdp-rte epdp-dialog__guide">{{ guide_page.content }}</div>
+        {%- endif -%}
+        {%- if s.fitting_link != blank and s.fitting_title != blank -%}
+          <p class="epdp-dialog__help"><a href="{{ s.fitting_link }}">{{ s.fitting_title | escape }}</a>. {{ s.fitting_text | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-epdp-variants>
+    [
+      {%- for variant in product.variants -%}
+        {%- liquid
+          assign stock = -1
+          if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny'
+            assign stock = variant.inventory_quantity
+          endif
+        -%}
+        { "id": {{ variant.id }}, "options": {{ variant.options | json }}, "available": {{ variant.available | json }}, "price": {{ variant.price | money | json }}, "stock": {{ stock }}, "media": {{ variant.featured_media.id | json }} }
+        {%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  </script>
+  <script type="application/ld+json">
+    {{ product | structured_data }}
+  </script>
+</section>
+<script src="{{ 'elansu-pdp.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Elansu product",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Line above the name", "default": "Engineered for DD–H cups, 28–38 bands" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the product name. Anything in brackets at the end of the name is left out." },
+    { "type": "text", "id": "price_note", "label": "Note beside the price", "default": "Tax included" },
+    { "type": "text", "id": "model_note", "label": "Note under the photos", "default": "Models are 30FF and 30DD." },
+    { "type": "header", "content": "Colour and size" },
+    { "type": "textarea", "id": "swatch_colours", "label": "Swatch colours", "info": "One per line, as name: colour. Used when the colour has no swatch set in Shopify.", "default": "Aurora rose: #c4566a\nNova noir: #1b1b1b" },
+    { "type": "text", "id": "size_label", "label": "Size label", "default": "Bra size" },
+    { "type": "text", "id": "band_label", "label": "Band label", "default": "Band" },
+    { "type": "text", "id": "cup_label", "label": "Cup label", "default": "Cup" },
+    { "type": "inline_richtext", "id": "fit_note", "label": "Note under the sizes", "default": "Start with your usual UK bra size. Between cups? Go up a cup. Between bands? Round up." },
+    { "type": "header", "content": "Size guide and size finder" },
+    { "type": "text", "id": "guide_label", "label": "Link label", "default": "Find my size" },
+    { "type": "text", "id": "guide_heading", "label": "Pop-up heading", "default": "Great support starts with the right fit" },
+    { "type": "page", "id": "guide_page", "label": "Size guide page", "info": "Its content is shown in the pop-up. Leave empty to use the page with the handle size-guide." },
+    { "type": "checkbox", "id": "show_finder", "label": "Show the size finder", "default": true },
+    { "type": "text", "id": "finder_heading", "label": "Finder heading", "default": "Two measurements, one starting point" },
+    { "type": "textarea", "id": "finder_text", "label": "Finder text", "default": "Measure firmly around your rib cage, directly beneath your bust. Then measure across the fullest part of your chest, without compressing." },
+    { "type": "text", "id": "finder_underband", "label": "Underband field label", "default": "Underband" },
+    { "type": "text", "id": "finder_bust", "label": "Bust field label", "default": "Bust" },
+    { "type": "text", "id": "finder_button", "label": "Finder button", "default": "Find my size" },
+    { "type": "text", "id": "finder_use", "label": "Use this size button", "default": "Select this size" },
+    { "type": "text", "id": "finder_found", "label": "Message when a size is found", "info": "[size] becomes the size.", "default": "Your measurements suggest [size]. It is a starting point: no two busts are the same." },
+    { "type": "text", "id": "finder_unmade", "label": "Message when the size is not made", "info": "[size] becomes the size.", "default": "Your measurements suggest [size], which we don't make yet. Book a virtual fitting and we'll help." },
+    { "type": "text", "id": "finder_invalid", "label": "Message when measurements are missing", "default": "Add both measurements to see a suggested size." },
+    { "type": "text", "id": "finder_cups", "label": "Cup order", "info": "Smallest first, separated by commas. Used by the finder.", "default": "DD,E,F,FF,G,GG,H" },
+    { "type": "number", "id": "finder_offset", "label": "Inches between band size and bust for the first cup", "info": "From your size chart: a 28DD has a 31 inch bust, so 3.", "default": 3 },
+    { "type": "header", "content": "Buying" },
+    { "type": "text", "id": "add_label", "label": "Add button", "default": "Add to bag" },
+    { "type": "text", "id": "sold_out_label", "label": "Sold out button", "default": "Coming soon" },
+    { "type": "text", "id": "unavailable_label", "label": "Unavailable button", "default": "Not available" },
+    { "type": "text", "id": "waitlist_label", "label": "Waitlist button", "default": "Join the waitlist" },
+    { "type": "url", "id": "waitlist_link", "label": "Waitlist link", "info": "Shown when the chosen size is not in stock." },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout button", "default": true },
+    { "type": "text", "id": "in_stock_text", "label": "In stock line", "default": "In stock" },
+    { "type": "text", "id": "low_stock_text", "label": "Low stock line", "info": "[count] becomes the number left. Uses Shopify's real stock figure.", "default": "Only [count] left in this size" },
+    { "type": "range", "id": "low_stock_threshold", "label": "Show the low stock line at or below", "min": 0, "max": 10, "step": 1, "default": 3 },
+    { "type": "header", "content": "Dispatch" },
+    { "type": "text", "id": "dispatch_title", "label": "Dispatch title", "default": "Made in small batches: ships in 1–2 weeks" },
+    { "type": "textarea", "id": "dispatch_text", "label": "Dispatch text", "default": "You'll get a confirmation email when it's dispatched. We aim for 2–3 working days for delivery after that." },
+    { "type": "header", "content": "Virtual fitting" },
+    { "type": "text", "id": "fitting_title", "label": "Title", "default": "Book a complimentary virtual fitting" },
+    { "type": "text", "id": "fitting_text", "label": "Text", "default": "Not sure on your size? We'll help you find it." },
+    { "type": "url", "id": "fitting_link", "label": "Link" },
+    { "type": "header", "content": "Details" },
+    { "type": "checkbox", "id": "show_description", "label": "Show the product description", "default": true },
+    { "type": "text", "id": "description_label", "label": "Description row title", "default": "About this bra" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "benefit",
+      "name": "Key benefit",
+      "limit": 4,
+      "settings": [{ "type": "inline_richtext", "id": "text", "label": "Text", "default": "<strong>62% bounce reduction</strong>, professionally tested" }]
+    },
+    {
+      "type": "assurance",
+      "name": "Reassurance",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "swap", "label": "Exchange" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "truck", "label": "Delivery" },
+            { "value": "star", "label": "Star" },
+            { "value": "ruler", "label": "Ruler" }
+          ],
+          "default": "swap"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Complimentary size exchanges" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Collapsible row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Delivery" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "page", "id": "page", "label": "Or show content from a page" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,518 @@
+{
+  "sections": {
+    "main": {
+      "type": "elansu-product",
+      "settings": {
+        "eyebrow": "Engineered for DD–H cups, 28–38 bands",
+        "heading": "The high-impact sports bra for larger busts",
+        "price_note": "Tax included",
+        "model_note": "Models are 30FF and 30DD.",
+        "swatch_colours": "Aurora rose: #c4566a\nNova noir: #1b1b1b",
+        "guide_page": "size-guide",
+        "waitlist_link": "shopify://pages/newsletter",
+        "fitting_link": "shopify://pages/contact",
+        "dispatch_title": "Made in small batches: ships in 1–2 weeks",
+        "dispatch_text": "You'll get a confirmation email when it's dispatched. We always aim for 2–3 working days for delivery after that.",
+        "description_label": "About this bra",
+        "show_description": true,
+        "low_stock_threshold": 3
+      },
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "text": "<strong>62% bounce reduction</strong>, professionally tested"
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "text": "<strong>Lifts and separates</strong> for a natural shape. No monoboob"
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "text": "<strong>No spilling, no squashing</strong>, no holding back"
+          }
+        },
+        "assurance-4": {
+          "type": "assurance",
+          "settings": {
+            "icon": "swap",
+            "title": "Complimentary size exchanges",
+            "text": "Grab yours risk-free"
+          }
+        },
+        "assurance-5": {
+          "type": "assurance",
+          "settings": {
+            "icon": "leaf",
+            "title": "Slow-batch, ethical production",
+            "text": "A small number of pieces per size"
+          }
+        },
+        "assurance-6": {
+          "type": "assurance",
+          "settings": {
+            "icon": "heart",
+            "title": "Female founded",
+            "text": "Designed by a fuller-bust woman, for fuller-bust women"
+          }
+        },
+        "row-7": {
+          "type": "row",
+          "settings": {
+            "heading": "Dispatch and delivery",
+            "text": "<p>Your sports bra could take 1–2 weeks to dispatch. Once it's dispatched, you'll receive a confirmation email and details on when your sports bra will reach you. We always aim for 2–3 working days for delivery.</p>"
+          }
+        },
+        "row-8": {
+          "type": "row",
+          "settings": {
+            "heading": "Size exchanges",
+            "text": "<p>Because we operate on a slow-batch, ethical production model, we only have a small number of pieces available per size. Grab yours risk-free with complimentary size exchanges.</p>"
+          }
+        },
+        "row-9": {
+          "type": "row",
+          "settings": {
+            "heading": "Is your size not available yet?",
+            "text": "<p>We're just getting started and couldn't launch every size yet. But we're growing fast. Sign up for our newsletter, Elansu Diaries, and be the first to know when your size drops.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "benefit-1",
+        "benefit-2",
+        "benefit-3",
+        "assurance-4",
+        "assurance-5",
+        "assurance-6",
+        "row-7",
+        "row-8",
+        "row-9"
+      ]
+    },
+    "proof": {
+      "type": "elansu-proof",
+      "settings": {
+        "eyebrow": "Professionally tested",
+        "figure": "62%",
+        "heading": "less bounce. Uncompromising support for unbelievable confidence.",
+        "text": "<p>When we say high-impact support, we mean it. Nova was professionally tested to reduce bounce by 62%, setting you free to run that extra mile or nail those burpees without a second thought.</p><p>A unique reinforced V-panel design and advanced fabric technology work together to anchor and stabilise your bust. No more painful bounce and absolutely no need to double up bras ever again.</p>",
+        "image": "shopify://shop_images/Elansu_Activewear_high_impact_sports_bra_for_fuller_busts.png",
+        "scheme": "dark"
+      },
+      "blocks": {
+        "stat-1": {
+          "type": "stat",
+          "settings": {
+            "value": "DD–H",
+            "label": "Cup sizes"
+          }
+        },
+        "stat-2": {
+          "type": "stat",
+          "settings": {
+            "value": "28–38",
+            "label": "Band sizes"
+          }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": {
+            "value": "1–2 weeks",
+            "label": "Small-batch dispatch"
+          }
+        },
+        "stat-4": {
+          "type": "stat",
+          "settings": {
+            "value": "Free",
+            "label": "Size exchanges"
+          }
+        }
+      },
+      "block_order": [
+        "stat-1",
+        "stat-2",
+        "stat-3",
+        "stat-4"
+      ]
+    },
+    "features": {
+      "type": "elansu-features",
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Big bust, big challenges? Not anymore",
+        "text": "Tailored to fuller busts. Support where you need it, style where you want it, and comfort everywhere in between.",
+        "image": "shopify://shop_images/Elansu_sports_bra_features_front.png",
+        "image_2": "shopify://shop_images/Elansu_sports_bra_for_fuller_busts_features_back.png",
+        "scheme": "light"
+      },
+      "blocks": {
+        "feature-1": {
+          "type": "feature",
+          "settings": {
+            "title": "A unique reinforced V-panel",
+            "text": "Works with advanced fabric technology to anchor and stabilise your bust, for 62% bounce reduction."
+          }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": {
+            "title": "An encapsulating design",
+            "text": "Lifts and separates for a flattering shape and unstoppable support. No “uni-boob” flattening."
+          }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": {
+            "title": "Plush padded shoulder straps",
+            "text": "Comfortable through every workout, without digging or slipping. Goodbye, sore shoulders."
+          }
+        },
+        "feature-4": {
+          "type": "feature",
+          "settings": {
+            "title": "A wide, no-roll underband",
+            "text": "Stays in place no matter your moves."
+          }
+        },
+        "feature-5": {
+          "type": "feature",
+          "settings": {
+            "title": "Snap-in adjusters",
+            "text": "A custom fit that won't slide out of place, with no lingerie clips or seams that dig in."
+          }
+        },
+        "feature-6": {
+          "type": "feature",
+          "settings": {
+            "title": "Breathable, eco-friendly fabric",
+            "text": "Wicks moisture, dries quickly and holds its shape, all while being kind to the planet."
+          }
+        }
+      },
+      "block_order": [
+        "feature-1",
+        "feature-2",
+        "feature-3",
+        "feature-4",
+        "feature-5",
+        "feature-6"
+      ]
+    },
+    "compare": {
+      "type": "elansu-compare",
+      "settings": {
+        "eyebrow": "Curves, not compression",
+        "heading": "Built to celebrate your shape, not flatten it",
+        "text": "Designed for fuller-bust women who need something made just for them.",
+        "them_label": "What you may be used to",
+        "us_label": "Elansu",
+        "scheme": "tint"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "topic": "Shape",
+            "them": "Flattens and squishes into one",
+            "us": "Lifts and separates for a natural shape"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "topic": "Bounce",
+            "them": "Doubling up bras to cope",
+            "us": "62% bounce reduction, professionally tested"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "topic": "Straps",
+            "them": "Digging in and sore shoulders",
+            "us": "Plush padded shoulder straps"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "topic": "Underband",
+            "them": "Rides up or rolls",
+            "us": "Wide, no-roll underband"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "topic": "Sizing",
+            "them": "Not made for a fuller bust",
+            "us": "Bra sizes from 28DD to 38H"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5"
+      ]
+    },
+    "activities": {
+      "type": "elansu-story",
+      "settings": {
+        "image": "shopify://shop_images/FINALSX-20.jpg",
+        "flip": true,
+        "eyebrow": "Made for movement",
+        "heading": "Empower every move",
+        "text": "<p>Secure, flattering support whether you're pacing a long-distance run, competing through explosive pivots on the court, chasing a personal best at HYROX, or galloping in the saddle.</p><p>It's more than just a high-impact sports bra; it's a statement: you deserve the best, and we've built it for you.</p>",
+        "scheme": "light"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "check",
+            "text": "Long-distance running"
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "check",
+            "text": "Court sports and explosive pivots"
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "check",
+            "text": "HYROX and high-intensity training"
+          }
+        },
+        "point-4": {
+          "type": "point",
+          "settings": {
+            "icon": "check",
+            "text": "Riding"
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3",
+        "point-4"
+      ]
+    },
+    "reviews": {
+      "type": "elansu-reviews",
+      "settings": {
+        "eyebrow": "In their words",
+        "heading": "What women say after wearing it",
+        "image": "shopify://shop_images/Elansu_sports_bra_customers.png",
+        "scheme": "tint"
+      },
+      "blocks": {
+        "quote-1": {
+          "type": "quote",
+          "settings": {
+            "highlight": "“I’m actually shocked with the amount of support.”",
+            "text": "I absolutely love how tight and secure my bust feels! I’m actually shocked with the amount of support I can have when wearing a sports bra. I really love the shape both front and back and where it sits on my chest because I’m not worrying that my cleavage is on show.",
+            "author": "Ami"
+          }
+        },
+        "quote-2": {
+          "type": "quote",
+          "settings": {
+            "highlight": "“Love the 2 boob look and no mono boob.”",
+            "text": "Love the neckline, love the support, doesn’t dig in to shoulders. The design is fab, love the 2 boob look and no mono boob. No black eyes during Zumba, proper mount climbers possible. Washes great, I’d wear it all day every day if I more of them.",
+            "author": "Anne"
+          }
+        },
+        "quote-3": {
+          "type": "quote",
+          "settings": {
+            "highlight": "“Comfortable, breathable and it gave me lift.”",
+            "text": "Given your product was a prototype and not an exact fit for me, I was impressed by it. I used the bra while playing 2 hours of netball and found the bra comfortable, breathable and it gave me lift. I felt I had less movement in this bra. I love the good quality material, I would absolutely love to buy this bra.",
+            "author": "Lynnie",
+            "detail": "Wore a prototype for netball"
+          }
+        }
+      },
+      "block_order": [
+        "quote-1",
+        "quote-2",
+        "quote-3"
+      ]
+    },
+    "fit": {
+      "type": "elansu-fit",
+      "settings": {
+        "eyebrow": "Find your fit",
+        "heading": "Great support starts with the right fit",
+        "text": "Before reaching for the tape measure, pop on your everyday underwired bra and take a moment to check how it fits and feels. Four little checks that make a big difference.",
+        "outcome": "<p><strong>Passed all four checks?</strong> Start with your usual UK bra size. If you're between cup sizes, opt for the larger cup. If you're between band sizes, round up.</p><p><strong>Not quite ticking all the boxes?</strong> No two busts are the same and numbers don't always tell the whole story. Book a complimentary virtual fitting with us.</p>",
+        "button_label": "Choose my size",
+        "link_label": "Book a virtual fitting",
+        "link": "shopify://pages/contact",
+        "scheme": "light"
+      },
+      "blocks": {
+        "check-1": {
+          "type": "check",
+          "settings": {
+            "title": "The underband",
+            "lead": "Firm, not restrictive.",
+            "text": "It should sit level around your body without riding up at the back. This is where most of your support comes from."
+          }
+        },
+        "check-2": {
+          "type": "check",
+          "settings": {
+            "title": "The cups",
+            "lead": "Everything should have its place.",
+            "text": "Your breasts should sit comfortably within the cups, with no spilling over the top, escaping at the sides or gaping."
+          }
+        },
+        "check-3": {
+          "type": "check",
+          "settings": {
+            "title": "The underwire",
+            "lead": "Around your breast tissue, not on it.",
+            "text": "The centre of your bra should sit flat against your chest."
+          }
+        },
+        "check-4": {
+          "type": "check",
+          "settings": {
+            "title": "The straps",
+            "lead": "Supportive without digging in.",
+            "text": "Your shoulders shouldn't be doing all the heavy lifting!"
+          }
+        }
+      },
+      "block_order": [
+        "check-1",
+        "check-2",
+        "check-3",
+        "check-4"
+      ]
+    },
+    "founder": {
+      "type": "elansu-story",
+      "settings": {
+        "image": "shopify://shop_images/FINALS21-3.jpg",
+        "flip": false,
+        "eyebrow": "Proudly female founded",
+        "heading": "Intentionally designed",
+        "quote": "I created Nova because I couldn't find a bra that worked for me, and I knew I wasn't alone. This is for every woman who's ever had to hold herself back.",
+        "quote_author": "Nicola, Founder of Elansu",
+        "text": "<p>At Elansu, there's no rush. We take sustainability and ethics as seriously as support. Elansu partners with ethical manufacturers to produce Nova in small batches, ensuring top quality and fair practices at every step.</p><p>The fabric is not only eco-friendly but also built to last: fewer replacements means less waste.</p>",
+        "link_label": "About Elansu",
+        "link": "shopify://pages/about",
+        "scheme": "dark"
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "icon": "leaf",
+            "text": "Premium eco-friendly fabric blend"
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "icon": "shield",
+            "text": "Ethical manufacturers, small batches"
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "icon": "heart",
+            "text": "A small female-founded business"
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "faq": {
+      "type": "elansu-faq",
+      "settings": {
+        "eyebrow": "Good to know",
+        "heading": "Questions, answered",
+        "text": "<p>Still unsure? We are happy to help you find your fit.</p>",
+        "link_label": "Visit our FAQs",
+        "link": "shopify://pages/faq",
+        "scheme": "light"
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Not sure on your size?",
+            "answer": "<p>You're not alone. Most women wear the wrong underband and cup size. Measure yourself with our sizing guide to get the best fit and support, or book a complimentary virtual fitting.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Is your size not available yet?",
+            "answer": "<p>We're just getting started and couldn't launch every size yet. But we're growing fast. Sign up for our newsletter, Elansu Diaries, and be the first to know when your size drops.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "When will my sports bra arrive?",
+            "answer": "<p>Your sports bra could take 1–2 weeks to dispatch. Once it's dispatched, you'll receive a confirmation email. We always aim for 2–3 working days for delivery.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "What if it does not fit?",
+            "answer": "<p>Grab yours risk-free with complimentary size exchanges.</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "What is it made from?",
+            "answer": "<p>A premium eco-friendly fabric blend, chosen for its breathability, durability and luxurious feel. It wicks moisture, dries quickly and holds its shape.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "proof",
+    "features",
+    "compare",
+    "activities",
+    "reviews",
+    "fit",
+    "founder",
+    "faq"
+  ]
+}
