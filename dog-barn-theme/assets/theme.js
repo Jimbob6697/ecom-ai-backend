@@ -985,7 +985,14 @@
       const openFromHash = () => {
         const id = decodeURIComponent(window.location.hash.slice(1));
         const target = id && toggles.find((toggle) => toggle.id === id);
-        if (target) openOnly(target);
+        directory.classList.toggle('is-focused', Boolean(target));
+        if (target) {
+          openOnly(target, false);
+          window.scrollTo(0, 0);
+        } else if (directory.dataset.wasFocused) {
+          openOnly(null);
+        }
+        directory.dataset.wasFocused = target ? 'true' : '';
       };
       openFromHash();
       window.addEventListener('hashchange', openFromHash);

@@ -134,6 +134,9 @@
     </div>
 
     <div class="product__info">
+      {%- if collection != blank -%}
+        <a class="product__back link-arrow link-arrow--back" href="{{ collection.url }}">{{ collection.title }}</a>
+      {%- endif -%}
       <div class="product__top" data-reveal>
         <p class="eyebrow">
           {%- if age_days < 30 -%}

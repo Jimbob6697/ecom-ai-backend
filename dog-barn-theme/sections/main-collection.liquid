@@ -9,6 +9,14 @@
       endif
     endif
   endfor
+
+  assign page_heading = collection.title
+  for block in section.blocks
+    if block.type == 'category' and block.settings.collection.handle == collection.handle and block.settings.title != blank
+      assign page_heading = block.settings.title
+      break
+    endif
+  endfor
 -%}
 <header class="page-hero{% if collection.image != blank and section.settings.show_image %} page-hero--image{% endif %}">
   {%- if collection.image != blank and section.settings.show_image -%}
@@ -17,7 +25,7 @@
     </div>
   {%- endif -%}
   <div class="page-width page-hero__content">
-    <h1 class="page-hero__title" data-hero-line style="--i: 0">{{ collection.title }}</h1>
+    <h1 class="page-hero__title" data-hero-line style="--i: 0">{{ page_heading }}</h1>
     {%- if collection.description != blank and section.settings.description == 'top' -%}
       <div class="page-hero__text rte" data-hero-line style="--i: 1">{{ collection.description }}</div>
     {%- endif -%}
@@ -55,17 +63,98 @@
     Drying Robes, say) is not shown as a tile, and the products stay on the page.
   endcomment
   assign tile_count = 0
+  assign lists_itself = false
   if sub_count > 0
     for sub in section.blocks offset: sub_offset limit: sub_count
       if sub.settings.collection.handle == collection.handle
         assign tiles_only = false
+        assign lists_itself = true
       else
         assign tile_count = tile_count | plus: 1
       endif
     endfor
   endif
+
+  comment
+    A sub-collection page (Lightweight rain jackets, say) shows which category it
+    belongs to and the other styles in that category, so the visitor can step
+    sideways or back without the menu.
+  endcomment
+  assign crumb_title = ''
+  assign crumb_url = ''
+  assign sibling_offset = 0
+  assign sibling_count = 0
+  if sub_offset == -1
+    for block in section.blocks
+      if block.type != 'category'
+        continue
+      endif
+      assign found = false
+      assign counted = 0
+      assign counting = true
+      for candidate in section.blocks offset: forloop.index
+        if candidate.type != 'sub'
+          assign counting = false
+        endif
+        if counting
+          assign counted = counted | plus: 1
+          if candidate.settings.collection.handle == collection.handle
+            assign found = true
+          endif
+        endif
+      endfor
+      if found
+        assign crumb_title = block.settings.title | default: block.settings.collection.title | default: 'Collection'
+        assign crumb_url = block.settings.link | default: block.settings.collection.url | default: ''
+        if crumb_url == ''
+          assign crumb_handle = crumb_title | handleize
+          assign crumb_url = routes.collections_url | append: '#' | append: crumb_handle
+        endif
+        assign sibling_offset = forloop.index
+        assign sibling_count = counted
+      endif
+    endfor
+  elsif lists_itself
+    assign crumb_title = page_heading
+    assign sibling_offset = sub_offset
+    assign sibling_count = sub_count
+  endif
 -%}
-{%- if tile_count > 0 -%}
+{%- if crumb_title != '' -%}
+  <nav class="page-width collection-nav" aria-label="Category">
+    <ol class="collection-nav__crumbs" role="list">
+      <li><a href="{{ routes.collections_url }}">{{ section.settings.crumb_root | escape }}</a></li>
+      {%- if lists_itself -%}
+        <li aria-current="page">{{ crumb_title | escape }}</li>
+      {%- else -%}
+        <li><a href="{{ crumb_url }}">{{ crumb_title | escape }}</a></li>
+        <li aria-current="page">{{ collection.title }}</li>
+      {%- endif -%}
+    </ol>
+    {%- if sibling_count > 1 -%}
+      <ul class="collection-nav__styles" role="list">
+        {%- for sub in section.blocks offset: sibling_offset limit: sibling_count -%}
+          {%- liquid
+            assign sibling_title = sub.settings.title | default: sub.settings.collection.title
+            assign sibling_url = sub.settings.link | default: sub.settings.collection.url
+          -%}
+          <li>
+            <a
+              class="collection-nav__style{% if sub.settings.collection.handle == collection.handle %} is-current{% endif %}"
+              href="{{ sibling_url }}"
+              {% if sub.settings.collection.handle == collection.handle %}
+                aria-current="true"
+              {% endif %}
+            >
+              {{- sibling_title | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </nav>
+{%- endif -%}
+{%- if tile_count > 0 and lists_itself == false -%}
   <section class="section section--tight collection-subs">
     <div class="page-width">
       {%- if section.settings.sub_heading != blank -%}
@@ -245,6 +334,7 @@
       "default": "tiles"
     },
     { "type": "text", "id": "sub_heading", "label": "Label above the tiles", "default": "Choose a style" },
+    { "type": "text", "id": "crumb_root", "label": "First step in the trail on sub-collection pages", "default": "Collections" },
     {
       "type": "select",
       "id": "description",
@@ -263,7 +353,11 @@
     {
       "type": "category",
       "name": "Category",
-      "settings": [{ "type": "collection", "id": "collection", "label": "Collection with sub-collections" }]
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the collection name." },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "The category's own collection. Leave empty for a category that only groups sub-collections." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Overrides where the category name links." }
+      ]
     },
     {
       "type": "sub",

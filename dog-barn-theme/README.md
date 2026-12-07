@@ -176,3 +176,15 @@ Beneath the products, each collection shows a **Why you'll love it** panel with 
 
 - Edit them in the theme editor on any collection page, in **Collection selling points**. Each **Group** block lists the collections it applies to (their handles, separated by commas) and is followed by its **Benefit** blocks.
 - Groups are set up for Fleeces, Sherpa, Rain jackets, Adventurer harnesses, Drying robes, Leather and Snoods, written from your product descriptions. The group with no collections listed ("Everything else") is used on every other collection.
+
+## The route from the menu to a product
+
+- **A heading with styles but no collection of its own** (Rain Jackets, Harnesses, Collars & Leads) opens a page showing only that heading's styles as tiles. It uses the Collections page address with the heading's name on the end, for example `/collections#rain-jackets`; the other collections are hidden on that view, with an "All collections" link back.
+- **A heading with its own collection and separate styles** (Fleeces, Leather Collection, Daxie Collection) opens that collection showing its style tiles.
+- **A heading whose own products are one of its styles** (Drying Robes, Sherpa Fleeces, Snoods & Hats) opens straight on the products, with the other styles as a row of links above them.
+- **A style page** (Lightweight rain jackets) shows a trail (Collections / Rain Jackets / Lightweight) and a row of links to the other styles in the same heading.
+- **A product reached from a collection** has a link back to that collection above its name.
+- The page title on a heading's page matches the menu wording.
+- A collection listed under two headings (Daxie rain jackets appear under both Rain Jackets and Daxie Collection) shows the trail of the heading that is lower in the list, which is Daxie Collection.
+
+All of this follows the Category and Sub-collection blocks in the **Collection** section of the collection template, the **Collections page** section, and the **Header**. Keep the three in step when you add or rename a heading.

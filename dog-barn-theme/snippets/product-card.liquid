@@ -24,7 +24,8 @@
   endif
 -%}
 <article class="product-card" data-reveal style="--i: {{ index | default: 0 }}">
-  <a class="product-card__link" href="{{ product.url | default: '#' }}">
+  {%- comment -%} Inside a collection the link keeps that collection, so the product page can offer a way back to it. {%- endcomment -%}
+  <a class="product-card__link" href="{{ product.url | within: collection | default: '#' }}">
     <div class="product-card__media">
       {%- if product.featured_media -%}
         {{
