@@ -49,8 +49,23 @@
   if sub_count > 0 and section.settings.sub_mode == 'tiles'
     assign tiles_only = true
   endif
+
+  comment
+    A sub-collection that is this same collection (Drying Robes listed under
+    Drying Robes, say) is not shown as a tile, and the products stay on the page.
+  endcomment
+  assign tile_count = 0
+  if sub_count > 0
+    for sub in section.blocks offset: sub_offset limit: sub_count
+      if sub.settings.collection.handle == collection.handle
+        assign tiles_only = false
+      else
+        assign tile_count = tile_count | plus: 1
+      endif
+    endfor
+  endif
 -%}
-{%- if sub_count > 0 -%}
+{%- if tile_count > 0 -%}
   <section class="section section--tight collection-subs">
     <div class="page-width">
       {%- if section.settings.sub_heading != blank -%}
@@ -58,6 +73,9 @@
       {%- endif -%}
       <ul class="directory__subs collection-subs__list" role="list">
         {%- for sub in section.blocks offset: sub_offset limit: sub_count -%}
+          {%- if sub.settings.collection.handle == collection.handle -%}
+            {%- continue -%}
+          {%- endif -%}
           {%- liquid
             assign sub_collection = sub.settings.collection
             assign sub_title = sub.settings.title | default: sub_collection.title | default: 'Collection'

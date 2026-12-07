@@ -1,0 +1,137 @@
+{%- liquid
+  assign s = section.settings
+
+  comment
+    Each Group block is followed by its Benefit blocks. The group whose list of
+    collections includes the one being viewed is shown. A group with an empty
+    list is the fallback for every other collection.
+  endcomment
+  assign match_offset = -1
+  assign fallback_offset = -1
+  assign needle = ',' | append: collection.handle | append: ','
+  for block in section.blocks
+    if block.type != 'group'
+      continue
+    endif
+    assign handles = block.settings.collections | remove: ' ' | prepend: ',' | append: ','
+    if handles == ',,'
+      if fallback_offset == -1
+        assign fallback_offset = forloop.index
+      endif
+    elsif handles contains needle and match_offset == -1
+      assign match_offset = forloop.index
+    endif
+  endfor
+  if match_offset == -1
+    assign match_offset = fallback_offset
+  endif
+  if request.design_mode and match_offset == -1 and section.blocks.size > 0
+    assign match_offset = 1
+  endif
+
+  assign benefit_count = 0
+  if match_offset > -1
+    assign counting = true
+    for candidate in section.blocks offset: match_offset
+      if candidate.type != 'benefit'
+        assign counting = false
+      endif
+      if counting
+        assign benefit_count = benefit_count | plus: 1
+      endif
+    endfor
+    assign group_index = match_offset | minus: 1
+    assign group = section.blocks[group_index]
+  endif
+-%}
+{%- if match_offset > -1 and benefit_count > 0 -%}
+  <section class="section collection-benefits collection-benefits--{{ s.scheme }}">
+    <div class="page-width collection-benefits__grid">
+      <div class="collection-benefits__intro" {{ group.shopify_attributes }}>
+        {%- if s.eyebrow != blank -%}
+          <p class="section-label" data-reveal>{{ s.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if group.settings.heading != blank -%}
+          <h2 class="collection-benefits__heading" data-reveal>{{ group.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if group.settings.text != blank -%}
+          <p class="collection-benefits__text" data-reveal style="--i: 1">{{ group.settings.text | escape }}</p>
+        {%- endif -%}
+      </div>
+      <ul class="collection-benefits__list" role="list">
+        {%- for block in section.blocks offset: match_offset limit: benefit_count -%}
+          <li class="benefit" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <span class="benefit__icon">{% render 'icon', name: block.settings.icon %}</span>
+            <div>
+              <h3 class="benefit__title">{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.text != blank -%}
+                <p class="benefit__text">{{ block.settings.text | escape }}</p>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection selling points",
+  "tag": "div",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "paragraph", "content": "Selling points shown beneath the products. Add a Group block for each range, list the collections it applies to, then put its Benefit blocks directly beneath it. A group with no collections listed is shown on every other collection." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Why you'll love it" },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colour scheme",
+      "options": [
+        { "value": "surface", "label": "Tinted" },
+        { "value": "light", "label": "Light" },
+        { "value": "dark", "label": "Dark" }
+      ],
+      "default": "surface"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "info": "Only to help you find it in this list." },
+        { "type": "text", "id": "collections", "label": "Collections", "info": "Collection handles separated by commas (the last part of each collection's web address). Leave empty to use this group for every other collection." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Made for adventure" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "check", "label": "Tick" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "star", "label": "Star" },
+            { "value": "award", "label": "Award" },
+            { "value": "ruler", "label": "Sizing" },
+            { "value": "truck", "label": "Delivery" },
+            { "value": "paw", "label": "Paw" }
+          ],
+          "default": "check"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Soft and stretchy" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection selling points", "blocks": [{ "type": "group" }, { "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" }] }]
+}
+{% endschema %}

@@ -20,18 +20,25 @@
         "c1-s2": {
           "type": "sub",
           "settings": {
-            "title": "4 Leg Zip Fleeces",
+            "title": "4 Leg Zip Up Fleeces",
             "collection": "4-leg-zip-up-fleece"
           }
         },
         "c1-s3": {
           "type": "sub",
           "settings": {
+            "title": "4 Leg Fleece Suits",
+            "collection": "fleece-suits"
+          }
+        },
+        "c1-s4": {
+          "type": "sub",
+          "settings": {
             "title": "2 Legged Fleeces",
             "collection": "fleece-jumper-2-legged"
           }
         },
-        "c1-s4": {
+        "c1-s5": {
           "type": "sub",
           "settings": {
             "title": "Daxie Fleeces",
@@ -43,6 +50,20 @@
           "settings": {
             "title": "Sherpa Fleeces",
             "collection": "sherpa-jacket"
+          }
+        },
+        "c2-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Sherpa Jackets",
+            "collection": "sherpa-jacket"
+          }
+        },
+        "c2-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Sherpa Fleeces",
+            "collection": "dachshund-sherpa-fleece"
           }
         },
         "c3": {
@@ -65,6 +86,13 @@
             "collection": "winter-rain-jacket-fleece-lined"
           }
         },
+        "c3-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Rain Jackets",
+            "collection": "dachshund-rain-jacket"
+          }
+        },
         "c4": {
           "type": "group",
           "settings": {
@@ -85,6 +113,13 @@
             "collection": "adventurer-harness"
           }
         },
+        "c4-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Harnesses",
+            "collection": "adjustable-harness-copy"
+          }
+        },
         "c5": {
           "type": "group",
           "settings": {
@@ -92,11 +127,55 @@
             "collection": "drying-robes"
           }
         },
+        "c5-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Drying Robes",
+            "collection": "drying-robes"
+          }
+        },
+        "c5-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Towels",
+            "link": "/search?q=towel&type=product",
+            "image": "shopify://shop_images/BDCEC5DF-EB06-44C2-8D66-08538317D169.jpg"
+          }
+        },
+        "c5-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "Drying Gloves",
+            "link": "/search?q=drying+gloves&type=product",
+            "image": "shopify://shop_images/ChatGPT_Image_Sep_9_2026_10_14_16_AM.png"
+          }
+        },
+        "c5-s4": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Drying Robes",
+            "collection": "dachshund-drying-robes"
+          }
+        },
         "c6": {
           "type": "group",
           "settings": {
-            "title": "Snoods",
+            "title": "Snoods & Hats",
             "collection": "fleeced-snood"
+          }
+        },
+        "c6-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Fleeced Snoods",
+            "collection": "fleeced-snood"
+          }
+        },
+        "c6-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Hats",
+            "collection": "hats"
           }
         },
         "c7": {
@@ -119,6 +198,27 @@
             "collection": "leads"
           }
         },
+        "c7-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "Poo Bag Holders",
+            "collection": "poo-bag-holder"
+          }
+        },
+        "c7-s4": {
+          "type": "sub",
+          "settings": {
+            "title": "Bow Ties",
+            "collection": "bow-tie-1"
+          }
+        },
+        "c7-s5": {
+          "type": "sub",
+          "settings": {
+            "title": "Bundles",
+            "collection": "bundles"
+          }
+        },
         "c8": {
           "type": "group",
           "settings": {
@@ -129,63 +229,63 @@
         "c8-s1": {
           "type": "sub",
           "settings": {
-            "title": "Zip Up Fleeces",
+            "title": "Daxie Zip Up Fleeces",
             "collection": "dachshund-zip-up-fleeces"
           }
         },
         "c8-s2": {
           "type": "sub",
           "settings": {
-            "title": "Fleeces",
+            "title": "Daxie Fleeces",
             "collection": "dachshund-fleece"
           }
         },
         "c8-s3": {
           "type": "sub",
           "settings": {
-            "title": "Sherpa Fleeces",
+            "title": "Daxie Sherpa Fleeces",
             "collection": "dachshund-sherpa-fleece"
           }
         },
         "c8-s4": {
           "type": "sub",
           "settings": {
-            "title": "Adjustable Harnesses",
+            "title": "Daxie Adjustable Harnesses",
             "collection": "adjustable-harness-copy"
           }
         },
         "c8-s5": {
           "type": "sub",
           "settings": {
-            "title": "Adventurer Harnesses",
+            "title": "Daxie Adventurer Harnesses",
             "collection": "adventurer-harness-copy"
           }
         },
         "c8-s6": {
           "type": "sub",
           "settings": {
-            "title": "Lightweight Rain Jackets",
+            "title": "Daxie Rain Jackets",
             "collection": "dachshund-rain-jacket"
           }
         },
         "c8-s7": {
           "type": "sub",
           "settings": {
-            "title": "Fleece Lined Rain Jackets",
+            "title": "Daxie Fleece Lined Rain Jackets",
             "collection": "dachshund-winter-rain-jacket-fleece-lined"
           }
         },
         "c8-s8": {
           "type": "sub",
           "settings": {
-            "title": "Drying Robes",
+            "title": "Daxie Drying Robes",
             "collection": "dachshund-drying-robes"
           }
         },
         "c8-s9": {
           "type": "sub",
           "settings": {
-            "title": "Summer T-Shirts",
+            "title": "Daxie Summer T-Shirts",
             "collection": "dachshund-summer-uv-vest"
           }
         },
@@ -195,6 +295,34 @@
             "title": "Leather Collection",
             "collection": "leather-collection"
           }
+        },
+        "c9-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Leather Leads",
+            "collection": "leather-lead"
+          }
+        },
+        "c9-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Leather Collars",
+            "collection": "leather-collar"
+          }
+        },
+        "c9-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "Leather Poo Bag Holders",
+            "collection": "leather-poo-bag"
+          }
+        },
+        "c9-s4": {
+          "type": "sub",
+          "settings": {
+            "title": "Leather Bundles",
+            "collection": "leather-bundles"
+          }
         }
       },
       "block_order": [
@@ -203,18 +331,32 @@
         "c1-s2",
         "c1-s3",
         "c1-s4",
+        "c1-s5",
         "c2",
+        "c2-s1",
+        "c2-s2",
         "c3",
         "c3-s1",
         "c3-s2",
+        "c3-s3",
         "c4",
         "c4-s1",
         "c4-s2",
+        "c4-s3",
         "c5",
+        "c5-s1",
+        "c5-s2",
+        "c5-s3",
+        "c5-s4",
         "c6",
+        "c6-s1",
+        "c6-s2",
         "c7",
         "c7-s1",
         "c7-s2",
+        "c7-s3",
+        "c7-s4",
+        "c7-s5",
         "c8",
         "c8-s1",
         "c8-s2",
@@ -225,7 +367,11 @@
         "c8-s7",
         "c8-s8",
         "c8-s9",
-        "c9"
+        "c9",
+        "c9-s1",
+        "c9-s2",
+        "c9-s3",
+        "c9-s4"
       ],
       "settings": {
         "heading": "Collections",

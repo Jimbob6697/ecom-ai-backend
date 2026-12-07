@@ -162,3 +162,17 @@ The pay-later line under the price reads "Pay in 3 interest-free payments of £X
 ## About page
 
 If the About page has no text of its own in Shopify (it was built from sections in the old theme), the theme shows the brand story on it instead of a blank page. Edit the story and photo in the theme editor on that page, under **Page**.
+
+## Menu items under every heading
+
+Each heading in the Shop menu now has its items beneath it (for example Drying Robes: Drying Robes, Towels, Drying Gloves, Daxie Drying Robes). Edit them in the **Header** section: Sub-collection blocks sit under their Category block.
+
+- A sub-item normally points at a collection. **Towels** and **Drying Gloves** have no collection in Shopify yet, so they link to a product search for those words. If you create collections for them, choose the collection in the block and clear its Link.
+- On a collection page, a heading's other items show as tiles above the products (Towels and Drying Gloves above the robes). Where a heading has no products of its own to list (Fleeces, Leather Collection, Daxie Collection), the page shows the tiles only.
+
+## Selling points on collection pages
+
+Beneath the products, each collection shows a **Why you'll love it** panel with four benefits, then a row of delivery, returns and Klarna badges.
+
+- Edit them in the theme editor on any collection page, in **Collection selling points**. Each **Group** block lists the collections it applies to (their handles, separated by commas) and is followed by its **Benefit** blocks.
+- Groups are set up for Fleeces, Sherpa, Rain jackets, Adventurer harnesses, Drying robes, Leather and Snoods, written from your product descriptions. The group with no collections listed ("Everything else") is used on every other collection.

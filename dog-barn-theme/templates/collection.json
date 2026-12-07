@@ -26,18 +26,25 @@
         "c1-s2": {
           "type": "sub",
           "settings": {
-            "title": "4 Leg Zip Fleeces",
+            "title": "4 Leg Zip Up Fleeces",
             "collection": "4-leg-zip-up-fleece"
           }
         },
         "c1-s3": {
           "type": "sub",
           "settings": {
+            "title": "4 Leg Fleece Suits",
+            "collection": "fleece-suits"
+          }
+        },
+        "c1-s4": {
+          "type": "sub",
+          "settings": {
             "title": "2 Legged Fleeces",
             "collection": "fleece-jumper-2-legged"
           }
         },
-        "c1-s4": {
+        "c1-s5": {
           "type": "sub",
           "settings": {
             "title": "Daxie Fleeces",
@@ -47,70 +54,180 @@
         "c2": {
           "type": "category",
           "settings": {
-            "collection": "dachshund-collections"
+            "collection": "sherpa-jacket"
           }
         },
         "c2-s1": {
           "type": "sub",
           "settings": {
-            "title": "Zip Up Fleeces",
-            "collection": "dachshund-zip-up-fleeces"
+            "title": "Sherpa Jackets",
+            "collection": "sherpa-jacket"
           }
         },
         "c2-s2": {
           "type": "sub",
           "settings": {
-            "title": "Fleeces",
-            "collection": "dachshund-fleece"
-          }
-        },
-        "c2-s3": {
-          "type": "sub",
-          "settings": {
-            "title": "Sherpa Fleeces",
+            "title": "Daxie Sherpa Fleeces",
             "collection": "dachshund-sherpa-fleece"
           }
         },
-        "c2-s4": {
-          "type": "sub",
+        "c3": {
+          "type": "category",
           "settings": {
-            "title": "Adjustable Harnesses",
-            "collection": "adjustable-harness-copy"
+            "collection": "drying-robes"
           }
         },
-        "c2-s5": {
-          "type": "sub",
-          "settings": {
-            "title": "Adventurer Harnesses",
-            "collection": "adventurer-harness-copy"
-          }
-        },
-        "c2-s6": {
-          "type": "sub",
-          "settings": {
-            "title": "Lightweight Rain Jackets",
-            "collection": "dachshund-rain-jacket"
-          }
-        },
-        "c2-s7": {
-          "type": "sub",
-          "settings": {
-            "title": "Fleece Lined Rain Jackets",
-            "collection": "dachshund-winter-rain-jacket-fleece-lined"
-          }
-        },
-        "c2-s8": {
+        "c3-s1": {
           "type": "sub",
           "settings": {
             "title": "Drying Robes",
+            "collection": "drying-robes"
+          }
+        },
+        "c3-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Towels",
+            "link": "/search?q=towel&type=product",
+            "image": "shopify://shop_images/BDCEC5DF-EB06-44C2-8D66-08538317D169.jpg"
+          }
+        },
+        "c3-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "Drying Gloves",
+            "link": "/search?q=drying+gloves&type=product",
+            "image": "shopify://shop_images/ChatGPT_Image_Sep_9_2026_10_14_16_AM.png"
+          }
+        },
+        "c3-s4": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Drying Robes",
             "collection": "dachshund-drying-robes"
           }
         },
-        "c2-s9": {
+        "c4": {
+          "type": "category",
+          "settings": {
+            "collection": "fleeced-snood"
+          }
+        },
+        "c4-s1": {
           "type": "sub",
           "settings": {
-            "title": "Summer T-Shirts",
+            "title": "Fleeced Snoods",
+            "collection": "fleeced-snood"
+          }
+        },
+        "c4-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Hats",
+            "collection": "hats"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "collection": "dachshund-collections"
+          }
+        },
+        "c5-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Zip Up Fleeces",
+            "collection": "dachshund-zip-up-fleeces"
+          }
+        },
+        "c5-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Fleeces",
+            "collection": "dachshund-fleece"
+          }
+        },
+        "c5-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Sherpa Fleeces",
+            "collection": "dachshund-sherpa-fleece"
+          }
+        },
+        "c5-s4": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Adjustable Harnesses",
+            "collection": "adjustable-harness-copy"
+          }
+        },
+        "c5-s5": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Adventurer Harnesses",
+            "collection": "adventurer-harness-copy"
+          }
+        },
+        "c5-s6": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Rain Jackets",
+            "collection": "dachshund-rain-jacket"
+          }
+        },
+        "c5-s7": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Fleece Lined Rain Jackets",
+            "collection": "dachshund-winter-rain-jacket-fleece-lined"
+          }
+        },
+        "c5-s8": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Drying Robes",
+            "collection": "dachshund-drying-robes"
+          }
+        },
+        "c5-s9": {
+          "type": "sub",
+          "settings": {
+            "title": "Daxie Summer T-Shirts",
             "collection": "dachshund-summer-uv-vest"
+          }
+        },
+        "c6": {
+          "type": "category",
+          "settings": {
+            "collection": "leather-collection"
+          }
+        },
+        "c6-s1": {
+          "type": "sub",
+          "settings": {
+            "title": "Leather Leads",
+            "collection": "leather-lead"
+          }
+        },
+        "c6-s2": {
+          "type": "sub",
+          "settings": {
+            "title": "Leather Collars",
+            "collection": "leather-collar"
+          }
+        },
+        "c6-s3": {
+          "type": "sub",
+          "settings": {
+            "title": "Leather Poo Bag Holders",
+            "collection": "leather-poo-bag"
+          }
+        },
+        "c6-s4": {
+          "type": "sub",
+          "settings": {
+            "title": "Leather Bundles",
+            "collection": "leather-bundles"
           }
         }
       },
@@ -120,20 +237,465 @@
         "c1-s2",
         "c1-s3",
         "c1-s4",
+        "c1-s5",
         "c2",
         "c2-s1",
         "c2-s2",
-        "c2-s3",
-        "c2-s4",
-        "c2-s5",
-        "c2-s6",
-        "c2-s7",
-        "c2-s8",
-        "c2-s9"
+        "c3",
+        "c3-s1",
+        "c3-s2",
+        "c3-s3",
+        "c3-s4",
+        "c4",
+        "c4-s1",
+        "c4-s2",
+        "c5",
+        "c5-s1",
+        "c5-s2",
+        "c5-s3",
+        "c5-s4",
+        "c5-s5",
+        "c5-s6",
+        "c5-s7",
+        "c5-s8",
+        "c5-s9",
+        "c6",
+        "c6-s1",
+        "c6-s2",
+        "c6-s3",
+        "c6-s4"
       ]
+    },
+    "benefits": {
+      "type": "collection-benefits",
+      "blocks": {
+        "g1": {
+          "type": "group",
+          "settings": {
+            "name": "Fleeces",
+            "heading": "Made for cosy countryside adventures",
+            "text": "Super-soft comfort with thoughtful, practical details.",
+            "collections": "fleeces, 2-leg-fleece-jumper-zip-up, 4-leg-zip-up-fleece, fleece-suits, fleece-jumper-2-legged, dachshund-fleece, dachshund-zip-up-fleeces"
+          }
+        },
+        "g1-b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Soft, stretchy polar fleece",
+            "text": "Water-resistant, with a comfortable fit that moves with your dog."
+          }
+        },
+        "g1-b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Zip-up back",
+            "text": "Makes dressing simple, with a brass button fastening to finish."
+          }
+        },
+        "g1-b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Integrated D-rings",
+            "text": "Easy lead attachment, so you can clip on and head out."
+          }
+        },
+        "g1-b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "ruler",
+            "title": "2-leg or 4-leg",
+            "text": "Cover the body and front legs, or all four legs for added warmth."
+          }
+        },
+        "g2": {
+          "type": "group",
+          "settings": {
+            "name": "Sherpa",
+            "heading": "Made for frosty mornings",
+            "text": "Our soft, cosy Sherpa fabric in the same cut, fit and sizing as our Rain Jacket.",
+            "collections": "sherpa-jacket, dachshund-sherpa-fleece"
+          }
+        },
+        "g2-b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Soft Sherpa fabric",
+            "text": "Cosy warmth on colder days."
+          }
+        },
+        "g2-b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "ruler",
+            "title": "Adjustable Velcro straps",
+            "text": "Tailor the fit around your dog’s body."
+          }
+        },
+        "g2-b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Neck and rear toggles",
+            "text": "Bring the jacket in for a snug fit."
+          }
+        },
+        "g2-b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Zipped back opening",
+            "text": "Easy access to a harness or collar underneath."
+          }
+        },
+        "g3": {
+          "type": "group",
+          "settings": {
+            "name": "Rain jackets",
+            "heading": "Made for the unpredictable British weather",
+            "text": "A lightweight yet fully waterproof essential.",
+            "collections": "rain-jacket, dachshund-rain-jacket"
+          }
+        },
+        "g3-b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Fully waterproof",
+            "text": "Keeps your dog dry on rainy walks."
+          }
+        },
+        "g3-b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Breathable and feather-light",
+            "text": "Comfortable on warm, rainy days."
+          }
+        },
+        "g3-b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "ruler",
+            "title": "Adjustable fit",
+            "text": "Two Velcro straps, plus toggles at the rear and neckline."
+          }
+        },
+        "g3-b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Waterproof zip opening",
+            "text": "Attach a lead to the harness or collar underneath."
+          }
+        },
+        "g4": {
+          "type": "group",
+          "settings": {
+            "name": "Adventurer harnesses",
+            "heading": "Practical details for everyday adventures",
+            "text": "Timeless country style with comfort and convenience built in.",
+            "collections": "adventurer-harness, adventurer-harness-copy, chestnut-trail-adventurer, forest-glade-adventurer"
+          }
+        },
+        "g4-b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "No over-the-head design",
+            "text": "A 3-click buckle system, perfect for nervous or head-shy dogs."
+          }
+        },
+        "g4-b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "AirTag storage pouch",
+            "text": "A discreet buttoned pocket for peace of mind on every walk."
+          }
+        },
+        "g4-b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "award",
+            "title": "Top handle",
+            "text": "Extra control when you need it."
+          }
+        },
+        "g4-b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Matching sets",
+            "text": "Complete the look with the matching lead, collar and poo bag holder."
+          }
+        },
+        "g5": {
+          "type": "group",
+          "settings": {
+            "name": "Drying robes",
+            "heading": "Warm, dry and ready for the journey home",
+            "text": "Keeps your car and home free from wet, muddy shake-offs.",
+            "collections": "drying-robes, dachshund-drying-robes"
+          }
+        },
+        "g5-b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Naturally absorbent bamboo cotton",
+            "text": "Soaks up excess water after every adventure."
+          }
+        },
+        "g5-b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Lightweight and breathable",
+            "text": "Dries effectively without making your dog too warm."
+          }
+        },
+        "g5-b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "ruler",
+            "title": "Adjustable chest strap",
+            "text": "Secures with brass buttons for a snug, secure fit."
+          }
+        },
+        "g5-b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "The same fit as our Rain Jackets",
+            "text": "So you already know your size."
+          }
+        },
+        "g6": {
+          "type": "group",
+          "settings": {
+            "name": "Leather",
+            "heading": "A touch of countryside luxury",
+            "text": "Premium quality with timeless country style.",
+            "collections": "leather-collection, leather-collar, leather-lead, leather-poo-bag, leather-bundles"
+          }
+        },
+        "g6-b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Beautifully soft leather",
+            "text": "Comfortable for everyday wear."
+          }
+        },
+        "g6-b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "award",
+            "title": "Gold-tone hardware",
+            "text": "A premium buckle and D-ring."
+          }
+        },
+        "g6-b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Signature embossed branding",
+            "text": "Finished with the Dog Barn mark."
+          }
+        },
+        "g6-b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "star",
+            "title": "Made to match",
+            "text": "Leads, collars and poo bag holders in three countryside colours."
+          }
+        },
+        "g7": {
+          "type": "group",
+          "settings": {
+            "name": "Snoods",
+            "heading": "A little extra warmth for every adventure",
+            "text": "Made from the same soft, stretchy material as our fleeces.",
+            "collections": "fleeced-snood"
+          }
+        },
+        "g7-b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Cosy without the bulk",
+            "text": "A soft layer around the neck."
+          }
+        },
+        "g7-b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Pull it up over the ears",
+            "text": "Handy on wet or chilly walks, especially for long ears."
+          }
+        },
+        "g7-b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Easy to slip on",
+            "text": "Wear alone or with their favourite Dog Barn fleece."
+          }
+        },
+        "g7-b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "ruler",
+            "title": "Sizes XS to L",
+            "text": "In three signature colours."
+          }
+        },
+        "g8": {
+          "type": "group",
+          "settings": {
+            "name": "Everything else",
+            "heading": "Why Dog Barn",
+            "text": "Elegant yet adventurous, just like the pups we design for.",
+            "collections": ""
+          }
+        },
+        "g8-b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Built from the heart",
+            "text": "Inspired by our own three dogs and the Yorkshire countryside."
+          }
+        },
+        "g8-b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "star",
+            "title": "Matching sets",
+            "text": "Harnesses, leads, collars and more in every colourway."
+          }
+        },
+        "g8-b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "ruler",
+            "title": "Sizing help",
+            "text": "Email or message us and we’ll help you find the right fit."
+          }
+        },
+        "g8-b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Pay later with Klarna",
+            "text": "3 interest-free payments."
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g1-b1",
+        "g1-b2",
+        "g1-b3",
+        "g1-b4",
+        "g2",
+        "g2-b1",
+        "g2-b2",
+        "g2-b3",
+        "g2-b4",
+        "g3",
+        "g3-b1",
+        "g3-b2",
+        "g3-b3",
+        "g3-b4",
+        "g4",
+        "g4-b1",
+        "g4-b2",
+        "g4-b3",
+        "g4-b4",
+        "g5",
+        "g5-b1",
+        "g5-b2",
+        "g5-b3",
+        "g5-b4",
+        "g6",
+        "g6-b1",
+        "g6-b2",
+        "g6-b3",
+        "g6-b4",
+        "g7",
+        "g7-b1",
+        "g7-b2",
+        "g7-b3",
+        "g7-b4",
+        "g8",
+        "g8-b1",
+        "g8-b2",
+        "g8-b3",
+        "g8-b4"
+      ],
+      "settings": {
+        "eyebrow": "Why you’ll love it",
+        "scheme": "surface"
+      }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "a": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Free UK delivery",
+            "text": "On accessory orders over £50"
+          }
+        },
+        "b": {
+          "type": "badge",
+          "settings": {
+            "icon": "gift",
+            "title": "Tracked Express",
+            "text": "Order by 1pm, Mon to Fri"
+          }
+        },
+        "c": {
+          "type": "badge",
+          "settings": {
+            "icon": "return",
+            "title": "Returns accepted",
+            "text": "See delivery & returns"
+          }
+        },
+        "d": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Pay later with Klarna",
+            "text": "3 interest-free payments"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "settings": {
+        "label": "",
+        "scheme": "light"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "benefits",
+    "trust"
   ]
 }
