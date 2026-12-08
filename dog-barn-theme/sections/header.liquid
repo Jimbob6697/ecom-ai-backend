@@ -40,9 +40,17 @@
         assign category_collection = block.settings.collection
         assign category_title = block.settings.title | default: category_collection.title | default: 'Category'
         assign category_handle = category_title | handleize
-        assign category_url = block.settings.link | default: category_collection.url
-        if category_url == blank
-          assign category_url = routes.collections_url | append: '#' | append: category_handle
+        comment
+          Every heading that has styles opens the same kind of page: its styles as
+          tiles. A heading with no styles goes straight to its collection.
+        endcomment
+        assign category_url = block.settings.link | default: ''
+        if category_url == ''
+          if sub_count > 0
+            assign category_url = routes.collections_url | append: '#' | append: category_handle
+          else
+            assign category_url = category_collection.url | default: routes.collections_url
+          endif
         endif
       -%}
       <div class="shop-menu__group" {{ block.shopify_attributes }}>

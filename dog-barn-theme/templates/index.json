@@ -69,7 +69,8 @@
           "settings": {
             "collection": "fleeces",
             "title": "Fleeces",
-            "image": "shopify://shop_images/3B1E1A86-9786-4BE2-8D0B-D9CF698CBB9F.jpg"
+            "image": "shopify://shop_images/3B1E1A86-9786-4BE2-8D0B-D9CF698CBB9F.jpg",
+            "link": "/collections#fleeces"
           }
         },
         "t1": {
@@ -94,7 +95,8 @@
           "settings": {
             "collection": "dachshund-collections",
             "title": "Dachshund",
-            "image": "shopify://shop_images/930A3466-67C8-4838-AA64-6892B7C07D06.jpg"
+            "image": "shopify://shop_images/930A3466-67C8-4838-AA64-6892B7C07D06.jpg",
+            "link": "/collections#daxie-collection"
           }
         }
       },

@@ -7565,3 +7565,9 @@ h4 {
 .product__back:hover {
   color: var(--color-text);
 }
+
+/* On a heading page the tiles are the choices; the "Shop all" shortcut would skip them. */
+.directory.is-focused .directory__panel-header > .link-arrow:not(.directory__back),
+.directory:has(.directory-tile:target) .directory__panel-header > .link-arrow:not(.directory__back) {
+  display: none;
+}

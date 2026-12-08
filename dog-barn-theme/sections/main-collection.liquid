@@ -105,7 +105,7 @@
       endfor
       if found
         assign crumb_title = block.settings.title | default: block.settings.collection.title | default: 'Collection'
-        assign crumb_url = block.settings.link | default: block.settings.collection.url | default: ''
+        assign crumb_url = block.settings.link | default: ''
         if crumb_url == ''
           assign crumb_handle = crumb_title | handleize
           assign crumb_url = routes.collections_url | append: '#' | append: crumb_handle
@@ -116,6 +116,8 @@
     endfor
   elsif lists_itself
     assign crumb_title = page_heading
+    assign crumb_handle = crumb_title | handleize
+    assign crumb_url = routes.collections_url | append: '#' | append: crumb_handle
     assign sibling_offset = sub_offset
     assign sibling_count = sub_count
   endif
@@ -125,7 +127,8 @@
     <ol class="collection-nav__crumbs" role="list">
       <li><a href="{{ routes.collections_url }}">{{ section.settings.crumb_root | escape }}</a></li>
       {%- if lists_itself -%}
-        <li aria-current="page">{{ crumb_title | escape }}</li>
+        <li><a href="{{ crumb_url }}">{{ crumb_title | escape }}</a></li>
+        <li aria-current="page">{{ collection.title }}</li>
       {%- else -%}
         <li><a href="{{ crumb_url }}">{{ crumb_title | escape }}</a></li>
         <li aria-current="page">{{ collection.title }}</li>

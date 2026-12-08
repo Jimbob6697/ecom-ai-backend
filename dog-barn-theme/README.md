@@ -179,12 +179,14 @@ Beneath the products, each collection shows a **Why you'll love it** panel with 
 
 ## The route from the menu to a product
 
-- **A heading with styles but no collection of its own** (Rain Jackets, Harnesses, Collars & Leads) opens a page showing only that heading's styles as tiles. It uses the Collections page address with the heading's name on the end, for example `/collections#rain-jackets`; the other collections are hidden on that view, with an "All collections" link back.
-- **A heading with its own collection and separate styles** (Fleeces, Leather Collection, Daxie Collection) opens that collection showing its style tiles.
-- **A heading whose own products are one of its styles** (Drying Robes, Sherpa Fleeces, Snoods & Hats) opens straight on the products, with the other styles as a row of links above them.
-- **A style page** (Lightweight rain jackets) shows a trail (Collections / Rain Jackets / Lightweight) and a row of links to the other styles in the same heading.
-- **A product reached from a collection** has a link back to that collection above its name.
-- The page title on a heading's page matches the menu wording.
-- A collection listed under two headings (Daxie rain jackets appear under both Rain Jackets and Daxie Collection) shows the trail of the heading that is lower in the list, which is Daxie Collection.
+Every heading follows the same three steps:
 
-All of this follows the Category and Sub-collection blocks in the **Collection** section of the collection template, the **Collections page** section, and the **Header**. Keep the three in step when you add or rename a heading.
+1. **Heading** (from the Shop menu or a home page tile) opens a page with that heading's name and its styles as tiles, and nothing else. The address is the Collections page with the heading on the end, for example `/collections#rain-jackets`. An "All collections" link leads back to the full list.
+2. **Style** (a tile) opens that collection's products, with a trail above them (Collections / Rain Jackets / Lightweight) and a row of links to the other styles under the same heading.
+3. **Product** has a link back to the collection it was opened from, above its name.
+
+Notes:
+
+- A heading's own collection can be one of its styles (Drying Robes sits under Drying Robes beside Towels and Drying Gloves).
+- A collection listed under two headings (Daxie rain jackets appear under both Rain Jackets and Daxie Collection) shows the trail of the heading that is lower in the list, which is Daxie Collection.
+- The headings and their styles are the Category and Sub-collection blocks in the **Header**, the **Collections page** section and the **Collection** section of the collection template. Keep the three in step when you add or rename a heading.
