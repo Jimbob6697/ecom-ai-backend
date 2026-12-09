@@ -183,7 +183,8 @@
                 {%- endif -%}
               </span>
               <span class="directory-sub__title">{{ sub_title | escape }}</span>
-              {%- if sub_collection.products_count > 0 -%}
+              {%- assign sub_products = sub_collection.products_count | plus: 0 -%}
+              {%- if sub_products > 0 -%}
                 <span class="directory-sub__caption">{{ 'collections.count' | t: count: sub_collection.products_count }}</span>
               {%- endif -%}
             </a>

@@ -102,12 +102,18 @@
         No match in the colourway: try a collection named after the word (Lead → Leads).
       endcomment
       assign handle = word | handleize
+      comment
+        A handle with no collection behind it gives an empty value rather than a
+        number, so the count is turned into a number before it is compared.
+      endcomment
       assign source = collections[handle]
-      if source.products_count == 0 or source.products_count == nil
+      assign source_count = source.products_count | plus: 0
+      if source_count == 0
         assign handle_plural = handle | append: 's'
         assign source = collections[handle_plural]
+        assign source_count = source.products_count | plus: 0
       endif
-      if source.products_count > 0
+      if source_count > 0
         for item in source.products limit: 30
           assign needle = '|' | append: item.id | append: '|'
           if skip contains needle or item.available == false
