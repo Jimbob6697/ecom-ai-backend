@@ -7571,3 +7571,89 @@ h4 {
 .directory:has(.directory-tile:target) .directory__panel-header > .link-arrow:not(.directory__back) {
   display: none;
 }
+
+/* ==========================================================================
+   22. Product photos as a carousel on larger screens
+   ========================================================================== */
+.product__arrows {
+  display: none;
+}
+
+.product__gallery {
+  position: relative;
+}
+
+@media (min-width: 990px) {
+  .product__gallery--carousel .product__stage {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .product__gallery--carousel .product__stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product__gallery--carousel .product__slide,
+  .product__gallery--carousel .product__slide:first-child,
+  .product__gallery--carousel .product__stage:has(.product__slide--video) .product__slide:first-child {
+    flex: 0 0 100%;
+    grid-column: auto;
+    scroll-snap-align: center;
+  }
+
+  .product__gallery--carousel .product__thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .product__gallery--carousel .product__thumb {
+    width: 72px;
+    height: 72px;
+  }
+
+  .product__gallery--carousel .product__arrows {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    aspect-ratio: 1;
+    padding-inline: 14px;
+    pointer-events: none;
+  }
+
+  .product__arrow {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    pointer-events: auto;
+    transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+  }
+
+  .product__arrow:hover {
+    transform: scale(1.08);
+  }
+
+  .product__arrow[disabled] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .product__arrow .icon {
+    width: 16px;
+    height: 16px;
+  }
+}

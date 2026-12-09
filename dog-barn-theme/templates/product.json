@@ -80,7 +80,8 @@
         "video_label": "Watch",
         "show_addons": true,
         "addons_heading": "Pairs well with",
-        "addons_limit": 3
+        "addons_limit": 3,
+        "gallery_layout": "carousel"
       }
     },
     "videos": {

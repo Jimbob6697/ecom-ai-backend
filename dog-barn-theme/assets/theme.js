@@ -700,6 +700,21 @@
       };
 
       thumbs.forEach((thumb) => thumb.addEventListener('click', () => goTo(Number(thumb.dataset.galleryThumb))));
+
+      const steps = $$('[data-gallery-step]', product);
+      const currentSlide = () => (track ? Math.round(track.scrollLeft / track.clientWidth) : 0);
+      const syncSteps = () => {
+        const index = currentSlide();
+        steps.forEach((button) => {
+          const target = index + Number(button.dataset.galleryStep);
+          button.disabled = target < 0 || target > slides.length - 1;
+        });
+      };
+      steps.forEach((button) => button.addEventListener('click', () => goTo(currentSlide() + Number(button.dataset.galleryStep))));
+      if (track && steps.length) {
+        track.addEventListener('scroll', debounce(syncSteps, 60), { passive: true });
+        syncSteps();
+      }
       if (track && thumbs.length) {
         track.addEventListener(
           'scroll',

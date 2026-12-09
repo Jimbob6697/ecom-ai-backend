@@ -17,12 +17,47 @@
     assign guide_field = product.metafields.custom.size_guide
   endif
   assign guide_value = guide_field.value
-  assign guide_is_file = false
-  if guide_field.type == 'file_reference'
-    assign guide_is_file = true
-  elsif guide_field.type == 'list.file_reference'
-    assign guide_value = guide_value.first
-    assign guide_is_file = true
+
+  comment
+    The metafield can be set up in several ways, so its type decides how it is shown:
+    image   an image file
+    file    another file such as a PDF, offered as a link
+    page    a page, whose content is shown
+    rich    rich or multi-line text
+    picture a web address ending in an image extension
+    link    any other web address
+  endcomment
+  assign guide_kind = ''
+  assign guide_type = guide_field.type
+  if guide_value != blank
+    if guide_type == 'list.file_reference' or guide_type == 'list.page_reference'
+      assign guide_value = guide_value.first
+    endif
+    if guide_type contains 'file_reference'
+      assign guide_kind = 'file'
+      if guide_value.media_type == 'image'
+        assign guide_kind = 'image'
+      endif
+    elsif guide_type contains 'page_reference'
+      assign guide_kind = 'page'
+    elsif guide_type == 'rich_text_field' or guide_type == 'multi_line_text_field'
+      assign guide_kind = 'rich'
+    else
+      if guide_type == 'link'
+        assign guide_value = guide_value.url
+      endif
+      assign guide_address = guide_value | append: '' | downcase | split: '?' | first
+      assign guide_ending = guide_address | split: '.' | last
+      assign guide_start = guide_address | slice: 0, 1
+      assign guide_scheme = guide_address | slice: 0, 4
+      if guide_ending == 'png' or guide_ending == 'jpg' or guide_ending == 'jpeg' or guide_ending == 'webp' or guide_ending == 'gif' or guide_ending == 'avif'
+        assign guide_kind = 'picture'
+      elsif guide_scheme == 'http' or guide_start == '/'
+        assign guide_kind = 'link'
+      else
+        assign guide_kind = 'rich'
+      endif
+    endif
   endif
 
   comment
@@ -78,7 +113,13 @@
 -%}
 <section class="section product" data-product>
   <div class="page-width product__grid">
-    <div class="product__gallery" data-gallery>
+    <div class="product__gallery product__gallery--{{ s.gallery_layout }}" data-gallery>
+      {%- if product.media.size > 1 -%}
+        <div class="product__arrows">
+          <button class="product__arrow" type="button" aria-label="{{ 'general.previous' | t }}" data-gallery-step="-1">{% render 'icon', name: 'chevron-left' %}</button>
+          <button class="product__arrow" type="button" aria-label="{{ 'general.next' | t }}" data-gallery-step="1">{% render 'icon', name: 'chevron-right' %}</button>
+        </div>
+      {%- endif -%}
       <div class="product__stage" data-gallery-track>
         {%- for media in product.media -%}
           <div class="product__slide" data-media-id="{{ media.id }}">
@@ -375,18 +416,25 @@
           <button class="modal__close" type="button" aria-label="{{ 'general.close' | t }}" data-modal-close>{% render 'icon', name: 'close' %}</button>
         </div>
         <div class="modal__body">
-          {%- if guide_value != blank -%}
-            {%- if guide_is_file == false -%}
-              <img class="modal__image" src="{{ guide_value | escape }}" alt="{{ product.title | escape }} size guide" width="1600" height="1200" loading="lazy">
-            {%- elsif guide_value.media_type == 'generic_file' or guide_value.media_type == 'video' -%}
-              <p><a class="link-arrow" href="{{ guide_value.url }}" target="_blank" rel="noopener">Open the size guide</a></p>
-            {%- else -%}
-              {{
-                guide_value
-                | image_url: width: 2400
-                | image_tag: widths: '600, 900, 1200, 1800, 2400', sizes: '(min-width: 990px) 900px, 100vw', loading: 'lazy', class: 'modal__image', alt: 'Size guide'
-              }}
-            {%- endif -%}
+          {%- if guide_kind != '' -%}
+            {%- case guide_kind -%}
+              {%- when 'image' -%}
+                {{
+                  guide_value
+                  | image_url: width: 2400
+                  | image_tag: widths: '600, 900, 1200, 1800, 2400', sizes: '(min-width: 990px) 900px, 100vw', loading: 'lazy', class: 'modal__image', alt: 'Size guide'
+                }}
+              {%- when 'picture' -%}
+                <img class="modal__image" src="{{ guide_value | escape }}" alt="{{ product.title | escape }} size guide" width="1600" height="1200" loading="lazy">
+              {%- when 'file' -%}
+                <p><a class="button" href="{{ guide_value.url }}" target="_blank" rel="noopener">{{ s.guide_open | escape }}</a></p>
+              {%- when 'link' -%}
+                <p><a class="button" href="{{ guide_value | escape }}" target="_blank" rel="noopener">{{ s.guide_open | escape }}</a></p>
+              {%- when 'page' -%}
+                <div class="rte">{{ guide_value.content }}</div>
+              {%- else -%}
+                <div class="rte">{{ guide_field | metafield_tag }}</div>
+            {%- endcase -%}
           {%- elsif guide_page.content != blank -%}
             <div class="rte">{{ guide_page.content }}</div>
           {%- endif -%}
@@ -431,6 +479,17 @@
 {
   "name": "Product",
   "settings": [
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "label": "Photos on larger screens",
+      "info": "On phones the photos are always a swipe carousel.",
+      "options": [
+        { "value": "carousel", "label": "Carousel: one photo at a time, with arrows and thumbnails" },
+        { "value": "grid", "label": "Grid: every photo shown" }
+      ],
+      "default": "carousel"
+    },
     { "type": "checkbox", "id": "show_reviews", "label": "Show review score", "default": true },
     { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout button", "info": "Shop Pay, Apple Pay and similar express options.", "default": true },
@@ -442,6 +501,7 @@
     { "type": "header", "content": "Size guide" },
     { "type": "paragraph", "content": "A “Size guide” button shows above the add to bag button on every product sold in sizes. It opens a pop-up showing the image in the product's custom.size_guide_image metafield. Products without that metafield use the page below, if one is chosen." },
     { "type": "text", "id": "guide_label", "label": "Button label", "default": "Size guide" },
+    { "type": "text", "id": "guide_open", "label": "Link label when the guide is a file or web address", "default": "Open the size guide" },
     { "type": "page", "id": "size_guide", "label": "Fallback size guide page" },
     { "type": "text", "id": "guide_help", "label": "Help text under the guide", "default": "Between sizes? Email info@dogbarnyorkshire.com and we'll help you find the right fit." },
     { "type": "header", "content": "Product details from metafields" },

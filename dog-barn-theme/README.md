@@ -190,3 +190,22 @@ Notes:
 - A heading's own collection can be one of its styles (Drying Robes sits under Drying Robes beside Towels and Drying Gloves).
 - A collection listed under two headings (Daxie rain jackets appear under both Rain Jackets and Daxie Collection) shows the trail of the heading that is lower in the list, which is Daxie Collection.
 - The headings and their styles are the Category and Sub-collection blocks in the **Header**, the **Collections page** section and the **Collection** section of the collection template. Keep the three in step when you add or rename a heading.
+
+## Product photos: carousel or grid
+
+In the **Product** section, **Photos on larger screens** chooses between a carousel (one photo at a time, with arrows and thumbnails) and a grid showing every photo. Carousel is the default. On phones the photos are always a swipe carousel.
+
+## Size guide metafield
+
+The Size guide button opens whatever is in the product's `custom.size_guide_image` metafield (or `custom.size_guide` if that one is empty), whichever way the metafield is set up:
+
+| Metafield type | What the pop-up shows |
+|---|---|
+| File (image), or a list of files | The image (the first one in a list) |
+| File (PDF or other) | An "Open the size guide" button |
+| Page | That page's content |
+| Rich text or multi-line text | The text |
+| URL, link or single-line text ending in an image file name | The image |
+| Any other URL or link | An "Open the size guide" button |
+
+When a product has no value in the metafield, the pop-up falls back to the size guide page, then to the sizing help text.
