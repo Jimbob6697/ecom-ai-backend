@@ -1,0 +1,184 @@
+{%- liquid
+  assign section_visible = true
+  if section.settings.hide_for != blank and template.name == 'product'
+    assign hide_title = product.title | downcase
+    assign hide_words = section.settings.hide_for | downcase | split: ','
+    for hide_word in hide_words
+      assign hide_word_clean = hide_word | strip
+      if hide_word_clean != blank and hide_title contains hide_word_clean
+        assign section_visible = false
+      endif
+    endfor
+  endif
+-%}
+{%- if section_visible -%}
+{%- liquid
+  assign s = section.settings
+  assign meters = section.blocks | where: 'type', 'meter'
+  assign rows = section.blocks | where: 'type', 'row'
+-%}
+<section class="section meters meters--{{ s.scheme }}" id="how-it-works">
+  <div class="page-width">
+    <div class="meters__head">
+      <div>
+        {%- if s.eyebrow != blank -%}
+          <p class="eyebrow" data-reveal>{{ s.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="section-heading" data-reveal>{{ s.heading | escape }}</h2>
+      </div>
+      {%- if s.text != blank -%}
+        <p class="meters__text" data-reveal style="--i: 1">{{ s.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if meters.size > 0 -%}
+      <div class="meters__grid">
+        {%- for block in meters -%}
+          {%- liquid
+            assign b = block.settings
+            assign scale = b.scale | default: 100 | times: 1.0
+            assign adult_pct = b.adult | times: 100.0 | divided_by: scale | at_most: 100 | round
+            assign ours_pct = b.ours | times: 100.0 | divided_by: scale | at_most: 100 | round
+          -%}
+          <article class="meter" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <header class="meter__head">
+              <span class="meter__icon">{% render 'icon', name: b.icon %}</span>
+              <h3 class="meter__title">{{ b.title | escape }}</h3>
+            </header>
+            <div class="meter__row meter__row--adult">
+              <p class="meter__who">{{ s.adult_label | escape }}</p>
+              <div class="meter__track"><span class="meter__fill" style="--w: {{ adult_pct }}%"></span></div>
+              <p class="meter__value"><span data-count-up>{{ b.prefix | escape }}{{ b.adult }}{{ b.unit | escape }}</span></p>
+            </div>
+            <div class="meter__row meter__row--ours">
+              <p class="meter__who">{{ s.ours_label | escape }}</p>
+              <div class="meter__track"><span class="meter__fill" style="--w: {{ ours_pct }}%"></span></div>
+              <p class="meter__value"><span data-count-up>{{ b.prefix | escape }}{{ b.ours }}{{ b.unit | escape }}</span></p>
+            </div>
+            {%- if b.note != blank -%}
+              <p class="meter__note">{{ b.note | escape }}</p>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if rows.size > 0 -%}
+      <div class="meters__table" data-reveal>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Feature</span></th>
+              <th scope="col">{{ s.adult_label | escape }}</th>
+              <th scope="col" class="is-ours">{{ s.ours_label | escape }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for block in rows -%}
+              <tr {{ block.shopify_attributes }}>
+                <th scope="row">{{ block.settings.feature | escape }}</th>
+                <td>
+                  <span class="mark mark--{{ block.settings.adult_mark }}">
+                    {%- if block.settings.adult_mark == 'no' -%}
+                      {% render 'icon', name: 'close' %}
+                    {%- elsif block.settings.adult_mark == 'yes' -%}
+                      {% render 'icon', name: 'check' %}
+                    {%- else -%}
+                      {% render 'icon', name: 'minus' %}
+                    {%- endif -%}
+                  </span>
+                  {{ block.settings.adult | escape }}
+                </td>
+                <td class="is-ours">
+                  <span class="mark mark--yes">{% render 'icon', name: 'check' %}</span>
+                  {{ block.settings.ours | escape }}
+                </td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+    {%- endif -%}
+
+    {%- if s.footnote != blank -%}
+      <div class="meters__footnote rte" data-reveal>{{ s.footnote }}</div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Compare (meters)",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "hide_for", "label": "Hide on products named", "info": "On product pages only. The section is hidden when the product name contains one of these words (separate with commas)." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "The numbers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How do we compare?" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "adult_label", "label": "Label for the comparison", "default": "Comparable adult hairdryer" },
+    { "type": "text", "id": "ours_label", "label": "Label for your product", "default": "AirHeads" },
+    { "type": "richtext", "id": "footnote", "label": "Footnote", "info": "Say how the figures were measured. Customers trust numbers more when they can see where they come from." },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colours",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "surface", "label": "Tinted" },
+        { "value": "lilac", "label": "Lilac" }
+      ],
+      "default": "surface"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "meter",
+      "name": "Animated bar",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "sun", "label": "Heat" },
+            { "value": "quiet", "label": "Sound" },
+            { "value": "feather", "label": "Weight" },
+            { "value": "wind", "label": "Airflow" }
+          ],
+          "default": "sun"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Average heat" },
+        { "type": "number", "id": "adult", "label": "Comparison figure", "default": 70 },
+        { "type": "number", "id": "ours", "label": "Your figure", "default": 35 },
+        { "type": "number", "id": "scale", "label": "Top of the scale", "info": "The figure a full bar stands for.", "default": 80 },
+        { "type": "text", "id": "prefix", "label": "Before the figure", "info": "For example ~" },
+        { "type": "text", "id": "unit", "label": "Unit", "default": "°C" },
+        { "type": "text", "id": "note", "label": "Line under the bars" }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Table row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature", "default": "Lightweight" },
+        {
+          "type": "select",
+          "id": "adult_mark",
+          "label": "Comparison mark",
+          "options": [
+            { "value": "no", "label": "Cross" },
+            { "value": "maybe", "label": "Dash" },
+            { "value": "yes", "label": "Tick" }
+          ],
+          "default": "maybe"
+        },
+        { "type": "text", "id": "adult", "label": "Comparison text", "default": "Sometimes" },
+        { "type": "text", "id": "ours", "label": "Your text", "default": "Yes" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Compare (meters)", "blocks": [{ "type": "meter" }, { "type": "row" }] }]
+}
+{% endschema %}

@@ -1,0 +1,191 @@
+{%- liquid
+  assign s = section.settings
+  assign heading_tag = 'h2'
+  if section.index == 1
+    assign heading_tag = 'h1'
+  endif
+  assign product = s.product
+  assign button_link = s.button_link
+  if button_link == blank and product != blank
+    assign button_link = product.url
+  endif
+-%}
+<section class="hero-soft hero-soft--{{ s.scheme }}">
+  <div class="hero-soft__sky" aria-hidden="true">
+    <span class="hero-soft__cloud hero-soft__cloud--1"></span>
+    <span class="hero-soft__cloud hero-soft__cloud--2"></span>
+    <span class="hero-soft__cloud hero-soft__cloud--3"></span>
+  </div>
+
+  <div class="page-width hero-soft__grid">
+    <div class="hero-soft__content">
+      {%- if s.eyebrow != blank -%}
+        <p class="chip chip--white" data-hero-line style="--i: 0">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if s.heading != blank -%}
+        <{{ heading_tag }} class="hero-soft__heading" data-hero-line style="--i: 1">
+          {{ s.heading | escape }}
+          {%- if s.heading_2 != blank %} <span>{{ s.heading_2 | escape }}</span>{% endif -%}
+        </{{ heading_tag }}>
+      {%- endif -%}
+      {%- if s.text != blank -%}
+        <p class="hero-soft__text" data-hero-line style="--i: 2">{{ s.text | escape }}</p>
+      {%- endif -%}
+
+      <div class="hero-soft__actions" data-hero-line style="--i: 3">
+        {%- if s.button_label != blank -%}
+          <a class="button button--large" href="{{ button_link | default: routes.all_products_collection_url }}">
+            {{ s.button_label | escape }}
+            {%- if s.show_price and product != blank %}
+              <span class="button__price">{{ product.price | money }}</span>
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+        {%- if s.link_label != blank -%}
+          <a class="button button--large button--outline" href="{{ s.link_link | default: '#how-it-works' }}">{{ s.link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if product != blank -%}
+        <div class="hero-soft__rating" data-hero-line style="--i: 4">{% render 'rating', product: product, link: product.url %}</div>
+      {%- endif -%}
+
+      {%- assign ticks = section.blocks | where: 'type', 'tick' -%}
+      {%- if ticks.size > 0 -%}
+        <ul class="hero-soft__ticks" role="list" data-hero-line style="--i: 5">
+          {%- for block in ticks -%}
+            <li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}{{ block.settings.text | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="hero-soft__visual" data-hero-line style="--i: 2">
+      <div class="hero-soft__frame">
+        {%- if s.video != blank -%}
+          {{ s.video | video_tag: image_size: '1600x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+        {%- elsif s.image != blank -%}
+          {{ s.image | image_url: width: 2000 | image_tag: widths: '500, 800, 1100, 1500, 2000', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: s.image.alt }}
+        {%- elsif product.featured_media != blank -%}
+          {{ product.featured_media | image_url: width: 1600 | image_tag: widths: '500, 800, 1100, 1600', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'eager', alt: product.title }}
+        {%- else -%}
+          {% render 'art', index: 2, icon: 'heart' %}
+        {%- endif -%}
+      </div>
+      {%- assign bubble_index = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'bubble' -%}
+          {%- assign bubble_index = bubble_index | plus: 1 -%}
+          <p class="bubble bubble--{{ bubble_index }} bubble--{{ block.settings.colour }}" {{ block.shopify_attributes }}>
+            <strong>{{ block.settings.value | escape }}</strong>
+            <span>{{ block.settings.label | escape }}</span>
+          </p>
+        {%- endif -%}
+      {%- endfor -%}
+      {% render 'squiggle', class: 'hero-soft__squiggle hero-soft__squiggle--1' %}
+      {% render 'squiggle', class: 'hero-soft__squiggle hero-soft__squiggle--2', shape: 'loop' %}
+    </div>
+  </div>
+
+  {%- assign logos = section.blocks | where: 'type', 'logo' -%}
+  {%- if logos.size > 0 -%}
+    <div class="page-width hero-soft__stockists" data-hero-line style="--i: 6">
+      {%- if s.stockist_label != blank -%}
+        <p>{{ s.stockist_label | escape }}</p>
+      {%- endif -%}
+      <ul role="list">
+        {%- for block in logos -%}
+          <li {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" target="_blank" rel="noopener" aria-label="{{ block.settings.name | escape }}">
+            {%- endif -%}
+            {%- if block.settings.logo != blank -%}
+              {{ block.settings.logo | image_url: width: 320 | image_tag: loading: 'lazy', alt: block.settings.name, sizes: '120px', widths: '160, 320' }}
+            {%- else -%}
+              <span>{{ block.settings.name | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.link != blank -%}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero (soft)",
+  "tag": "div",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays silently on a loop in place of the photo." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Made for little heads" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "the hairdryer" },
+    { "type": "text", "id": "heading_2", "label": "Heading (coloured part)", "default": "for kids" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Lightweight, gentle heat and quieter, with soft silicone stylers for every hair type." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "product", "id": "product", "label": "Product", "info": "The main button links to it, and its review rating shows under the buttons once it has reviews." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Shop the hairdryer" },
+    { "type": "checkbox", "id": "show_price", "label": "Show the price on the button", "default": true },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Leave empty to link to the product." },
+    { "type": "text", "id": "link_label", "label": "Second button", "default": "See how it works" },
+    { "type": "url", "id": "link_link", "label": "Second button link", "info": "Leave empty to scroll to the comparison section." },
+    { "type": "header", "content": "Stockists" },
+    { "type": "text", "id": "stockist_label", "label": "Label", "default": "Also stocked by" },
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "Colours",
+      "options": [
+        { "value": "peach", "label": "Peach sky" },
+        { "value": "lilac", "label": "Lilac sky" },
+        { "value": "aqua", "label": "Aqua sky" }
+      ],
+      "default": "peach"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tick",
+      "name": "Reassurance",
+      "limit": 4,
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "21 day hassle-free returns" }]
+    },
+    {
+      "type": "bubble",
+      "name": "Floating fact",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Figure", "default": "~35°C" },
+        { "type": "text", "id": "label", "label": "Label", "default": "gentle heat" },
+        {
+          "type": "select",
+          "id": "colour",
+          "label": "Colour",
+          "options": [
+            { "value": "white", "label": "White" },
+            { "value": "aqua", "label": "Aqua" },
+            { "value": "lilac", "label": "Lilac" },
+            { "value": "yellow", "label": "Yellow" }
+          ],
+          "default": "white"
+        }
+      ]
+    },
+    {
+      "type": "logo",
+      "name": "Stockist logo",
+      "limit": 4,
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Stockist" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero (soft)", "blocks": [{ "type": "tick" }, { "type": "bubble" }] }]
+}
+{% endschema %}

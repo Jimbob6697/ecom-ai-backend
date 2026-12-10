@@ -1,0 +1,89 @@
+{%- liquid
+  assign body_font = settings.type_body_font
+  assign heading_font = settings.type_heading_font
+  assign heading_italic = heading_font | font_modify: 'style', 'italic'
+-%}
+{%- if settings.type_builtin -%}
+  {{ 'work-sans.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {{ 'fredoka.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {%- if settings.font_kit_url != blank -%}
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+    <link rel="stylesheet" href="{{ settings.font_kit_url | escape }}" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="{{ settings.font_kit_url | escape }}"></noscript>
+  {%- endif -%}
+{%- else -%}
+  <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+{%- endif -%}
+{% style %}
+  {%- if settings.type_builtin -%}
+    {%- comment -%}
+      Headings use the brand's display font from its Adobe Fonts web project
+      (Theme settings → Typography). Fredoka, an open-licence rounded font
+      shipped with the theme, shows while that loads or if it is not set.
+      Text is set in Work Sans.
+    {%- endcomment -%}
+    @font-face {
+      font-family: 'Fredoka';
+      src: url('{{ 'fredoka.woff2' | asset_url }}') format('woff2');
+      font-weight: 300 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Work Sans';
+      src: url('{{ 'work-sans.woff2' | asset_url }}') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+  {%- else -%}
+    {{ body_font | font_face: font_display: 'swap' }}
+    {{ body_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+    {{ heading_font | font_face: font_display: 'swap' }}
+    {{ heading_italic | font_face: font_display: 'swap' }}
+  {%- endif -%}
+
+  :root {
+    --color-bg: {{ settings.color_background }};
+    --color-surface: {{ settings.color_surface }};
+    --color-text: {{ settings.color_text }};
+    --color-text-rgb: {{ settings.color_text.red }}, {{ settings.color_text.green }}, {{ settings.color_text.blue }};
+    --color-bg-rgb: {{ settings.color_background.red }}, {{ settings.color_background.green }}, {{ settings.color_background.blue }};
+    --color-muted: {{ settings.color_muted }};
+    --color-ink: {{ settings.color_text }};
+    --color-accent: {{ settings.color_accent }};
+    --color-accent-rgb: {{ settings.color_accent.red }}, {{ settings.color_accent.green }}, {{ settings.color_accent.blue }};
+    --color-dark: {{ settings.color_dark }};
+    --color-on-dark: {{ settings.color_on_dark }};
+    --color-on-dark-rgb: {{ settings.color_on_dark.red }}, {{ settings.color_on_dark.green }}, {{ settings.color_on_dark.blue }};
+    --color-announcement: {{ settings.color_announcement }};
+    --color-footer: {{ settings.color_footer }};
+    --color-highlight: {{ settings.color_highlight }};
+    --color-lilac-rgb: {{ settings.color_highlight.red }}, {{ settings.color_highlight.green }}, {{ settings.color_highlight.blue }};
+    --color-brass: {{ settings.color_brass }};
+    --color-aqua-rgb: {{ settings.color_brass.red }}, {{ settings.color_brass.green }}, {{ settings.color_brass.blue }};
+    --color-sale: {{ settings.color_sale }};
+    --page-width: {{ settings.page_width }}px;
+    --radius-card: {{ settings.card_radius }}px;
+    --card-ratio: {{ settings.card_ratio }};
+    {%- if settings.type_builtin %}
+      --font-body: 'Work Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-heading: {% if settings.font_kit_url != blank and settings.font_heading_name != blank %}'{{ settings.font_heading_name | escape }}', {% endif %}'Fredoka', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+      --font-label: 'Work Sans', 'Helvetica Neue', Arial, sans-serif;
+      --font-heading-weight: 600;
+      --font-body-weight: 400;
+      --font-strong: 600;
+    {%- else %}
+      --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+      --font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+      --font-label: {{ body_font.family }}, {{ body_font.fallback_families }};
+      --font-heading-weight: {{ heading_font.weight }};
+      --font-body-weight: {{ body_font.weight }};
+      --font-strong: 700;
+    {%- endif %}
+  }
+
+  {%- if settings.animations_page %}
+    @view-transition { navigation: auto; }
+  {%- endif %}
+{% endstyle %}

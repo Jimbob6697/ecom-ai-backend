@@ -1,0 +1,43 @@
+{
+  "current": {
+    "type_builtin": true,
+    "font_kit_url": "https://use.typekit.net/slq2xzs.css",
+    "font_heading_name": "dinosaur",
+    "animations_reveal": true,
+    "animations_page": true,
+    "animations_hover": true,
+    "cart_type": "drawer",
+    "cart_note": false,
+    "card_show_type": false,
+    "color_background": "#fffdfb",
+    "color_surface": "#f5f3fa",
+    "color_text": "#363c5c",
+    "color_muted": "#636a87",
+    "color_accent": "#f7a392",
+    "color_dark": "#363c5c",
+    "color_on_dark": "#ffffff",
+    "color_announcement": "#b3e0e4",
+    "color_footer": "#c7c1de",
+    "color_highlight": "#c7c1de",
+    "color_brass": "#b3e0e4",
+    "color_sale": "#c9523c",
+    "page_width": 1360,
+    "card_radius": 24,
+    "card_ratio": "1",
+    "card_second_image": true,
+    "free_shipping_threshold": 50,
+    "pay_later_text": "or 3 payments of [amount] with Klarna",
+    "pay_later_minimum": 30,
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {
+          "upsell_collection": "styling-products",
+          "upsell_heading": "Add a brush to match",
+          "upsell_limit": 3,
+          "show_trust": true
+        }
+      }
+    }
+  }
+}

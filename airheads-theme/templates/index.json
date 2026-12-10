@@ -1,0 +1,562 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-soft",
+      "settings": {
+        "image": "shopify://shop_images/blue_background_1200_x_1200_px.png",
+        "eyebrow": "Made for little heads",
+        "heading": "the hairdryer",
+        "heading_2": "for kids",
+        "text": "Meet AirHeads. Lightweight, gentle heat and quieter, with soft silicone stylers for every hair type.",
+        "product": "hairdryer",
+        "button_label": "Shop the hairdryer",
+        "show_price": true,
+        "link_label": "See how it works",
+        "stockist_label": "Also stocked by",
+        "scheme": "peach"
+      },
+      "blocks": {
+        "tick-1": {
+          "type": "tick",
+          "settings": {
+            "text": "Suitable from 12 months"
+          }
+        },
+        "tick-2": {
+          "type": "tick",
+          "settings": {
+            "text": "21 day hassle-free returns"
+          }
+        },
+        "tick-3": {
+          "type": "tick",
+          "settings": {
+            "text": "2 year warranty when registered"
+          }
+        },
+        "bubble-4": {
+          "type": "bubble",
+          "settings": {
+            "value": "~35°C",
+            "label": "gentle heat",
+            "colour": "white"
+          }
+        },
+        "bubble-5": {
+          "type": "bubble",
+          "settings": {
+            "value": "35dB",
+            "label": "peacefully quiet",
+            "colour": "aqua"
+          }
+        },
+        "logo-6": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/John_Lewis___Partners.png",
+            "name": "John Lewis & Partners"
+          }
+        },
+        "logo-7": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/boots.png",
+            "name": "Boots"
+          }
+        }
+      },
+      "block_order": [
+        "tick-1",
+        "tick-2",
+        "tick-3",
+        "bubble-4",
+        "bubble-5",
+        "logo-6",
+        "logo-7"
+      ]
+    },
+    "trust": {
+      "type": "trust-bar",
+      "settings": {
+        "scheme": "light"
+      },
+      "blocks": {
+        "badge-1": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Free next working day delivery",
+            "text": "On orders over £50, placed before 11am"
+          }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": {
+            "icon": "return",
+            "title": "21 day hassle-free returns",
+            "text": "No quibble"
+          }
+        },
+        "badge-3": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "2 year warranty",
+            "text": "When you register your dryer"
+          }
+        },
+        "badge-4": {
+          "type": "badge",
+          "settings": {
+            "icon": "heart",
+            "title": "Suitable from 12 months",
+            "text": "With settings up to 12 years"
+          }
+        }
+      },
+      "block_order": [
+        "badge-1",
+        "badge-2",
+        "badge-3",
+        "badge-4"
+      ]
+    },
+    "kids": {
+      "type": "made-for-kids",
+      "settings": {
+        "problem_heading": "For years, parents have been using something that was never really made for their children.",
+        "problem_label": "Adult hairdryers",
+        "eyebrow": "So we changed it",
+        "heading": "Designed entirely around children",
+        "text": "How they move, how they feel, and how they learn to do things for themselves.",
+        "product": "hairdryer",
+        "button_label": "View the hairdryer",
+        "surface": false
+      },
+      "blocks": {
+        "problem-1": {
+          "type": "problem",
+          "settings": {
+            "text": "Heavy in small hands"
+          }
+        },
+        "problem-2": {
+          "type": "problem",
+          "settings": {
+            "text": "Too loud for sensitive ears"
+          }
+        },
+        "problem-3": {
+          "type": "problem",
+          "settings": {
+            "text": "Too hot for delicate scalps"
+          }
+        },
+        "benefit-4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "feather",
+            "title": "Lightweight",
+            "text": "Easy for small hands to hold and control."
+          }
+        },
+        "benefit-5": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sun",
+            "title": "Gentle warmth",
+            "text": "Comfortable warmth that’s kinder to delicate scalps."
+          }
+        },
+        "benefit-6": {
+          "type": "benefit",
+          "settings": {
+            "icon": "hand",
+            "title": "Easy to use",
+            "text": "Simple controls help build confidence and independence."
+          }
+        },
+        "benefit-7": {
+          "type": "benefit",
+          "settings": {
+            "icon": "quiet",
+            "title": "Peacefully quiet",
+            "text": "A calmer experience for sensitive ears and minds."
+          }
+        }
+      },
+      "block_order": [
+        "problem-1",
+        "problem-2",
+        "problem-3",
+        "benefit-4",
+        "benefit-5",
+        "benefit-6",
+        "benefit-7"
+      ]
+    },
+    "meters": {
+      "type": "compare-meters",
+      "settings": {
+        "eyebrow": "The numbers",
+        "heading": "How do we compare?",
+        "text": "AirHeads wasn’t created by making an adult hairdryer smaller. It was designed for childhood.",
+        "adult_label": "Comparable adult hairdryer",
+        "ours_label": "AirHeads",
+        "footnote": "<p>Heat: mid setting temperature of 35°C compared to a market average of 70°C. Sound: AirHeads is 30–40% quieter than comparable adult hairdryers. Compared against five mass market hairdryers.</p>",
+        "scheme": "surface",
+        "hide_for": ""
+      },
+      "blocks": {
+        "meter-1": {
+          "type": "meter",
+          "settings": {
+            "icon": "sun",
+            "title": "Average heat",
+            "adult": 70,
+            "ours": 35,
+            "scale": 80,
+            "prefix": "~",
+            "unit": "°C",
+            "note": "50% less heat for delicate scalps"
+          }
+        },
+        "meter-2": {
+          "type": "meter",
+          "settings": {
+            "icon": "quiet",
+            "title": "Average sound",
+            "adult": 54,
+            "ours": 35,
+            "scale": 62,
+            "prefix": "",
+            "unit": "dB",
+            "note": "30–40% quieter for sensitive ears"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "feature": "Soft flexible diffuser",
+            "adult_mark": "no",
+            "adult": "No",
+            "ours": "First ever diffuser for children"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "feature": "Lightweight",
+            "adult_mark": "maybe",
+            "adult": "Sometimes",
+            "ours": "Yes, just 250g"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "feature": "Suitable for children’s curls and coils",
+            "adult_mark": "maybe",
+            "adult": "Rarely",
+            "ours": "Yes"
+          }
+        }
+      },
+      "block_order": [
+        "meter-1",
+        "meter-2",
+        "row-3",
+        "row-4",
+        "row-5"
+      ]
+    },
+    "product": {
+      "type": "featured-product",
+      "settings": {
+        "product": "hairdryer",
+        "image": "shopify://shop_images/packaging_shot_1200_x_1200_px.png",
+        "sticker": "from 12 months",
+        "eyebrow": "The original",
+        "heading": "AirHeads® Kids Hairdryer",
+        "text": "<p>Made for small heads, big imaginations, and endless energy. Light to hold, kind on young scalps and quiet enough for calm moments.</p>",
+        "link_label": "See full details",
+        "show_quantity": false,
+        "show_dynamic_checkout": false,
+        "delivery_text": "Order by 11am for free next working day delivery",
+        "guarantee_text": "No quibble 21 day returns · 2 year warranty when registered",
+        "chips": "3 comfort settings, Two soft silicone stylers, Child safety switch",
+        "scheme": "light"
+      }
+    },
+    "comfort": {
+      "type": "comfort-settings",
+      "settings": {
+        "eyebrow": "From 12 months to 12 years",
+        "heading": "Settings that grow with them",
+        "text": "Choose the setting level based on your child’s comfort, hair type and sensory needs.",
+        "image": "shopify://shop_images/Airheads_bfe0ad44-1e13-4dee-b9c6-558fdd056606.png",
+        "note": "A coloured light shows the setting at a glance: white, orange, then red.",
+        "stylers_heading": "Two soft silicone stylers in the box",
+        "scheme": "lilac",
+        "hide_for": ""
+      },
+      "blocks": {
+        "setting-1": {
+          "type": "setting",
+          "settings": {
+            "name": "Gentle breeze",
+            "warmth": "Light",
+            "airflow": "Gentle",
+            "text": "A soft, sensory setting for familiarisation.",
+            "best_for": "fine, delicate hair"
+          }
+        },
+        "setting-2": {
+          "type": "setting",
+          "settings": {
+            "name": "Warm glow",
+            "warmth": "Comfort",
+            "airflow": "Medium",
+            "text": "Comfortable everyday drying.",
+            "best_for": "every-day use on most hair types"
+          }
+        },
+        "setting-3": {
+          "type": "setting",
+          "settings": {
+            "name": "Boost",
+            "warmth": "Maximum",
+            "airflow": "Strong",
+            "text": "A little extra drying power when you need it.",
+            "best_for": "thicker hair requiring faster drying"
+          }
+        },
+        "styler-4": {
+          "type": "styler",
+          "settings": {
+            "image": "shopify://shop_images/WB_5.png",
+            "tag": "Curls, coils and waves",
+            "title": "Soft flexi diffuser",
+            "text": "Attaches neatly to your AirHeads dryer and helps dry little curls gently and comfortably, keeping their natural shape and bounce."
+          }
+        },
+        "styler-5": {
+          "type": "styler",
+          "settings": {
+            "image": "shopify://shop_images/WB_4.png",
+            "tag": "Smooth, neat styles",
+            "title": "Smoothing comb",
+            "text": "Designed for young hair, the silicone smoothing comb helps gently dry whilst reducing frizz and flyaways."
+          }
+        }
+      },
+      "block_order": [
+        "setting-1",
+        "setting-2",
+        "setting-3",
+        "styler-4",
+        "styler-5"
+      ]
+    },
+    "guides": {
+      "type": "collection-tiles",
+      "settings": {
+        "heading": "A routine for every head of hair",
+        "columns": "4"
+      },
+      "blocks": {
+        "collection-1": {
+          "type": "collection",
+          "settings": {
+            "title": "Curls, coils and waves",
+            "image": "shopify://shop_images/Curls_back_of_head.png",
+            "link": "shopify://pages/curls-and-waves"
+          }
+        },
+        "collection-2": {
+          "type": "collection",
+          "settings": {
+            "title": "Straight and fine hair",
+            "image": "shopify://shop_images/traight_and_fine_hair.jpg",
+            "link": "shopify://pages/straight-and-fine-hair"
+          }
+        },
+        "collection-3": {
+          "type": "collection",
+          "settings": {
+            "title": "Calmer routines",
+            "image": "shopify://shop_images/calmer_routines.png",
+            "link": "shopify://pages/calmer-routines"
+          }
+        },
+        "collection-4": {
+          "type": "collection",
+          "settings": {
+            "title": "Toddler hair",
+            "image": "shopify://shop_images/Toddler_Hair.png",
+            "link": "shopify://pages/toddler-hair"
+          }
+        }
+      },
+      "block_order": [
+        "collection-1",
+        "collection-2",
+        "collection-3",
+        "collection-4"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "rating_product": "hairdryer",
+        "eyebrow": "Reviews",
+        "heading": "Loved by parents.",
+        "subheading": "Made for little heads.",
+        "scheme": "light",
+        "hide_for": ""
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "rating": 4,
+            "text": "Hair drying used to be the worst part of bath night. This made it so much calmer.",
+            "author": "Rachel J",
+            "verified": false
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Noticed a huge improvement with tangles on a morning using the smoothing tool",
+            "author": "Emily G",
+            "verified": false
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "A must-have for curly kids! The diffuser is a game changer.",
+            "author": "Sarah M.",
+            "verified": false
+          }
+        },
+        "review-4": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "I didn't know what to expect on my child's type 4 hair, but it worked soooo well!",
+            "author": "Bianca",
+            "verified": false
+          }
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3",
+        "review-4"
+      ]
+    },
+    "sets": {
+      "type": "product-shelf",
+      "settings": {
+        "eyebrow": "Gift sets",
+        "heading": "Everything for their routine",
+        "subheading": "",
+        "collection": "gift-sets",
+        "limit": 4,
+        "show_view_all": false,
+        "surface": true
+      }
+    },
+    "brushes": {
+      "type": "product-shelf",
+      "settings": {
+        "eyebrow": "Hairbrushes",
+        "heading": "Brushes made to match",
+        "subheading": "",
+        "collection": "styling-products",
+        "limit": 4,
+        "show_view_all": false,
+        "surface": false
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Questions parents ask",
+        "surface": true,
+        "hide_for": ""
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Is AirHeads suitable for my 1 year old?",
+            "answer": "<p>Yes. AirHeads has been thoughtfully designed for use on children from 12 months+, always with close adult attention and supervision. The Gentle Breeze setting provides a quiet, low-sensory introduction with gentle warmth and airflow, helping children become comfortable with the experience at their own pace.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "My child is really scared of hairdryers, where do I start?",
+            "answer": "<p>Start by taking the pressure off. Let them explore the AirHeads dryer while it’s switched off. When they’re ready, switch on the Gentle Breeze setting from a distance so they can become familiar with the quiet sound and gentle airflow. Every child is different, so follow their lead and celebrate each small step.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Is it quieter than a normal hairdryer?",
+            "answer": "<p>Yes. AirHeads has been designed to operate at a lower noise level to help make hair drying feel calmer and more comfortable. Our average volume is 30-35 dB, which is 30-40% quieter than comparable adult models on the market.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "My child finds adult hairdryers too hot. Will AirHeads help?",
+            "answer": "<p>AirHeads has been designed with three gentle settings, allowing you to choose the level that’s right for your child’s age, hair type and comfort. It is designed to be used with our soft silicone stylers, which help reduce heat transfer from the styler itself.</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "How do the soft silicone stylers attach?",
+            "answer": "<p>Each soft silicone styler simply snaps into place using a built-in magnetic ring, making it quick and easy to switch between the Flexi Diffuser and the Smoothing Comb. The stylers may become warm during use, so always allow them to cool before removing or changing them.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the family!",
+        "text": "Be the first to hear about new launches and get a special discount on your birthday.",
+        "scheme": "accent"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "kids",
+    "meters",
+    "product",
+    "comfort",
+    "guides",
+    "reviews",
+    "sets",
+    "brushes",
+    "faq",
+    "newsletter"
+  ]
+}

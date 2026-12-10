@@ -1,0 +1,48 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "logo": "shopify://shop_images/Logo.png",
+        "tagline": "Made for little heads.",
+        "show_payment": true,
+        "show_wordmark": false
+      },
+      "blocks": {
+        "menu-1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Products",
+            "menu": "main-menu",
+            "limit": 8
+          }
+        },
+        "menu-2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer",
+            "limit": 8
+          }
+        },
+        "text-3": {
+          "type": "text",
+          "settings": {
+            "heading": "Stocked by",
+            "text": "<p>John Lewis &amp; Partners and Boots.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "menu-1",
+        "menu-2",
+        "text-3"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}
