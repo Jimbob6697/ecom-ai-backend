@@ -1170,8 +1170,18 @@ a.rating .rating__count {
 }
 
 .promo-tile .button {
-  --button-bg: var(--color-bg);
-  --button-fg: var(--color-text);
+  --button-bg: #fff;
+  --button-fg: var(--color-ink);
+  border-color: #fff;
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.promo-tile .button:hover,
+.promo-tile .button:focus-visible {
+  border-color: var(--color-ruby-deep);
+  background: var(--color-ruby-deep);
+  color: #fff;
 }
 
 .accordion__content,
