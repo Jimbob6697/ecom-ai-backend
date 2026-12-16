@@ -75,7 +75,20 @@
 
     <div class="product__info">
       <div class="product__top" data-reveal>
-        {%- if product.tags contains 'Bestseller' -%}
+        {%- liquid
+          assign is_bestseller = false
+          if product.tags contains 'Bestseller'
+            assign is_bestseller = true
+          else
+            for bestseller in settings.bestseller_products
+              if bestseller.id == product.id
+                assign is_bestseller = true
+                break
+              endif
+            endfor
+          endif
+        -%}
+        {%- if is_bestseller -%}
           <p class="product__flag">{{ 'products.bestseller' | t }}</p>
         {%- endif -%}
         {%- if s.show_reviews -%}

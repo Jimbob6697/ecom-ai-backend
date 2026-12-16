@@ -283,8 +283,8 @@
           "type": "badge",
           "settings": {
             "icon": "truck",
-            "title": "Free UK delivery",
-            "text": "When you spend £35"
+            "title": "Free UK delivery over £35",
+            "text": "Tracked 48-hour service"
           }
         },
         "badge-2": {

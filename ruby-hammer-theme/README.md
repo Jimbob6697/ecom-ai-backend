@@ -46,3 +46,21 @@ On larger screens the logo sits on its own line with the menu centred beneath it
 ## Fonts
 
 Cormorant Garamond (headings) and Jost (everything else, as on the current site) are open-licence fonts shipped with the theme. Untick **Theme settings → Typography → Use the brand fonts** to pick others from Shopify's library.
+
+## Shop menu
+
+The header menu is built in the **Header** section of the theme editor, not in Shopify's Navigation:
+
+- **Shop category** blocks make the Shop drop-down. Each one picks a collection, an optional label, and which of the two columns it sits in (Eyes, Lips, Cheeks and Tools & Accessories in the first; Bestsellers, Cosmetics, Gifts & Sets and Summer Edit in the second).
+- **Menu link** blocks are the links beside Shop (Masterclasses, Ingredients, Reviews, Stockists, Meet Ruby).
+- The column headings, the "Shop all products" link and the photo tile are settings in the Header section.
+
+Remove all of these blocks and the header goes back to using the Shopify menu chosen under **Left menu**.
+
+## Bestseller flag
+
+A product shows the Bestseller flag if it is tagged `Bestseller` in Shopify, or if it is chosen in **Theme settings → Product cards → Bestsellers**. The Mascara & Brow Duo is set there.
+
+## Delivery wording
+
+The bag says "Tracked 48-hour delivery" (editable in the cart drawer section under Theme settings). The product page badge and Shipping row use the same wording and are edited in the Product section. No courier is named anywhere in the theme.

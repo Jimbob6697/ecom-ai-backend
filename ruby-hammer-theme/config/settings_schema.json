@@ -238,6 +238,13 @@
           }
         ],
         "default": "0.8"
+      },
+      {
+        "type": "product_list",
+        "id": "bestseller_products",
+        "label": "Bestsellers",
+        "info": "Products chosen here show the Bestseller flag on cards and on their product page. Products tagged \"Bestseller\" show it too.",
+        "limit": 20
       }
     ]
   },

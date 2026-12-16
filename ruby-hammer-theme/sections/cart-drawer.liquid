@@ -57,7 +57,7 @@
         {%- if section.settings.show_trust -%}
           <ul class="drawer__trust" role="list">
             <li>{% render 'icon', name: 'lock' %}Secure checkout</li>
-            <li>{% render 'icon', name: 'truck' %}Sent with Royal Mail</li>
+            <li>{% render 'icon', name: 'truck' %}{{ section.settings.delivery_text | default: 'Tracked 48-hour delivery' | escape }}</li>
           </ul>
         {%- endif -%}
       </div>
@@ -75,11 +75,43 @@
 {
   "name": "Cart drawer",
   "settings": [
-    { "type": "header", "content": "Add-ons in the bag" },
-    { "type": "collection", "id": "upsell_collection", "label": "Add-on collection", "info": "Small extras work best. Products already in the bag are skipped." },
-    { "type": "text", "id": "upsell_heading", "label": "Heading", "default": "Add a little extra" },
-    { "type": "range", "id": "upsell_limit", "label": "Add-ons to show", "min": 0, "max": 4, "step": 1, "default": 2 },
-    { "type": "checkbox", "id": "show_trust", "label": "Show secure checkout line", "default": true }
+    {
+      "type": "header",
+      "content": "Add-ons in the bag"
+    },
+    {
+      "type": "collection",
+      "id": "upsell_collection",
+      "label": "Add-on collection",
+      "info": "Small extras work best. Products already in the bag are skipped."
+    },
+    {
+      "type": "text",
+      "id": "upsell_heading",
+      "label": "Heading",
+      "default": "Add a little extra"
+    },
+    {
+      "type": "range",
+      "id": "upsell_limit",
+      "label": "Add-ons to show",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust",
+      "label": "Show secure checkout line",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "delivery_text",
+      "label": "Delivery line",
+      "default": "Tracked 48-hour delivery"
+    }
   ]
 }
 {% endschema %}

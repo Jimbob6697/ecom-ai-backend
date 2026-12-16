@@ -20,8 +20,8 @@
           "type": "badge",
           "settings": {
             "icon": "truck",
-            "title": "Free UK delivery",
-            "text": "When you spend £35"
+            "title": "Free UK delivery over £35",
+            "text": "Tracked 48-hour service"
           }
         },
         "badge-2": {
@@ -58,7 +58,7 @@
           "type": "collapsible",
           "settings": {
             "heading": "Shipping",
-            "text": "<p>Free UK shipping when you spend over £35. Free global shipping when you spend £75 and use the code GLOBAL at checkout.</p>"
+            "text": "<p>UK orders are sent by a tracked 48-hour service. Free UK shipping when you spend over £35. Free global shipping when you spend £75 and use the code GLOBAL at checkout.</p>"
           }
         },
         "review-7": {
@@ -149,8 +149,8 @@
           "type": "badge",
           "settings": {
             "icon": "truck",
-            "title": "Free UK delivery",
-            "text": "When you spend £35"
+            "title": "Free UK delivery over £35",
+            "text": "Tracked 48-hour service"
           }
         },
         "badge-2": {

@@ -1231,3 +1231,59 @@ a.rating .rating__count {
     object-fit: contain;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Cards in a row share a height, so every add button sits on the same line
+   whatever the length of the title or the number of shades.
+   -------------------------------------------------------------------------- */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card__link {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.product-card__quick {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.product-card__quick .quick-add,
+.product-card__quick .quick-add__button {
+  width: 100%;
+}
+
+.product-card__quick .quick-add__button--link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__quick .quick-add--sold-out {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin: 0;
+}
+
+.flyout__panel--shop .flyout__col a {
+  font-size: 16px;
+  padding: 7px 0;
+}
+
+.flyout__panel--shop .flyout__feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.flyout__panel--shop .flyout__feature span {
+  z-index: 1;
+}

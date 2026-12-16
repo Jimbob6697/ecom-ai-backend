@@ -10,6 +10,17 @@
   assign badge = ''
   assign badge_class = ''
   if product != blank
+    assign is_bestseller = false
+    if product.tags contains 'Bestseller'
+      assign is_bestseller = true
+    else
+      for bestseller in settings.bestseller_products
+        if bestseller.id == product.id
+          assign is_bestseller = true
+          break
+        endif
+      endfor
+    endif
     assign now_s = 'now' | date: '%s' | plus: 0
     assign published_s = product.published_at | date: '%s' | plus: 0
     assign age_days = now_s | minus: published_s | divided_by: 86400
@@ -20,7 +31,7 @@
       assign saving = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price | round
       assign badge = 'products.save_percent' | t: percent: saving
       assign badge_class = 'badge--sale'
-    elsif product.tags contains 'Bestseller'
+    elsif is_bestseller
       assign badge = 'products.bestseller' | t
     elsif age_days < 30
       assign badge = 'products.new' | t

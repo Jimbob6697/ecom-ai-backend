@@ -41,8 +41,131 @@
         "menu": "main-menu",
         "search_menu": "main-menu",
         "sticky": true,
-        "logo_dark": false
-      }
+        "logo_dark": false,
+        "shop_label": "Shop",
+        "shop_link": "shopify://collections/all-products",
+        "shop_all_label": "Shop all products",
+        "shop_heading_1": "Shop by category",
+        "shop_heading_2": "Collections",
+        "shop_feature": "bestsellers",
+        "shop_feature_label": "Bestsellers"
+      },
+      "blocks": {
+        "category-1": {
+          "type": "category",
+          "settings": {
+            "collection": "eyes",
+            "label": "Eyes",
+            "column": "category"
+          }
+        },
+        "category-2": {
+          "type": "category",
+          "settings": {
+            "collection": "lips",
+            "label": "Lips",
+            "column": "category"
+          }
+        },
+        "category-3": {
+          "type": "category",
+          "settings": {
+            "collection": "cheeks",
+            "label": "Cheeks",
+            "column": "category"
+          }
+        },
+        "category-4": {
+          "type": "category",
+          "settings": {
+            "collection": "tools",
+            "label": "Tools & Accessories",
+            "column": "category"
+          }
+        },
+        "category-5": {
+          "type": "category",
+          "settings": {
+            "collection": "bestsellers",
+            "label": "Bestsellers",
+            "column": "more"
+          }
+        },
+        "category-6": {
+          "type": "category",
+          "settings": {
+            "collection": "cosmetics",
+            "label": "Cosmetics",
+            "column": "more"
+          }
+        },
+        "category-7": {
+          "type": "category",
+          "settings": {
+            "collection": "gift-sets",
+            "label": "Gifts & Sets",
+            "column": "more"
+          }
+        },
+        "category-8": {
+          "type": "category",
+          "settings": {
+            "collection": "summer-holiday-edit",
+            "label": "Summer Edit",
+            "column": "more"
+          }
+        },
+        "link-9": {
+          "type": "link",
+          "settings": {
+            "label": "Masterclasses",
+            "link": "shopify://blogs/journal"
+          }
+        },
+        "link-10": {
+          "type": "link",
+          "settings": {
+            "label": "Ingredients",
+            "link": "shopify://pages/ingredients"
+          }
+        },
+        "link-11": {
+          "type": "link",
+          "settings": {
+            "label": "Reviews",
+            "link": "shopify://pages/reviews"
+          }
+        },
+        "link-12": {
+          "type": "link",
+          "settings": {
+            "label": "Stockists",
+            "link": "shopify://pages/stockists"
+          }
+        },
+        "link-13": {
+          "type": "link",
+          "settings": {
+            "label": "Meet Ruby",
+            "link": "shopify://pages/about-ruby-hammer"
+          }
+        }
+      },
+      "block_order": [
+        "category-1",
+        "category-2",
+        "category-3",
+        "category-4",
+        "category-5",
+        "category-6",
+        "category-7",
+        "category-8",
+        "link-9",
+        "link-10",
+        "link-11",
+        "link-12",
+        "link-13"
+      ]
     }
   },
   "order": [
