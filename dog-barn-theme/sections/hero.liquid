@@ -12,23 +12,37 @@
     assign duo = false
   endif
 -%}
-<section class="hero hero--{{ s.height }} hero--{{ s.position }}{% if duo %} hero--duo{% endif %}" data-scroll-fx>
-  <div class="hero__media">
+{%- liquid
+  assign has_mobile = false
+  if s.mobile_video != blank or s.mobile_image != blank
+    assign has_mobile = true
+  endif
+  assign hero_loading = 'lazy'
+  if section.index == 1
+    assign hero_loading = 'eager'
+  endif
+-%}
+<section class="hero hero--{{ s.height }} hero--{{ s.position }}{% if duo %} hero--duo{% endif %}{% if has_mobile %} hero--has-mobile{% endif %}" data-scroll-fx>
+  <div class="hero__media{% if has_mobile %} hero__media--desktop{% endif %}"{% if has_mobile %} data-hero-video="(min-width: 750px)"{% endif %}>
     <div class="hero__panel">
       {%- if s.video != blank -%}
-        {{ s.video | video_tag: image_size: '1920x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+        {%- if has_mobile -%}
+          {{ s.video | video_tag: image_size: '1920x', autoplay: false, preload: 'none', loop: true, muted: true, controls: false, playsinline: true }}
+        {%- else -%}
+          {{ s.video | video_tag: image_size: '1920x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+        {%- endif -%}
       {%- elsif s.image != blank -%}
         {%- liquid
           assign hero_sizes = '100vw'
           if duo
             assign hero_sizes = '(min-width: 750px) 50vw, 100vw'
           endif
-          assign hero_loading = 'lazy'
-          if section.index == 1
-            assign hero_loading = 'eager'
+          assign desktop_loading = hero_loading
+          if has_mobile
+            assign desktop_loading = 'lazy'
           endif
         -%}
-        {{ s.image | image_url: width: 3000 | image_tag: widths: '750, 1100, 1500, 2000, 2600, 3000', sizes: hero_sizes, loading: hero_loading, alt: s.image.alt }}
+        {{ s.image | image_url: width: 3000 | image_tag: widths: '750, 1100, 1500, 2000, 2600, 3000', sizes: hero_sizes, loading: desktop_loading, alt: s.image.alt }}
       {%- else -%}
         {% render 'art', index: 2, icon: 'paw' %}
       {%- endif -%}
@@ -39,6 +53,38 @@
       </div>
     {%- endif -%}
   </div>
+
+  {%- if has_mobile -%}
+    <div class="hero__media hero__media--mobile" data-hero-video="(max-width: 749px)">
+      <div class="hero__panel">
+        {%- if s.mobile_video != blank -%}
+          {{ s.mobile_video | video_tag: image_size: '900x', autoplay: false, preload: 'none', loop: true, muted: true, controls: false, playsinline: true }}
+        {%- else -%}
+          {{ s.mobile_image | image_url: width: 1500 | image_tag: widths: '500, 750, 1000, 1500', sizes: '100vw', loading: 'lazy', alt: s.mobile_image.alt }}
+        {%- endif -%}
+      </div>
+    </div>
+    <script>
+      (function () {
+        var hero = document.currentScript.closest('.hero');
+        if (!hero) return;
+        hero.querySelectorAll('[data-hero-video] video').forEach(function (video) {
+          var query = window.matchMedia(video.closest('[data-hero-video]').getAttribute('data-hero-video'));
+          var sync = function () {
+            if (query.matches) {
+              video.muted = true;
+              var playing = video.play();
+              if (playing && playing.catch) playing.catch(function () {});
+            } else {
+              video.pause();
+            }
+          };
+          sync();
+          if (query.addEventListener) query.addEventListener('change', sync);
+        });
+      })();
+    </script>
+  {%- endif -%}
 
   <div class="hero__content page-width">
     {%- if s.eyebrow != blank -%}
@@ -84,6 +130,9 @@
     { "type": "image_picker", "id": "image", "label": "Image", "info": "Fills the full width of the screen." },
     { "type": "image_picker", "id": "image_2", "label": "Second image", "info": "Optional. On larger screens the two images sit side by side, edge to edge — ideal for square photos." },
     { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the images." },
+    { "type": "header", "content": "Phone imagery", "info": "Optional. Fill in either one to show different media on phones. Leave both empty to use the imagery above on every screen." },
+    { "type": "video", "id": "mobile_video", "label": "Phone video", "info": "Plays muted on a loop on phones only. A portrait video works best." },
+    { "type": "image_picker", "id": "mobile_image", "label": "Phone image", "info": "Used on phones when no phone video is chosen. A portrait photo works best." },
     {
       "type": "select",
       "id": "height",

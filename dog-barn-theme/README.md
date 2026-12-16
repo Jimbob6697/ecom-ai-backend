@@ -90,6 +90,8 @@ The theme accepts each metafield in whichever form it was created: text, multi-l
 
 **Shopping** — split navigation with full-width dropdowns, live search suggestions, a full-bleed category grid, shop by colourway, an image-grid product page with a sticky details column, size squares that strike through sold-out sizes, slide-out size guide, sticky add-to-bag bar, slide-out bag.
 
+**Hero on phones** — the home page Hero section has a *Phone imagery* group. Choose a **Phone video** or **Phone image** there and phones show it in place of the main image or video; larger screens keep the main imagery. Leave both empty to show the same imagery everywhere. Only the video for the visitor's screen size is downloaded.
+
 **Motion** — hero images that ease in and drift on scroll, sections that fade up as they arrive, slow image zoom on hover, underlines that draw across links, a header that slides away on the way down and returns on the way up, and cross-page fades. Everything respects the visitor's reduced-motion setting and can be switched off in Theme settings → Layout and motion.
 
 ## Notes

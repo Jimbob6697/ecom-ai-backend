@@ -1559,6 +1559,20 @@ a.review-summary:hover .review-summary__text {
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.04) 55%);
 }
 
+.hero__media--mobile {
+  display: none;
+}
+
+@media (max-width: 749px) {
+  .hero--has-mobile .hero__media--desktop {
+    display: none;
+  }
+
+  .hero--has-mobile .hero__media--mobile {
+    display: grid;
+  }
+}
+
 .hero--center .hero__media::after {
   background: rgba(0, 0, 0, 0.24);
 }
