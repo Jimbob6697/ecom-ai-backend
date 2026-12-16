@@ -1,0 +1,15 @@
+{%- comment -%}
+  A decorative hand-drawn stroke in the style of the brand pattern.
+  Usage: {% render 'squiggle', class: 'my-class', shape: 'wave' %}
+  Shapes: wave (default), loop, arc, breeze
+{%- endcomment -%}
+{%- case shape -%}
+  {%- when 'loop' -%}
+    <svg class="squiggle {{ class }}" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 44c10-30 28-40 34-26s-14 26-10 8S56 6 72 18"/></svg>
+  {%- when 'arc' -%}
+    <svg class="squiggle {{ class }}" viewBox="0 0 80 50" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 40C14 14 60 6 72 30"/></svg>
+  {%- when 'breeze' -%}
+    <svg class="squiggle {{ class }}" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 16c16-12 28 12 44 0s28 12 44 0"/><path d="M14 44c16-12 28 12 44 0s28 12 44 0"/></svg>
+  {%- else -%}
+    <svg class="squiggle {{ class }}" viewBox="0 0 120 40" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 26c14-22 26-22 36-6s22 16 34 0 22-12 34 0"/></svg>
+{%- endcase -%}

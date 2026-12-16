@@ -1,0 +1,222 @@
+{%- comment -%}
+  Home page hero. The chosen product's colours appear as swatches: picking one
+  swaps the bottle photo, tints the whole hero to that colour and points the
+  button at that colour. Colours come from Theme settings → Reviews and trust
+  → Swatch colours.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign product = s.product
+  assign current = product.selected_or_first_available_variant
+  if s.first_colour != blank
+    assign first_colour_down = s.first_colour | downcase | strip
+    for variant in product.variants
+      assign variant_title_down = variant.title | downcase
+      if variant.available and variant_title_down contains first_colour_down
+        assign current = variant
+        break
+      endif
+    endfor
+  endif
+  assign swatch_lines = settings.swatch_colours | newline_to_br | split: '<br />'
+  assign colour_option = blank
+  for option in product.options_with_values
+    assign option_name_down = option.name | downcase
+    if option_name_down contains 'colour' or option_name_down contains 'color'
+      assign colour_option = option
+      break
+    endif
+  endfor
+  assign first_hex = ''
+-%}
+<section class="hero-bottle" data-hero-bottle data-tint-root>
+  <div class="hero-bottle__wash" aria-hidden="true"></div>
+  <div class="page-width hero-bottle__grid">
+    <div class="hero-bottle__content">
+      {%- if s.rating_text != blank -%}
+        <p class="hero-bottle__rating" data-rise style="--i: 0">
+          {% render 'stars', rating: 5 %}
+          <span>{{ s.rating_text | escape }}</span>
+        </p>
+      {%- endif -%}
+      <h1 class="hero-bottle__heading" data-rise style="--i: 1">
+        {{ s.heading | escape }}
+        {%- if s.heading_accent != blank %} <em>{{ s.heading_accent | escape }}</em>{% endif -%}
+      </h1>
+      {%- if s.text != blank -%}
+        <p class="hero-bottle__text" data-rise style="--i: 2">{{ s.text | escape }}</p>
+      {%- endif -%}
+      <div class="hero-bottle__actions" data-rise style="--i: 3">
+        {%- if s.button_label != blank -%}
+          <a class="button button--large hero-bottle__cta" href="{% if product != blank %}{{ current.url | default: product.url }}{% else %}{{ s.button_link | default: routes.all_products_collection_url }}{% endif %}" data-hero-cta>
+            <span>{{ s.button_label | escape }}</span>
+            {%- if s.show_price and product != blank -%}
+              <span class="hero-bottle__price">{{ current.price | money }}</span>
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+        {%- if s.button_2_label != blank -%}
+          <a class="button button--large button--outline" href="{{ s.button_2_link | default: '#how-it-works' }}">{{ s.button_2_label | escape }}</a>
+        {%- endif -%}
+      </div>
+      {%- capture ticks -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'tick' -%}
+            <li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}<span>{{ block.settings.text | escape }}</span></li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if ticks != blank -%}
+        <ul class="hero-bottle__ticks" role="list" data-rise style="--i: 4">{{ ticks }}</ul>
+      {%- endif -%}
+    </div>
+
+    <div class="hero-bottle__visual" data-rise style="--i: 2">
+      <div class="hero-bottle__stage">
+        <span class="hero-bottle__disc" aria-hidden="true"></span>
+        {%- if s.image != blank -%}
+          <div class="hero-bottle__photo">
+            {{ s.image | image_url: width: 1100 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 34vw, 70vw', widths: '400, 700, 1100', alt: s.image.alt }}
+          </div>
+        {%- endif -%}
+        <div class="hero-bottle__bottle" data-hero-bottles>
+          {%- if colour_option != blank -%}
+            {%- assign option_key = 'option' | append: colour_option.position -%}
+            {%- for value in colour_option.values -%}
+              {%- liquid
+                assign shot = blank
+                for variant in product.variants
+                  if variant[option_key] == value
+                    assign shot = variant.featured_image
+                    break
+                  endif
+                endfor
+              -%}
+              {%- if shot != blank -%}
+                {%- assign shot_class = 'hero-bottle__shot' -%}
+                {%- if current[option_key] == value -%}{%- assign shot_class = 'hero-bottle__shot is-active' -%}{%- endif -%}
+                {{ shot | image_url: width: 900 | image_tag: loading: 'eager', sizes: '(min-width: 990px) 30vw, 60vw', widths: '360, 600, 900', alt: value, class: shot_class, data-hero-shot: value }}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif product.featured_image != blank -%}
+            {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'eager', alt: product.title, class: 'hero-bottle__shot is-active' }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'hero-bottle__shot is-active placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        {%- assign stat_index = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'stat' -%}
+            {%- assign stat_index = stat_index | plus: 1 -%}
+            <p class="hero-bottle__stat hero-bottle__stat--{{ stat_index }}" {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.value | escape }}</strong>
+              <span>{{ block.settings.label | escape }}</span>
+            </p>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if colour_option != blank -%}
+        <fieldset class="hero-bottle__colours">
+          <legend>{{ s.colours_label | escape }} <strong data-hero-colour-name>{{ current[option_key] | default: colour_option.selected_value }}</strong></legend>
+          <div class="swatches">
+            {%- for value in colour_option.values -%}
+              {%- liquid
+                assign value_lower = value | downcase | strip
+                assign swatch_hex = ''
+                for line in swatch_lines
+                  assign parts = line | split: ':'
+                  assign swatch_name = parts[0] | strip | downcase
+                  if swatch_name == value_lower
+                    assign swatch_hex = parts[1] | strip
+                  endif
+                endfor
+                assign swatch_variant = blank
+                for variant in product.variants
+                  if variant[option_key] == value
+                    assign swatch_variant = variant
+                    break
+                  endif
+                endfor
+                assign is_selected = false
+                if current[option_key] == value
+                  assign is_selected = true
+                  assign first_hex = swatch_hex
+                endif
+              -%}
+              <label class="swatch" title="{{ value | escape }}">
+                <input
+                  type="radio"
+                  name="hero-colour-{{ section.id }}"
+                  value="{{ value | escape }}"
+                  {% if is_selected %}checked{% endif %}
+                  data-hero-swatch
+                  data-swatch-color="{{ swatch_hex }}"
+                  data-url="{{ swatch_variant.url | default: product.url }}"
+                  data-price="{{ swatch_variant.price | money | escape }}"
+                >
+                <span class="swatch__dot"{% if swatch_hex != blank %} style="--swatch: {{ swatch_hex }}"{% endif %}>
+                  {%- if swatch_hex == blank and swatch_variant.featured_image != blank -%}
+                    {{ swatch_variant.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+                  {%- endif -%}
+                </span>
+                <span class="visually-hidden">{{ value }}</span>
+              </label>
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- if first_hex != blank -%}
+    {% style %}
+      #shopify-section-{{ section.id }} .hero-bottle { --tint: {{ first_hex }}; }
+    {% endstyle %}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero with colours",
+  "tag": "section",
+  "class": "section-hero-bottle",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Its colours become the swatches, and its price shows on the button." },
+    { "type": "text", "id": "rating_text", "label": "Rating line", "info": "Shown beside five stars. Leave empty to hide." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Cold water and a bowl," },
+    { "type": "text", "id": "heading_accent", "label": "Heading, highlighted part", "default": "wherever your dog goes." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "One insulated steel bottle with two bowls built in: one for water, one for treats." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the bottle" },
+    { "type": "checkbox", "id": "show_price", "label": "Show the price on the button", "default": true },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Only used when no product is chosen." },
+    { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "How it works" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link", "info": "Leave empty to scroll to the “3 in 1” section." },
+    { "type": "image_picker", "id": "image", "label": "Lifestyle photo", "info": "Sits behind the bottle. A square or portrait photo works best." },
+    { "type": "text", "id": "colours_label", "label": "Colour label", "default": "Pick a colour:" },
+    { "type": "text", "id": "first_colour", "label": "Colour shown first", "info": "The name of the colour the hero opens on. Leave empty to use the product's first colour.", "default": "Wildfire Orange" }
+  ],
+  "blocks": [
+    {
+      "type": "tick",
+      "name": "Reassurance",
+      "limit": 4,
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Lifetime Parts Guarantee" }]
+    },
+    {
+      "type": "stat",
+      "name": "Floating fact",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "default": "24h" },
+        { "type": "text", "id": "label", "label": "Label", "default": "cold" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero with colours",
+      "blocks": [{ "type": "tick" }, { "type": "stat" }]
+    }
+  ]
+}
+{% endschema %}

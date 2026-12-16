@@ -1,0 +1,17 @@
+{%- comment -%}
+  "or 3 payments of £22.67 with Klarna" under a price. The wording is set in
+  Theme settings → Reviews and trust; [amount] is the price split in three.
+  Usage: {% render 'pay-later', price: variant.price %}
+{%- endcomment -%}
+{%- assign pay_later_floor = settings.pay_later_minimum | default: 0 | times: 100 -%}
+{%- if settings.pay_later_text != blank and price > 0 and price >= pay_later_floor -%}
+  {%- liquid
+    assign instalment = price | divided_by: 3.0 | round
+    assign instalment_money = instalment | money | strip_html
+    assign parts = settings.pay_later_text | split: '[amount]'
+  -%}
+  <span class="pay-later">
+    {{- parts[0] | escape -}}
+    {%- if parts.size > 1 -%}<strong>{{ instalment_money }}</strong>{{ parts[1] | escape }}{%- endif -%}
+  </span>
+{%- endif -%}

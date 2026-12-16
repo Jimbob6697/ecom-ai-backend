@@ -1,0 +1,48 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "logo": "shopify://shop_images/logo.png",
+        "tagline": "Cold water and a bowl, wherever your dog goes.",
+        "show_payment": true,
+        "show_wordmark": false
+      },
+      "blocks": {
+        "menu-1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu",
+            "limit": 8
+          }
+        },
+        "menu-2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer",
+            "limit": 8
+          }
+        },
+        "text-3": {
+          "type": "text",
+          "settings": {
+            "heading": "Say hello",
+            "text": "<p>hello@buddybottle.store<br>Monday to Friday, 9am to 5pm</p>"
+          }
+        }
+      },
+      "block_order": [
+        "menu-1",
+        "menu-2",
+        "text-3"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

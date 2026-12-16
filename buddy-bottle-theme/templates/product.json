@@ -1,0 +1,386 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_reviews": true,
+        "heading": "",
+        "claim": "",
+        "text": "",
+        "show_quantity": true,
+        "show_dynamic_checkout": true,
+        "highlight_value": "",
+        "highlight_text": "",
+        "delivery_text": "Free Royal Mail Tracked 48 delivery",
+        "guarantee_text": "60-day money-back guarantee",
+        "chips": "",
+        "show_addons": true,
+        "addons_heading": "Pairs well with",
+        "addons_products": [
+          "flask-cup-lid",
+          "extra-buddy-bottle-water-bowl-for-buddy-bottle-3-in-1-dog-water-bottle",
+          "buddy-bag™-dog-walking-bag"
+        ],
+        "show_payment_icons": true
+      },
+      "blocks": {
+        "bundle-1": {
+          "type": "bundle",
+          "settings": {
+            "product": "buddy-bottle-bag-set",
+            "label": "Make it a set",
+            "heading": "",
+            "text": "The bottle with the Buddy Bag to carry it.",
+            "show_for": "water bottle"
+          }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Free delivery",
+            "text": "Royal Mail Tracked 48"
+          }
+        },
+        "badge-3": {
+          "type": "badge",
+          "settings": {
+            "icon": "return",
+            "title": "60-day money-back guarantee",
+            "text": ""
+          }
+        },
+        "badge-4": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Lifetime Parts Guarantee",
+            "text": "Bowls and lid replaced free",
+            "show_for": "water bottle, bottle +"
+          }
+        },
+        "badge-5": {
+          "type": "badge",
+          "settings": {
+            "icon": "leaf",
+            "title": "80% recycled steel",
+            "text": "",
+            "show_for": "water bottle, bottle +"
+          }
+        },
+        "review-6": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Love it. I was using an old Ribena bottle and a dish. So we feel very stylish now. It keeps the water cold. Fur babies are very happy. Love the colour. Thank you.",
+            "author": "Charon S.",
+            "show_for": "water bottle, bottle +"
+          }
+        },
+        "collapsible-7": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Delivery",
+            "text": "<p>Free Royal Mail Tracked 48 delivery. You should expect your order to be delivered within 3 business days of ordering.</p>"
+          }
+        },
+        "collapsible-8": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Guarantees",
+            "text": "<p>60-day money-back guarantee on every order.</p><p>Lifetime Parts Guarantee on the Buddy Bottle: if you lose or break the bowls or lid, we will send you out a replacement free of charge.</p>"
+          }
+        },
+        "collapsible-9": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Care",
+            "text": "<p>The bottle is dishwasher safe. However, it can fade the powder coating over time, so to preserve the bottle we recommend hand washing it.</p>",
+            "show_for": "water bottle, bottle +"
+          }
+        }
+      },
+      "block_order": [
+        "bundle-1",
+        "badge-2",
+        "badge-3",
+        "badge-4",
+        "badge-5",
+        "review-6",
+        "collapsible-7",
+        "collapsible-8",
+        "collapsible-9"
+      ]
+    },
+    "three": {
+      "type": "three-in-one",
+      "settings": {
+        "show_for": "water bottle, bottle +",
+        "eyebrow": "How it works",
+        "heading": "Three things in one bottle",
+        "text": "The two bowls screw on underneath, so everything travels as one piece.",
+        "button_label": "",
+        "surface": true
+      },
+      "blocks": {
+        "part-1": {
+          "type": "part",
+          "settings": {
+            "title": "The bottle",
+            "text": "900ml of insulated stainless steel. Keeps water cold for 24 hours and warm for 12.",
+            "note": "Leakproof, fits a bag or car door"
+          }
+        },
+        "part-2": {
+          "type": "part",
+          "settings": {
+            "title": "The water bowl",
+            "text": "Unscrew the first steel bowl and pour. The wide bowl shape is familiar, like their bowl at home.",
+            "note": "Stainless steel"
+          }
+        },
+        "part-3": {
+          "type": "part",
+          "settings": {
+            "title": "The treat bowl",
+            "text": "A second bowl underneath carries treats or dinner, for longer days out.",
+            "note": "For treats or food"
+          }
+        },
+        "fact-4": {
+          "type": "fact",
+          "settings": {
+            "value": "24h",
+            "label": "cold water"
+          }
+        },
+        "fact-5": {
+          "type": "fact",
+          "settings": {
+            "value": "12h",
+            "label": "warm water"
+          }
+        },
+        "fact-6": {
+          "type": "fact",
+          "settings": {
+            "value": "900ml",
+            "label": "capacity"
+          }
+        },
+        "fact-7": {
+          "type": "fact",
+          "settings": {
+            "value": "80%",
+            "label": "recycled steel"
+          }
+        }
+      },
+      "block_order": [
+        "part-1",
+        "part-2",
+        "part-3",
+        "fact-4",
+        "fact-5",
+        "fact-6",
+        "fact-7"
+      ]
+    },
+    "guarantees": {
+      "type": "features",
+      "settings": {
+        "heading": "Zero risk.",
+        "subheading": "Backed for life.",
+        "surface": false
+      },
+      "blocks": {
+        "feature-1": {
+          "type": "feature",
+          "settings": {
+            "stat": "60",
+            "icon": "return",
+            "title": "60-day money-back guarantee",
+            "text": "Try it on your own walks. If it isn't right, send it back within 60 days.",
+            "size": "third",
+            "dark": false
+          }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": {
+            "stat": "",
+            "icon": "shield",
+            "title": "Lifetime Parts Guarantee",
+            "text": "If you lose or break the bowls or lid, we will send you out a replacement free of charge.",
+            "size": "third",
+            "dark": true
+          }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": {
+            "stat": "48",
+            "icon": "truck",
+            "title": "Free Royal Mail Tracked 48",
+            "text": "Free tracked UK delivery on every order. Expect it within 3 business days.",
+            "size": "third",
+            "dark": false
+          }
+        }
+      },
+      "block_order": [
+        "feature-1",
+        "feature-2",
+        "feature-3"
+      ]
+    },
+    "apps": {
+      "type": "apps",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {
+        "show_for": "water bottle, bottle +",
+        "rating_product": "max-3-in-1-dog-water-bottle",
+        "eyebrow": "Reviews",
+        "heading": "Dog parents say it best.",
+        "subheading": "",
+        "scheme": "light"
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "The Buddy Bottle is fantastic, it carries a great amount of water and keeps it cool all day. The bowls are easy to screw on and off and having two so that we can carry some snacks is great, especially if we are heading out for a longer walk.",
+            "author": "Rebecca A.",
+            "verified": true
+          }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "We love our Buddy bottle. It’s a beautiful orange colour, super robust and really practical with the two dishes underneath for treats and drinking. My dog loves it. Also having a handy clip to hang it on your bike or pram is fabulous. It’s got a great capacity and keeps the water cool on hot days. We would 100% recommend.",
+            "author": "Debbie M.",
+            "verified": true
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "We absolutely love it! The colour is gorgeous, and it’s incredibly practical. It keeps water cool for hours, which is perfect for those warmer days. The food compartment has been such a bonus — it’s come in handy more than once when we’ve been out longer than expected, making it easy to have dinner on the go. Highly recommend!",
+            "author": "Leila Q.",
+            "verified": true
+          }
+        },
+        "review-4": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Love it. I was using an old Ribena bottle and a dish. So we feel very stylish now. It keeps the water cold. Fur babies are very happy. Love the colour. Thank you.",
+            "author": "Charon S.",
+            "verified": true
+          }
+        },
+        "review-5": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "What an innovative bit of kit. Juno the pooch is very intrigued and we are very happy with how much easier our trips out have become. Not, cheap but great quality and definitely worth the money!",
+            "author": "Stuart M.",
+            "verified": true
+          }
+        },
+        "review-6": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "text": "Love this! It comes everywhere with us. Perfect for our beach trips to Cornwall or even just a long walk with a lunch after, so even Lola has some lunch with us!!! Great purchase, though be even bought one for a friend who loves it too!!",
+            "author": "Donna L.",
+            "verified": true
+          }
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3",
+        "review-4",
+        "review-5",
+        "review-6"
+      ]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "show_for": "water bottle, bottle +",
+        "heading": "What dog parents ask",
+        "surface": true
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Will my dog drink from it right away?",
+            "answer": "<p>Most dogs do! The bowl shape is familiar and like their bowl at home. Start at home with treats in the bottom bowl and then use it on walks; they'll pick it up quickly because dogs learn quickly, particularly positive associations.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Is it dishwasher safe?",
+            "answer": "<p>Yes, it is dishwasher safe. However, it can fade the powder coating over time, so to preserve the bottle we recommend hand washing it.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Is 900ml enough water for my dog?",
+            "answer": "<p>Yes, hydration is super important for your dog's development and vitality. You can also share the bottle with them.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "How long will my order take to be delivered?",
+            "answer": "<p>You should expect your order to be delivered within 3 business days of ordering.</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "How does the Lifetime Parts Guarantee work?",
+            "answer": "<p>If you lose or break the bowls or lid, we will send you out a replacement free of charge.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ]
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "subheading": "",
+        "limit": 4
+      }
+    }
+  },
+  "order": [
+    "main",
+    "three",
+    "guarantees",
+    "apps",
+    "reviews",
+    "faq",
+    "related"
+  ]
+}

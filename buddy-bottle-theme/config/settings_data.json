@@ -1,0 +1,48 @@
+{
+  "current": {
+    "type_builtin": true,
+    "animations_reveal": true,
+    "animations_page": true,
+    "animations_hover": true,
+    "cart_type": "drawer",
+    "cart_note": false,
+    "card_show_type": false,
+    "color_background": "#fffaf4",
+    "color_surface": "#f6efe4",
+    "color_text": "#17181c",
+    "color_muted": "#5b5d66",
+    "color_accent": "#f26419",
+    "color_dark": "#17181c",
+    "color_on_dark": "#ffffff",
+    "color_announcement": "#17181c",
+    "color_footer": "#f1e7d8",
+    "color_highlight": "#ffd9c2",
+    "color_brass": "#bfe6ee",
+    "color_sale": "#c2410c",
+    "page_width": 1360,
+    "card_radius": 22,
+    "card_ratio": "1",
+    "card_second_image": true,
+    "free_shipping_threshold": 0,
+    "pay_later_text": "or 3 payments of [amount] with Klarna",
+    "pay_later_minimum": 30,
+    "swatch_colours": "Wildfire Orange: #f26419\nLagoon Teal: #1f9db0\nZoomie Pink: #ee2a8c\nAmethyst: #8a35c9\nAtlantic: #5e7892\nObsidian: #26272b\nSundune: #f5b324",
+    "tint_product_page": true,
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {
+          "upsell_products": [
+            "flask-cup-lid",
+            "extra-buddy-bottle-water-bowl-for-buddy-bottle-3-in-1-dog-water-bottle",
+            "buddy-bag™-dog-walking-bag"
+          ],
+          "upsell_heading": "Handy extras",
+          "upsell_limit": 3,
+          "show_trust": true,
+          "trust_text": "60-day money-back guarantee"
+        }
+      }
+    }
+  }
+}
