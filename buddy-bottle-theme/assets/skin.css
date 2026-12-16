@@ -10,7 +10,7 @@
   --color-peach: var(--color-accent);
   --color-lilac: var(--color-highlight);
   --color-aqua: var(--color-brass);
-  --color-yellow: #ffe1a6;
+  --color-yellow: rgba(var(--color-accent-rgb), 0.16);
   --color-peach-deep: #d9530f;
   --color-line: rgba(var(--color-text-rgb), 0.14);
   --ease-soft: cubic-bezier(0.22, 0.8, 0.26, 1);

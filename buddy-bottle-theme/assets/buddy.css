@@ -1043,3 +1043,83 @@ h3,
 .product-card__quick .quick-add__button {
   width: 100%;
 }
+
+/* --------------------------------------------------------------------------
+   12. One palette: brand orange, ink and warm neutrals
+   Cards, icons and review tiles share one treatment instead of a colour each.
+   -------------------------------------------------------------------------- */
+:root {
+  --wash: rgba(var(--color-accent-rgb), 0.12);
+  --wash-strong: rgba(var(--color-accent-rgb), 0.2);
+}
+
+.eyebrow,
+.section-label,
+.chip {
+  background: var(--wash);
+  color: var(--color-peach-deep);
+}
+
+.trust-badge .trust-badge__icon,
+.trust-badge:nth-child(n) .trust-badge__icon,
+.feature-card .feature-card__icon,
+.feature-card:nth-child(n) .feature-card__icon {
+  background: var(--wash);
+  color: var(--color-accent);
+}
+
+.benefit,
+.benefit--1,
+.benefit--2,
+.benefit--3 {
+  border: 1px solid var(--color-line);
+  background: #fff;
+}
+
+.benefit__icon {
+  background: var(--wash);
+  color: var(--color-accent);
+}
+
+.reviews--light .review-quote,
+.reviews--light .review-quote:nth-child(n),
+.reviews--light .reviews__item:nth-child(n) .review-quote {
+  border: 1px solid var(--color-line);
+  background: #fff;
+}
+
+.stars,
+.stars__fill,
+.review-quote .stars,
+.product__quote .stars {
+  color: var(--color-accent);
+}
+
+.buy-box__delivery,
+.product__quote,
+.set-card {
+  background: var(--color-surface);
+}
+
+.set-card:hover {
+  background: var(--wash);
+}
+
+.marquee--light {
+  background: var(--color-surface);
+}
+
+.pack .pack__flag {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+
+.three__drops {
+  fill: var(--color-accent);
+}
+
+.feature-card--dark .feature-card__icon,
+.features .feature-card.feature-card--dark .feature-card__icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}

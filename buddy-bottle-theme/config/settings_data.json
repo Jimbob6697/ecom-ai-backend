@@ -17,8 +17,8 @@
     "color_announcement": "#f26419",
     "color_announcement_text": "#17181c",
     "color_footer": "#f1e7d8",
-    "color_highlight": "#ffd9c2",
-    "color_brass": "#bfe6ee",
+    "color_highlight": "#ffe6d6",
+    "color_brass": "#f26419",
     "color_sale": "#c2410c",
     "page_width": 1360,
     "card_radius": 22,
@@ -28,7 +28,7 @@
     "pay_later_text": "or 3 payments of [amount] with Klarna",
     "pay_later_minimum": 30,
     "swatch_colours": "Wildfire Orange: #f26419\nLagoon Teal: #1f9db0\nZoomie Pink: #ee2a8c\nAmethyst: #8a35c9\nAtlantic: #5e7892\nObsidian: #26272b\nSundune: #f5b324",
-    "tint_product_page": true,
+    "tint_product_page": false,
     "pinned_product": "max-3-in-1-dog-water-bottle",
     "sections": {
       "cart-drawer": {

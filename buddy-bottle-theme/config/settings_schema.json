@@ -81,16 +81,16 @@
       {
         "type": "color",
         "id": "color_highlight",
-        "label": "Lilac",
-        "default": "#c7c1de",
-        "info": "Brand Lawn."
+        "label": "Light tint",
+        "default": "#ffe6d6",
+        "info": "Soft panels such as the newsletter band."
       },
       {
         "type": "color",
         "id": "color_brass",
-        "label": "Aqua",
-        "default": "#b3e0e4",
-        "info": "Brand Lawn."
+        "label": "Highlight",
+        "default": "#f26419",
+        "info": "Progress bars, small icons and rules. Keep it the brand orange."
       },
       {
         "type": "color",
@@ -235,7 +235,7 @@
         "type": "checkbox",
         "id": "tint_product_page",
         "label": "Tint product pages to the chosen colour",
-        "default": true
+        "default": false
       }
     ]
   },
