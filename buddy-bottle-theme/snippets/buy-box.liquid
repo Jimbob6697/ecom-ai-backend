@@ -167,6 +167,10 @@
     {%- endif -%}
   {%- endform -%}
 
+  {%- if after_buttons != blank -%}
+    <div class="buy-box__after">{{ after_buttons }}</div>
+  {%- endif -%}
+
   {%- if s.delivery_text != blank -%}
     <p class="buy-box__delivery">
       {% render 'icon', name: 'truck' %}

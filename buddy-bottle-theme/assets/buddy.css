@@ -1123,3 +1123,8 @@ h3,
   background: rgba(255, 255, 255, 0.14);
   color: #fff;
 }
+
+/* 13. "Make it a set" card directly under the buy buttons */
+.buy-box__after .set-card {
+  margin-top: 14px;
+}

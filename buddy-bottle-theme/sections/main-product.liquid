@@ -66,21 +66,7 @@
         <div class="product__intro rte" data-reveal style="--i: 2">{{ product.description }}</div>
       {%- endif -%}
 
-      <div data-reveal style="--i: 3">
-        {% render 'buy-box', product: product, section_id: section.id, s: s %}
-      </div>
-
-      {%- if s.show_payment_icons -%}
-        <div class="product__secure" data-reveal style="--i: 4">
-          <p>{% render 'icon', name: 'lock' %}Secure checkout</p>
-          <ul role="list" aria-label="Payment methods">
-            {%- for type in shop.enabled_payment_types -%}
-              <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
-            {%- endfor -%}
-          </ul>
-        </div>
-      {%- endif -%}
-
+      {%- capture set_cards -%}
       {%- for block in section.blocks -%}
         {%- liquid
           assign bundle_hidden = false
@@ -97,7 +83,7 @@
         -%}
         {%- if block.type == 'bundle' and bundle_hidden == false and block.settings.product != blank and block.settings.product.id != product.id -%}
           {%- assign set = block.settings.product -%}
-          <a class="set-card" href="{{ set.url }}" data-reveal style="--i: 4" {{ block.shopify_attributes }}>
+          <a class="set-card" href="{{ set.url }}" {{ block.shopify_attributes }}>
             <span class="set-card__media">
               {%- if set.featured_media -%}
                 {{ set.featured_media | image_url: width: 320 | image_tag: loading: 'lazy', sizes: '96px', alt: '' }}
@@ -116,6 +102,22 @@
           </a>
         {%- endif -%}
       {%- endfor -%}
+      {%- endcapture -%}
+
+      <div data-reveal style="--i: 3">
+        {% render 'buy-box', product: product, section_id: section.id, s: s, after_buttons: set_cards %}
+      </div>
+
+      {%- if s.show_payment_icons -%}
+        <div class="product__secure" data-reveal style="--i: 4">
+          <p>{% render 'icon', name: 'lock' %}Secure checkout</p>
+          <ul role="list" aria-label="Payment methods">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
 
       {%- if s.show_addons -%}
         <div
