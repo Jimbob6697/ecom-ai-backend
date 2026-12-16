@@ -125,7 +125,16 @@
       {%- if collection.products.size > 0 -%}
         <ul class="product-grid" role="list">
           {%- for product in collection.products -%}
-            <li>{%- assign card_index = forloop.index0 | modulo: 4 -%}
+            {%- liquid
+              assign item_class = ''
+              unless product.available
+                assign item_class = 'is-sold-out'
+              endunless
+              if settings.pinned_product != blank and product.id == settings.pinned_product.id and sort_by == collection.default_sort_by
+                assign item_class = 'is-pinned'
+              endif
+            -%}
+            <li{% if item_class != '' %} class="{{ item_class }}"{% endif %}>{%- assign card_index = forloop.index0 | modulo: 4 -%}
               {% render 'product-card', product: product, index: card_index %}</li>
           {%- endfor -%}
         </ul>

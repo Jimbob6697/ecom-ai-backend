@@ -68,7 +68,7 @@
     </div>
     <div class="product-card__info">
       {%- if product != blank -%}
-        {% render 'rating', product: product %}
+        {% render 'rating', product: product, compact: true %}
       {%- endif -%}
       <h3 class="product-card__title">{{ product.title | default: 'Your product name' }}</h3>
       <p class="product-card__price">

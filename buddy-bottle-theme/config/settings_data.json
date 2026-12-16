@@ -14,7 +14,8 @@
     "color_accent": "#f26419",
     "color_dark": "#17181c",
     "color_on_dark": "#ffffff",
-    "color_announcement": "#17181c",
+    "color_announcement": "#f26419",
+    "color_announcement_text": "#17181c",
     "color_footer": "#f1e7d8",
     "color_highlight": "#ffd9c2",
     "color_brass": "#bfe6ee",
@@ -28,6 +29,7 @@
     "pay_later_minimum": 30,
     "swatch_colours": "Wildfire Orange: #f26419\nLagoon Teal: #1f9db0\nZoomie Pink: #ee2a8c\nAmethyst: #8a35c9\nAtlantic: #5e7892\nObsidian: #26272b\nSundune: #f5b324",
     "tint_product_page": true,
+    "pinned_product": "max-3-in-1-dog-water-bottle",
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",

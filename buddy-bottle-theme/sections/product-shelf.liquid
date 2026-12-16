@@ -21,7 +21,16 @@
   <div class="scroller" data-scroller>
     <ul class="scroller__track product-shelf__track" role="list" data-scroller-track>
       {%- for product in shelf_collection.products limit: limit -%}
-        <li class="product-shelf__item">
+        {%- liquid
+          assign item_class = ''
+          unless product.available
+            assign item_class = ' is-sold-out'
+          endunless
+          if settings.pinned_product != blank and product.id == settings.pinned_product.id
+            assign item_class = ' is-pinned'
+          endif
+        -%}
+        <li class="product-shelf__item{{ item_class }}">
           {% render 'product-card', product: product, index: forloop.index0, sizes: '(min-width: 990px) 320px, 62vw' %}
         </li>
       {%- else -%}

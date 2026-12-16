@@ -966,3 +966,80 @@ h3,
     animation: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   10. Collection order and card ratings
+   The chosen product leads, sold-out products move to the end.
+   -------------------------------------------------------------------------- */
+.product-grid > .is-pinned,
+.product-shelf__track > .is-pinned {
+  order: -1;
+}
+
+.product-grid > .is-sold-out,
+.product-shelf__track > .is-sold-out {
+  order: 1;
+}
+
+.product-card .rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  max-width: 100%;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+
+.product-card .rating .stars svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 749px) {
+  .product-card .rating {
+    font-size: 12.5px;
+  }
+
+  .product-card .rating .stars svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .product-card .rating .stars__base,
+  .product-card .rating .stars__fill {
+    gap: 1px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Announcement bar, and add buttons on one line
+   -------------------------------------------------------------------------- */
+.announcement,
+.announcement a,
+.announcement__message {
+  color: var(--color-announcement-text, #17181c);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card__link {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.product-card__quick {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.product-card__quick .quick-add,
+.product-card__quick .quick-add__button {
+  width: 100%;
+}

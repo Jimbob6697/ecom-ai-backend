@@ -67,6 +67,12 @@
       },
       {
         "type": "color",
+        "id": "color_announcement_text",
+        "label": "Announcement bar text",
+        "default": "#17181c"
+      },
+      {
+        "type": "color",
         "id": "color_footer",
         "label": "Footer",
         "default": "#c7c1de",
@@ -263,6 +269,12 @@
           }
         ],
         "default": "0.8"
+      },
+      {
+        "type": "product",
+        "id": "pinned_product",
+        "label": "Always show first",
+        "info": "This product leads every collection page and product shelf it belongs to. Sold-out products always move to the end."
       }
     ]
   },
