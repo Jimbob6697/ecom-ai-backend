@@ -1,26 +1,26 @@
 {
   "sections": {
     "hero": {
-      "type": "hero-bottle",
+      "type": "hero-photo",
       "settings": {
-        "product": "max-3-in-1-dog-water-bottle",
         "rating_text": "4.8 / 5 from 341 reviews",
-        "heading": "Cold water and a bowl,",
-        "heading_accent": "wherever your dog goes.",
-        "text": "One insulated steel bottle with two bowls built in: one for water, one for treats. It keeps water cold for 24 hours, doesn't leak in your bag, and replaces the plastic bottles and fold-up bowls for good.",
+        "heading": "Cold water and a bowl, wherever your dog goes.",
+        "text": "",
         "button_label": "Shop the bottle",
+        "product": "max-3-in-1-dog-water-bottle",
         "show_price": true,
-        "button_2_label": "See how it works",
-        "button_2_link": "#how-it-works",
         "image": "shopify://shop_images/img-2819_1_f2d14874-7e2b-4ddb-bce3-a3997e7571f1.jpg",
-        "colours_label": "Pick a colour",
-        "first_colour": "Wildfire Orange"
+        "image_y": 60,
+        "image_y_mobile": 70,
+        "shade": 55,
+        "side": "left",
+        "height": "large"
       },
       "blocks": {
         "tick-1": {
           "type": "tick",
           "settings": {
-            "text": "Free tracked 48 delivery"
+            "text": "Free tracked delivery"
           }
         },
         "tick-2": {
@@ -34,28 +34,12 @@
           "settings": {
             "text": "Lifetime Parts Guarantee"
           }
-        },
-        "stat-4": {
-          "type": "stat",
-          "settings": {
-            "value": "24h",
-            "label": "cold"
-          }
-        },
-        "stat-5": {
-          "type": "stat",
-          "settings": {
-            "value": "900ml",
-            "label": "two bowls built in"
-          }
         }
       },
       "block_order": [
         "tick-1",
         "tick-2",
-        "tick-3",
-        "stat-4",
-        "stat-5"
+        "tick-3"
       ]
     },
     "trust": {

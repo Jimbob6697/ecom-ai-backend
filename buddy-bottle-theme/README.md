@@ -30,7 +30,7 @@ A colour that is not in the list shows that variant's photo in the swatch instea
 
 | Section | What it does |
 |---|---|
-| Hero with colours | Headline, rating line, two buttons (the main one shows the price), three reassurances and the bottle. Tapping a colour swaps the bottle photo, the tint and the button's link. |
+| Hero with photo | One photo fills the section, with the rating line, a short headline, one button showing the price and three reassurances. Photo position, darkening, text side and height are settings; it also takes a separate phone photo or a video. |
 | Trust bar | Delivery, guarantee, parts guarantee and recycled steel. |
 | Problem and answer | The "three times as thirsty" line, what the bottle replaces, then four benefits. |
 | 3 in 1 explainer | An illustrated bottle comes apart as the visitor scrolls: bottle, water bowl, treat bowl. A row of facts counts up underneath. |
@@ -65,4 +65,4 @@ Sections fade up as they scroll into view, numbers count up, and the 3 in 1 illu
 
 ## Other sections available
 
-Marquee, statement, promo tiles, press logos, customer videos, how-to steps, collection tiles, blog posts, rich text and a classic photo hero can all be added from **Add section** in the theme editor.
+Hero with colours (the bottle with a colour switcher), marquee, statement, promo tiles, press logos, customer videos, how-to steps, collection tiles, blog posts, rich text and a classic photo hero can all be added from **Add section** in the theme editor.
