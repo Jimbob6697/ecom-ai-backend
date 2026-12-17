@@ -189,6 +189,8 @@
 
       {%- form 'product', product, id: form_id, class: 'product__form', novalidate: 'novalidate', data-product-form: '' -%}
         <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+        {%- comment -%} Appstle Subscriptions: the subscribe and save choices appear here. {%- endcomment -%}
+        <span class="appstle_stand_alone_selector" data-product-data="{{ product | json | escape }}" data-appstle-widget-type="{{ product.metafields.appstle_subscription.widget_type.value | escape }}" style="display:none;"></span>
         <div class="product__buy" data-reveal style="--i: 4">
           {%- if s.show_quantity -%}
             <div class="quantity" data-quantity>

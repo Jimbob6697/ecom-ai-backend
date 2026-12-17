@@ -769,6 +769,9 @@
         const url = new URL(window.location.href);
         url.searchParams.set('variant', variant.id);
         window.history.replaceState({}, '', url);
+
+        // Lets subscription and other apps know the chosen variant changed.
+        if (idInput) idInput.dispatchEvent(new Event('change', { bubbles: true }));
       };
 
       product.addEventListener('change', (event) => {
