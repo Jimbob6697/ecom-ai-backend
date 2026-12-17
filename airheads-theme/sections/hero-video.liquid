@@ -1,0 +1,195 @@
+{%- liquid
+  assign s = section.settings
+  assign heading_tag = 'h2'
+  if section.index == 1
+    assign heading_tag = 'h1'
+  endif
+  assign hero_product = s.product
+  assign button_url = s.button_link | default: hero_product.url | default: routes.all_products_collection_url
+  assign ticks = section.blocks | where: 'type', 'tick'
+  assign logos = section.blocks | where: 'type', 'logo'
+  assign embed_src = ''
+  if s.video == blank and s.video_url != blank
+    if s.video_url.type == 'vimeo'
+      assign embed_src = 'https://player.vimeo.com/video/' | append: s.video_url.id | append: '?background=1&autoplay=1&muted=1&loop=1&dnt=1'
+    elsif s.video_url.type == 'youtube'
+      assign embed_src = 'https://www.youtube-nocookie.com/embed/' | append: s.video_url.id | append: '?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&playlist=' | append: s.video_url.id
+    endif
+  endif
+-%}
+<section
+  class="hero-video hero-video--{{ s.height }} hero-video--text-{{ s.text_colour }}"
+  style="--focus-x: {{ s.focus_x }}%; --focus-x-mobile: {{ s.focus_x_mobile }}%; --shade: {{ s.shade | divided_by: 100.0 }};"
+  data-hero-video
+>
+  <div class="hero-video__media">
+    {%- if s.poster != blank or s.poster_mobile != blank -%}
+      <picture class="hero-video__poster">
+        {%- if s.poster_mobile != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ s.poster_mobile | image_url: width: 500 }} 500w, {{ s.poster_mobile | image_url: width: 750 }} 750w, {{ s.poster_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+        {%- endif -%}
+        {%- assign poster = s.poster | default: s.poster_mobile -%}
+        {{ poster | image_url: width: 2400 | image_tag: widths: '750, 1100, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
+      </picture>
+    {%- endif -%}
+    {%- if s.video != blank -%}
+      {{ s.video | video_tag: image_size: '1600x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true, class: 'hero-video__file' }}
+    {%- elsif embed_src != blank -%}
+      <div class="hero-video__player" data-hero-embed="{{ embed_src }}" aria-hidden="true"></div>
+    {%- endif -%}
+  </div>
+
+  <div class="hero-video__content page-width">
+    <div class="hero-video__copy">
+      {%- if s.heading != blank -%}
+        <{{ heading_tag }} class="hero-video__heading" data-hero-line style="--i: 0">
+          {{ s.heading | escape }}
+          {%- if s.heading_2 != blank %} <span>{{ s.heading_2 | escape }}</span>{% endif -%}
+        </{{ heading_tag }}>
+      {%- endif -%}
+      {%- if s.button_label != blank or s.link_label != blank -%}
+        <div class="hero-video__actions" data-hero-line style="--i: 1">
+          {%- if s.button_label != blank -%}
+            <a class="button button--large" href="{{ button_url }}">
+              {{ s.button_label | escape }}
+              {%- if s.show_price and hero_product != blank -%}
+                <span class="hero-video__price">{{ hero_product.price | money }}</span>
+              {%- endif -%}
+            </a>
+          {%- endif -%}
+          {%- if s.link_label != blank -%}
+            <a class="hero-video__link" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if ticks.size > 0 -%}
+        <ul class="hero-video__ticks" role="list" data-hero-line style="--i: 2">
+          {%- for block in ticks -%}
+            <li {{ block.shopify_attributes }}>{% render 'icon', name: 'check' %}{{ block.settings.text | escape }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if logos.size > 0 -%}
+    <div class="hero-video__stockists">
+      <div class="page-width">
+        {%- if s.stockist_label != blank -%}
+          <p>{{ s.stockist_label | escape }}</p>
+        {%- endif -%}
+        <ul role="list">
+          {%- for block in logos -%}
+            <li {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" target="_blank" rel="noopener" aria-label="{{ block.settings.name | escape }}">
+              {%- endif -%}
+              {%- if block.settings.logo != blank -%}
+                {{ block.settings.logo | image_url: width: 320 | image_tag: loading: 'lazy', alt: block.settings.name, sizes: '120px', widths: '160, 320' }}
+              {%- else -%}
+                <span>{{ block.settings.name | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.link != blank -%}
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{%- if embed_src != blank -%}
+  <script>
+    (function () {
+      var holder = document.querySelector('#shopify-section-{{ section.id }} [data-hero-embed]');
+      if (!holder) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var load = function () {
+        if (holder.firstChild) return;
+        var frame = document.createElement('iframe');
+        frame.src = holder.getAttribute('data-hero-embed');
+        frame.title = 'Background video';
+        frame.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+        frame.setAttribute('tabindex', '-1');
+        frame.setAttribute('loading', 'eager');
+        frame.addEventListener('load', function () {
+          window.setTimeout(function () { holder.classList.add('is-ready'); }, 900);
+        });
+        holder.appendChild(frame);
+      };
+      if (document.readyState === 'complete') load();
+      else window.addEventListener('load', load);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hero with video",
+  "tag": "div",
+  "class": "section-hero-video",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Video" },
+    { "type": "video", "id": "video", "label": "Video file", "info": "Uploaded to Shopify. Plays muted on a loop. Used in place of the link below when chosen." },
+    { "type": "video_url", "id": "video_url", "label": "Vimeo or YouTube link", "accept": ["vimeo", "youtube"], "info": "Plays muted on a loop behind the text, with no controls." },
+    { "type": "image_picker", "id": "poster", "label": "Still image", "info": "Shows while the video loads, and in place of it for visitors who have reduced motion switched on." },
+    { "type": "image_picker", "id": "poster_mobile", "label": "Still image on phones" },
+    { "type": "range", "id": "focus_x", "label": "Keep in view, left to right", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50, "info": "Which part of the video stays in view when the screen is a different shape. 0 is the left edge, 100 the right." },
+    { "type": "range", "id": "focus_x_mobile", "label": "Keep in view on phones", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 75 },
+    { "type": "range", "id": "shade", "label": "Lighten or darken behind the text", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 25 },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "options": [
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "full", "label": "Full screen" }
+      ],
+      "default": "large"
+    },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "the hairdryer" },
+    { "type": "text", "id": "heading_2", "label": "Heading, second line", "default": "for kids" },
+    {
+      "type": "select",
+      "id": "text_colour",
+      "label": "Text colour",
+      "options": [
+        { "value": "dark", "label": "Dark" },
+        { "value": "light", "label": "White" }
+      ],
+      "default": "dark"
+    },
+    { "type": "product", "id": "product", "label": "Product", "info": "The button links here and can show its price." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the hairdryer" },
+    { "type": "checkbox", "id": "show_price", "label": "Show the price on the button", "default": true },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Optional. Used in place of the product." },
+    { "type": "text", "id": "link_label", "label": "Second link label" },
+    { "type": "url", "id": "link", "label": "Second link" },
+    { "type": "text", "id": "stockist_label", "label": "Stockist label", "default": "Also stocked by" }
+  ],
+  "blocks": [
+    {
+      "type": "tick",
+      "name": "Reassurance",
+      "limit": 3,
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "21 day hassle-free returns" }]
+    },
+    {
+      "type": "logo",
+      "name": "Stockist logo",
+      "limit": 5,
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Stockist" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero with video" }]
+}
+{% endschema %}

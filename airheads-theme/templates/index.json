@@ -1,19 +1,24 @@
 {
   "sections": {
     "hero": {
-      "type": "hero-soft",
+      "type": "hero-video",
       "settings": {
-        "image": "shopify://shop_images/blue_background_1200_x_1200_px.png",
-        "eyebrow": "Made for little heads",
+        "video_url": "https://vimeo.com/1233398573",
+        "poster": "shopify://shop_images/airheads-poster-1600.webp",
+        "poster_mobile": "shopify://shop_images/airheads-poster-750.webp",
+        "focus_x": 70,
+        "focus_x_mobile": 75,
+        "shade": 25,
+        "height": "large",
         "heading": "the hairdryer",
         "heading_2": "for kids",
-        "text": "Meet AirHeads. Lightweight, gentle heat and quieter, with soft silicone stylers for every hair type.",
+        "text_colour": "dark",
         "product": "hairdryer",
         "button_label": "Shop the hairdryer",
         "show_price": true,
         "link_label": "See how it works",
-        "stockist_label": "Also stocked by",
-        "scheme": "peach"
+        "link": "shopify://pages/discovery",
+        "stockist_label": "Also stocked by"
       },
       "blocks": {
         "tick-1": {
@@ -32,22 +37,6 @@
           "type": "tick",
           "settings": {
             "text": "2 year warranty when registered"
-          }
-        },
-        "bubble-4": {
-          "type": "bubble",
-          "settings": {
-            "value": "~35°C",
-            "label": "gentle heat",
-            "colour": "white"
-          }
-        },
-        "bubble-5": {
-          "type": "bubble",
-          "settings": {
-            "value": "35dB",
-            "label": "peacefully quiet",
-            "colour": "aqua"
           }
         },
         "logo-6": {
@@ -69,8 +58,6 @@
         "tick-1",
         "tick-2",
         "tick-3",
-        "bubble-4",
-        "bubble-5",
         "logo-6",
         "logo-7"
       ]

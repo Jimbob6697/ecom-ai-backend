@@ -28,6 +28,17 @@ Headings use the brand's display font from its Adobe Fonts web project. The proj
 | Product shelves | Gift sets and hairbrushes. |
 | FAQ, newsletter | Questions parents ask, and the "join the family" sign-up. |
 
+### Hero with video
+
+The home page opens on the **Hero with video** section: the brand's background video with a short heading, one priced button, one link and up to three reassurance lines.
+
+- **Video:** choose a video file uploaded to Shopify, or paste a Vimeo or YouTube link. A chosen file is used in preference to the link.
+- **Still image:** shown while the video loads, and in its place for visitors with reduced motion set. There is a separate still for phones.
+- **Focus point:** slides the video left or right so the product stays in view when it is cropped.
+- **Phones:** the video sits across the top with the heading and button beneath it.
+
+The earlier image hero is still in the theme as **Hero (soft)** and can be added back from the theme editor.
+
 ## Product page
 
 One template serves every product. Sections that are only about the hairdryer (the marquee, comparison, comfort settings, routines, reviews and FAQ) have a **Hide on products named** setting, filled in with `Hairbrush`, so brush pages stay short. Change or clear it in the theme editor.
