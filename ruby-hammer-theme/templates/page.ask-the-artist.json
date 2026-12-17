@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Ask your question",
+        "text": "<p>Looking to rethink your routine? Trying to work out your undertone? Looking for inspiration? Or simply want to understand how to enhance your features.</p><p>Welcome to our ask an artist hub, where your questions are answered. A safe space for our community to find makeup and beauty advice.</p>",
+        "subject_label": "",
+        "show_order": false
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Your questions answered",
+        "surface": true
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Why does makeup pill?",
+            "answer": "<p>If you find your makeup pills, you may be applying too thick layers of products or applying incompatible formulas. The easiest ways to avoid piling is to slow down and take your time when applying products, giving time for each to set, applying very thin layers (no slapping products on).</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Should I use foundation or concealer first?",
+            "answer": "<p>This will come down to personal preference, however I always use concealer either on its own or after foundation. Your foundation may cover the areas you want to hide without any extra product needed.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "What is tubing mascara?",
+            "answer": "<p>The best way to explain tubing mascaras is that the brush coats each individual lash with a tube of mascara. By creating the tube, you won't get the flaking or smudging you can experience with wax / fibre based mascaras. Easy to apply, and easier to remove, simply use warm water and gently slide the mascara off.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "form",
+    "faq"
+  ]
+}

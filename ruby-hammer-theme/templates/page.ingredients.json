@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-glossary",
+      "settings": {
+        "intro": "<p>Ruby Hammer was founded as a brand to simplify and enhance your beauty routine.</p><p>Learn about the ingredients used in all of our products - no fear, just facts.</p>"
+      }
+    },
+    "standards": {
+      "type": "image-with-text",
+      "settings": {
+        "image": "shopify://shop_images/16_14d0839e-9863-4266-9aa8-7b0ab7577e44.png",
+        "eyebrow": "Our commitment",
+        "heading": "Facts, not fear",
+        "text": "<p>Ruby Hammer was founded to simplify and enhance your beauty routine. With the same care, we are committed to making thoughtful choices that reduce our impact on the planet.</p><p>From shrinking the size of our postal boxes, to sourcing ingredients responsibly, to removing magnetic closures from our gift packaging for easier recycling—every small change contributes to a more sustainable future.</p><p>We also believe knowledge is empowering. That’s why we share clear, transparent information about every ingredient we use—no fear, just facts—so you can feel confident in the products you choose.</p>",
+        "link_label": "Read our standards",
+        "link": "shopify://pages/transparency",
+        "surface": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "standards"
+  ]
+}

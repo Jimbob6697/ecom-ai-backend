@@ -1,0 +1,134 @@
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "Elevated beauty, made effortless",
+        "heading": "Become an Insider",
+        "text": "<p>Join the Creative Collective—where beauty, connection, and inspiration converge.</p>",
+        "align": "center"
+      }
+    },
+    "why": {
+      "type": "features",
+      "settings": {
+        "heading": "The Creative Collective",
+        "surface": true
+      },
+      "blocks": {
+        "b1": {
+          "type": "feature",
+          "settings": {
+            "icon": "heart",
+            "title": "Why join us",
+            "text": "Ruby Hammer MBE has shaped beauty for over 40 years, and now invites you to be part of the next chapter. As a member, you’ll receive early access to launches, behind-the-scenes insights, and bespoke collaborations—crafted with your creative vision in mind.",
+            "size": "half"
+          }
+        },
+        "b2": {
+          "type": "feature",
+          "settings": {
+            "icon": "chat",
+            "title": "Who we welcome",
+            "text": "We’re excited by passion, positivity, and creativity. If you share regularly on social media and bring an inspiring outlook, we’d love to welcome you—whatever your follower count.",
+            "size": "half"
+          }
+        },
+        "b3": {
+          "type": "feature",
+          "settings": {
+            "icon": "star",
+            "title": "Early previews & exclusives",
+            "text": "Discover new products before anyone else.",
+            "size": "third"
+          }
+        },
+        "b4": {
+          "type": "feature",
+          "settings": {
+            "icon": "award",
+            "title": "Creative exposure",
+            "text": "Get featured across our platforms—share your artistry with our community.",
+            "size": "third"
+          }
+        },
+        "b5": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Community offers",
+            "text": "Enjoy discount codes, product samples, and special gifts—because creativity deserves recognition.",
+            "size": "third"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "join": {
+      "type": "community-join",
+      "settings": {
+        "eyebrow": "Apply",
+        "heading": "Join the collective",
+        "quote": "“Being part of this collective is like having a backstage pass to beauty—creative, transparent, and truly collaborative.”",
+        "button_label": "Apply now",
+        "button_link": "https://api.collabs.shopify.com/creator/signup/community_application/KTrzHrcG0Xg",
+        "login_text": "Already a member?",
+        "login_label": "Log in",
+        "login_link": "https://api.collabs.shopify.com/creator/login/community_application/KTrzHrcG0Xg",
+        "new_tab": true,
+        "list_heading": "Partnership opportunities",
+        "surface": false
+      },
+      "blocks": {
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "Affiliate marketing"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "Gifting"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "title": "Discount codes"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "title": "Content creation"
+          }
+        },
+        "b5": {
+          "type": "item",
+          "settings": {
+            "title": "Additional opportunities"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "why",
+    "join"
+  ]
+}

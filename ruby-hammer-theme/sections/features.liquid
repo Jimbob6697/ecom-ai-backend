@@ -1,3 +1,17 @@
+{%- liquid
+  assign page_match = true
+  if section.settings.only_pages != blank
+    assign page_match = false
+    assign only_handles = section.settings.only_pages | split: ','
+    for only_handle in only_handles
+      assign only_handle_clean = only_handle | strip
+      if only_handle_clean == page.handle
+        assign page_match = true
+      endif
+    endfor
+  endif
+-%}
+{%- if page_match -%}
 <section class="section features{% if section.settings.surface %} section--surface{% endif %}">
   <div class="page-width">
     {%- if section.settings.heading != blank -%}
@@ -35,63 +49,160 @@
     </div>
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Feature grid",
   "max_blocks": 9,
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Designed by an artist, made for you" },
-    { "type": "text", "id": "subheading", "label": "Heading (muted part)" },
-    { "type": "checkbox", "id": "surface", "label": "Grey background", "default": true }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Designed by an artist, made for you"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Heading (muted part)"
+    },
+    {
+      "type": "checkbox",
+      "id": "surface",
+      "label": "Grey background",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "only_pages",
+      "label": "Only show on these pages",
+      "info": "Optional. Page handles separated by commas, for example: about-ruby-hammer, reviews. Leave empty to show wherever the section is added."
+    }
   ],
   "blocks": [
     {
       "type": "feature",
       "name": "Feature",
       "settings": [
-        { "type": "text", "id": "stat", "label": "Big number", "info": "Optional, e.g. “4.9”. Replaces the icon and counts up when scrolled into view." },
+        {
+          "type": "text",
+          "id": "stat",
+          "label": "Big number",
+          "info": "Optional, e.g. “4.9”. Replaces the icon and counts up when scrolled into view."
+        },
         {
           "type": "select",
           "id": "icon",
           "label": "Icon",
           "options": [
-            { "value": "bolt", "label": "Bolt" },
-            { "value": "award", "label": "Award" },
-            { "value": "heart", "label": "Heart" },
-            { "value": "shield", "label": "Shield" },
-            { "value": "ruler", "label": "Ruler" },
-            { "value": "leaf", "label": "Leaf" },
-            { "value": "star", "label": "Star" },
-            { "value": "truck", "label": "Delivery" },
-            { "value": "return", "label": "Returns" },
-            { "value": "chat", "label": "Chat" }
+            {
+              "value": "bolt",
+              "label": "Bolt"
+            },
+            {
+              "value": "award",
+              "label": "Award"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery"
+            },
+            {
+              "value": "return",
+              "label": "Returns"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            }
           ],
           "default": "ruler"
         },
-        { "type": "text", "id": "title", "label": "Title", "default": "Top quality products" },
-        { "type": "textarea", "id": "text", "label": "Text", "default": "So your pooch can look and feel luxurious." },
-        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Top quality products"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "So your pooch can look and feel luxurious."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
         {
           "type": "select",
           "id": "size",
           "label": "Width",
           "options": [
-            { "value": "third", "label": "One third" },
-            { "value": "half", "label": "Half" },
-            { "value": "two-thirds", "label": "Two thirds" },
-            { "value": "full", "label": "Full" }
+            {
+              "value": "third",
+              "label": "One third"
+            },
+            {
+              "value": "half",
+              "label": "Half"
+            },
+            {
+              "value": "two-thirds",
+              "label": "Two thirds"
+            },
+            {
+              "value": "full",
+              "label": "Full"
+            }
           ],
           "default": "third"
         },
-        { "type": "checkbox", "id": "dark", "label": "Dark card", "default": false }
+        {
+          "type": "checkbox",
+          "id": "dark",
+          "label": "Dark card",
+          "default": false
+        }
       ]
     }
   ],
   "presets": [
     {
       "name": "Feature grid",
-      "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }]
+      "blocks": [
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        },
+        {
+          "type": "feature"
+        }
+      ]
     }
   ]
 }

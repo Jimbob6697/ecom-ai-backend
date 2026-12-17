@@ -1,0 +1,86 @@
+<header class="page-hero">
+  <div class="page-width page-width--narrow page-hero__content">
+    <h1 class="page-hero__title" data-hero-line style="--i: 0">{{ page.title }}</h1>
+    {%- if section.settings.intro != blank -%}
+      <div class="page-hero__text rte" data-hero-line style="--i: 1">{{ section.settings.intro }}</div>
+    {%- endif -%}
+  </div>
+</header>
+<section class="section section--tight glossary" data-glossary>
+  <div class="page-width page-width--narrow">
+    {%- if section.settings.show_search -%}
+      <div class="glossary__tools" hidden data-glossary-tools>
+        <label class="field glossary__search">
+          <span>{{ section.settings.search_label | escape }}</span>
+          <input type="search" placeholder="{{ section.settings.search_placeholder | escape }}" autocomplete="off" data-glossary-input>
+        </label>
+        <p class="glossary__count" aria-live="polite" data-glossary-count></p>
+      </div>
+    {%- endif -%}
+    <div class="rte glossary__content" data-glossary-content>
+      {{ page.content }}
+    </div>
+    <p class="glossary__empty" hidden data-glossary-empty>{{ section.settings.empty_text | escape }}</p>
+  </div>
+</section>
+
+{%- if section.settings.show_search -%}
+  <script>
+    (function () {
+      var root = document.currentScript.previousElementSibling;
+      while (root && !root.hasAttribute('data-glossary')) root = root.previousElementSibling;
+      if (!root) return;
+      var content = root.querySelector('[data-glossary-content]');
+      var tools = root.querySelector('[data-glossary-tools]');
+      var input = root.querySelector('[data-glossary-input]');
+      var count = root.querySelector('[data-glossary-count]');
+      var empty = root.querySelector('[data-glossary-empty]');
+      var entries = Array.prototype.filter.call(content.querySelectorAll('p, li'), function (el) {
+        return el.textContent.trim().length > 0;
+      });
+      if (entries.length < 8) return;
+      // Put the ingredient name, the words before the first dash, in bold.
+      entries.forEach(function (el) {
+        if (el.querySelector('strong, b')) return;
+        var first = el.firstChild;
+        if (!first || first.nodeType !== 3) return;
+        var match = first.nodeValue.match(/^(.{2,90}?)\s[-\u2013\u2014]\s/);
+        if (!match) return;
+        var name = document.createElement('strong');
+        name.textContent = match[1];
+        first.nodeValue = first.nodeValue.slice(match[1].length);
+        el.insertBefore(name, first);
+      });
+      tools.hidden = false;
+      var total = entries.length;
+      var template = {{ section.settings.count_text | json }};
+      var update = function () {
+        var term = input.value.trim().toLowerCase();
+        var shown = 0;
+        entries.forEach(function (el) {
+          var match = !term || el.textContent.toLowerCase().indexOf(term) > -1;
+          el.hidden = !match;
+          if (match) shown += 1;
+        });
+        count.textContent = term ? template.replace('[shown]', shown).replace('[total]', total) : '';
+        empty.hidden = shown > 0;
+      };
+      input.addEventListener('input', update);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Page with search",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the page's own content with a search box above it. Made for long lists such as an ingredient glossary, written one entry per paragraph." },
+    { "type": "richtext", "id": "intro", "label": "Introduction" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search box", "default": true },
+    { "type": "text", "id": "search_label", "label": "Search label", "default": "Search ingredients" },
+    { "type": "text", "id": "search_placeholder", "label": "Search hint", "default": "For example: caffeine" },
+    { "type": "text", "id": "count_text", "label": "Result count text", "default": "Showing [shown] of [total]", "info": "[shown] and [total] are replaced with the numbers." },
+    { "type": "text", "id": "empty_text", "label": "No results text", "default": "No ingredients match that search." }
+  ]
+}
+{% endschema %}

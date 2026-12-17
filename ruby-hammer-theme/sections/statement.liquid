@@ -1,3 +1,17 @@
+{%- liquid
+  assign page_match = true
+  if section.settings.only_pages != blank
+    assign page_match = false
+    assign only_handles = section.settings.only_pages | split: ','
+    for only_handle in only_handles
+      assign only_handle_clean = only_handle | strip
+      if only_handle_clean == page.handle
+        assign page_match = true
+      endif
+    endfor
+  endif
+-%}
+{%- if page_match -%}
 <section class="section statement statement--{{ section.settings.scheme }}">
   <div class="page-width page-width--narrow">
     {%- if section.settings.eyebrow != blank -%}
@@ -11,12 +25,18 @@
     {%- endif -%}
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "Scrolling statement",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our aim" },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our aim"
+    },
     {
       "type": "textarea",
       "id": "text",
@@ -24,19 +44,44 @@
       "info": "Words light up one by one as the visitor scrolls.",
       "default": "True beauty is not defined by age, colour, size or sex, it is reflected by the spirit within."
     },
-    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read our story" },
-    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Read our story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
     {
       "type": "select",
       "id": "scheme",
       "label": "Colour scheme",
       "options": [
-        { "value": "light", "label": "Light" },
-        { "value": "dark", "label": "Dark" }
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        }
       ],
       "default": "dark"
+    },
+    {
+      "type": "text",
+      "id": "only_pages",
+      "label": "Only show on these pages",
+      "info": "Optional. Page handles separated by commas, for example: about-ruby-hammer, reviews. Leave empty to show wherever the section is added."
     }
   ],
-  "presets": [{ "name": "Scrolling statement" }]
+  "presets": [
+    {
+      "name": "Scrolling statement"
+    }
+  ]
 }
 {% endschema %}

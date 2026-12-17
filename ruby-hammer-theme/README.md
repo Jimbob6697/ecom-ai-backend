@@ -64,3 +64,32 @@ A product shows the Bestseller flag if it is tagged `Bestseller` in Shopify, or 
 ## Delivery wording
 
 The bag says "Tracked 48-hour delivery" (editable in the cart drawer section under Theme settings). The product page badge and Shipping row use the same wording and are edited in the Product section. No courier is named anywhere in the theme.
+
+## Content pages
+
+Every page on the store has a designed layout. Which layout a page gets is decided in one of two ways.
+
+**Pages with their own template** (these match the template names the store already uses, so they apply as soon as the theme is published):
+
+| Page | Template | What it shows |
+|---|---|---|
+| Contact | `page.contact` | The page's own text, then the contact form with a Query field |
+| Ask The Artist | `page.ask-the-artist` | Introduction, question form and the three answered questions |
+| Ingredients | `page.ingredients` | Introduction, a search box over the ingredient list, and a link to the standards page |
+| Collabs (`/pages/collabs-1`) | `page.collabs` | "Become an Insider", member benefits, and the Apply now and Log in buttons for Shopify Collabs |
+
+**Pages on the default template** (`page`). The default template shows the page's own title and text, followed by sections that only appear on named pages:
+
+| Page handle | Sections that appear |
+|---|---|
+| `about-ruby-hammer`, `any-face-any-age` | About Ruby Hammer Beauty, Why we edit, the decade-by-decade timeline, three pillars, brand promise |
+| `reviews` | Review promise, the Judge.me carousel and all-reviews widget, four photo tiles |
+| `collabs` | Member benefits, newsletter, brand story, Ruby Rewards, review promise, social links, masterclasses, commitment |
+| `transparency` | The page's standards text, then a link through to Ingredients |
+| Any other page (Stockists, policies and so on) | Just the page's own title and text |
+
+Each of those sections has an **Only show on these pages** setting listing page handles. To reuse a section on another page, add that page's handle to the list. To edit one in the theme editor, open the page it belongs to (for example Reviews) so the section is visible.
+
+**Reviews page:** the Judge.me widgets sit in the Apps section. If they do not appear, open the Reviews page in the theme editor and add the Judge.me "Featured carousel" and "All reviews page" blocks to that section, and check Judge.me is switched on under App embeds.
+
+**Ruby Rewards:** the three steps are text. There is an empty Apps section beneath them for the rewards app's own block.

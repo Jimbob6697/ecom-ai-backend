@@ -3,6 +3,9 @@
     {%- if section.settings.heading != blank -%}
       <h2 class="section-heading section-heading--center">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="rte contact__intro">{{ section.settings.text }}</div>
+    {%- endif -%}
     {%- form 'contact', class: 'contact__form' -%}
       {%- if form.posted_successfully? -%}
         <p class="form-message form-message--success" tabindex="-1" autofocus>
@@ -22,10 +25,18 @@
           <input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | default: customer.email }}">
         </label>
       </div>
-      <label class="field">
-        <span>Order number (optional)</span>
-        <input type="text" name="contact[order_number]" placeholder="If your message is about an order">
-      </label>
+      {%- if section.settings.subject_label != blank -%}
+        <label class="field">
+          <span>{{ section.settings.subject_label | escape }}</span>
+          <input type="text" name="contact[Query]" value="{{ form.Query }}">
+        </label>
+      {%- endif -%}
+      {%- if section.settings.show_order -%}
+        <label class="field">
+          <span>Order number (optional)</span>
+          <input type="text" name="contact[order_number]" placeholder="If your message is about an order">
+        </label>
+      {%- endif -%}
       <label class="field">
         <span>{{ 'contact.message' | t }}</span>
         <textarea name="contact[body]" rows="6" required>{{ form.body }}</textarea>
@@ -38,7 +49,12 @@
 {% schema %}
 {
   "name": "Contact form",
-  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "How can we help?" }],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How can we help?" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "subject_label", "label": "Subject field label", "default": "Query", "info": "Leave empty to hide the field." },
+    { "type": "checkbox", "id": "show_order", "label": "Show order number field", "default": true }
+  ],
   "presets": [{ "name": "Contact form" }]
 }
 {% endschema %}
