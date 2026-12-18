@@ -140,6 +140,10 @@
     </div>
   {%- endunless -%}
 
+  {%- if settings.show_stock_counter -%}
+    <div class="buy-box__stock" data-product-stock aria-live="polite">{% render 'stock-note', variant: current %}</div>
+  {%- endif -%}
+
   {%- form 'product', product, id: form_id, class: 'product__form', novalidate: 'novalidate', data-product-form: '' -%}
     <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
     <div class="product__buy">
@@ -206,8 +210,10 @@
           {% render 'price', product: product, variant: variant %}
           {% render 'pay-later', price: variant.price %}
         {%- endcapture -%}
+        {%- capture stock_html -%}{% render 'stock-note', variant: variant %}{%- endcapture -%}
         {
           "id": {{ variant.id }},
+          "stock": {{ stock_html | strip | json }},
           "options": {{ variant.options | json }},
           "available": {{ variant.available | json }},
           "media": {{ variant.featured_media.id | json }},

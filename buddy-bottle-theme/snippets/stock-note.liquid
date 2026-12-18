@@ -1,0 +1,29 @@
+{%- comment -%}
+  Low-stock note from Shopify's own inventory. No app needed.
+  Shows only when the variant is tracked, cannot be oversold and is at or
+  under the threshold in Theme settings > Product page.
+  Usage: {% render 'stock-note', variant: variant %}
+{%- endcomment -%}
+{%- liquid
+  assign qty = variant.inventory_quantity | plus: 0
+  assign limit = settings.stock_threshold | plus: 0
+  assign tracked = false
+  if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny'
+    assign tracked = true
+  endif
+-%}
+{%- if settings.show_stock_counter and variant.available -%}
+  {%- if tracked and qty > 0 and qty <= limit -%}
+    {%- assign fill = qty | times: 100.0 | divided_by: limit | round -%}
+    <span class="stock-note stock-note--low">
+      <span class="stock-note__dot" aria-hidden="true"></span>
+      <span class="stock-note__text">{{ settings.stock_low_text | replace: '[count]', qty }}</span>
+      <span class="stock-note__bar" aria-hidden="true"><span style="width: {{ fill }}%"></span></span>
+    </span>
+  {%- elsif settings.stock_in_text != blank -%}
+    <span class="stock-note">
+      <span class="stock-note__dot" aria-hidden="true"></span>
+      <span class="stock-note__text">{{ settings.stock_in_text }}</span>
+    </span>
+  {%- endif -%}
+{%- endif -%}

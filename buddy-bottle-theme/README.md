@@ -66,3 +66,11 @@ Sections fade up as they scroll into view, numbers count up, and the 3 in 1 illu
 ## Other sections available
 
 Hero with colours (the bottle with a colour switcher), marquee, statement, promo tiles, press logos, customer videos, how-to steps, collection tiles, blog posts, rich text and a classic photo hero can all be added from **Add section** in the theme editor.
+
+## Stock counter (built in)
+
+The product page shows a stock line above the Add to bag button, using the real stock held in Shopify. No app is needed.
+
+- **Low stock:** "Only 3 left in stock" with a small bar, shown when the chosen colour is at or below the number set in Theme settings → Stock counter. It only appears for products that track quantity and stop selling at zero.
+- **Otherwise:** "In stock, ready to send". Clear that text in the settings to show nothing instead.
+- It updates when the customer picks a different colour, and can be switched off in the same settings group.

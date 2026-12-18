@@ -279,6 +279,41 @@
     ]
   },
   {
+    "name": "Stock counter",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_stock_counter",
+        "label": "Show stock level above the button",
+        "default": true,
+        "info": "Uses the real stock in Shopify. The low-stock message only shows for products that track quantity and stop selling at zero."
+      },
+      {
+        "type": "range",
+        "id": "stock_threshold",
+        "label": "Show low-stock message at or below",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "default": 10
+      },
+      {
+        "type": "text",
+        "id": "stock_low_text",
+        "label": "Low-stock message",
+        "default": "Only [count] left in stock",
+        "info": "[count] is replaced with the number left."
+      },
+      {
+        "type": "text",
+        "id": "stock_in_text",
+        "label": "In-stock message",
+        "default": "In stock, ready to send",
+        "info": "Leave empty to show nothing when stock is not low."
+      }
+    ]
+  },
+  {
     "name": "Cart",
     "settings": [
       {

@@ -759,7 +759,7 @@
         buttons.forEach((button) => (button.disabled = !variant.available));
         labels.forEach((label) => (label.textContent = variant.available ? theme.strings.addToBag : theme.strings.soldOut));
         $$('[data-product-price]', product).forEach((element) => (element.innerHTML = variant.price));
-        if (variant.stock) $$('[data-product-stock]', product).forEach((element) => (element.innerHTML = variant.stock));
+        $$('[data-product-stock]', product).forEach((element) => (element.innerHTML = variant.stock || ''));
 
         if (variant.media) {
           const index = slides.findIndex((slide) => slide.dataset.mediaId === String(variant.media));

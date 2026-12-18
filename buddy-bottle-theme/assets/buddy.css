@@ -1128,3 +1128,14 @@ h3,
 .buy-box__after .set-card {
   margin-top: 14px;
 }
+
+/* 14. Stock counter (built in, from Shopify inventory) */
+.buy-box__stock:empty { display: none; }
+.buy-box__stock { margin: 12px 0 14px; }
+.stock-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.95rem; font-weight: 600; }
+.stock-note__dot { width: 9px; height: 9px; border-radius: 50%; background: #2e9b5b; flex: none; }
+.stock-note--low .stock-note__dot { background: var(--color-accent); animation: stock-pulse 1.8s ease-in-out infinite; }
+.stock-note__bar { flex: 1 0 100%; height: 6px; border-radius: 99px; background: rgba(var(--color-accent-rgb), 0.18); overflow: hidden; }
+.stock-note__bar span { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); }
+@keyframes stock-pulse { 50% { box-shadow: 0 0 0 5px rgba(var(--color-accent-rgb), 0.22); } }
+@media (prefers-reduced-motion: reduce) { .stock-note--low .stock-note__dot { animation: none; } }
